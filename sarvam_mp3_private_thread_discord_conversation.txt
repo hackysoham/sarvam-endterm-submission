@@ -1,0 +1,50 @@
+# #IIT_2259 (1562918060845694987) — 18 messages
+range: 2026-10-22 .. 2026-11-20
+
+[2026-10-22 20:23] psprivate (1562463838597685438):
+
+[2026-10-22 20:23] psprivate (1562463838597685438):
+
+[2026-10-22 20:23] psprivate (1562463838597685438):
+
+[2026-10-22 20:23] psprivate (1562463838597685438):
+
+[2026-11-06 14:04] psprivate (1562463838597685438):
+
+[2026-11-06 14:04] psprivate (1562463838597685438):
+
+[2026-11-06 14:04] psprivate (1562463838597685438):
+
+[2026-11-06 14:04] psprivate (1562463838597685438):
+
+[2026-11-06 14:04] psprivate (1562463838597685438):
+
+[2026-11-06 14:04] psprivate (1562463838597685438):
+
+[2026-11-06 14:04] psprivate (1562463838597685438):
+
+[2026-11-07 12:01] flyingcharmander. (1224769915941158976):
+    Hello <@&1562454857158361098>, can we modify our dataset pipeline after the mid-evaluation if we discover a better approach to translation or data reproduction? Or are we expected to stick to the pipeline submitted during the mid-evaluation for the final submission?
+
+[2026-11-07 15:39] dhruvr1108 (1289939521802080378):
+    modification is allowed, although mid-term is judged on what you submit then
+
+[2026-11-13 08:45] inspectorchingum (883970959864889405):
+    <@1289939521802080378> we have made our account on Sarvam Indus
+
+[2026-11-15 10:42] flyingcharmander. (1224769915941158976):
+    <@&1562454857158361098>  .
+
+[2026-11-18 15:56] _kp_17 (1254386002458312734):
+    [attachment] IIT_2259.pdf — https://cdn.discordapp.com/attachments/1562918060845694987/1572641644572840088/IIT_2259.pdf?ex=6b14dcea&is=6b138b6a&hm=4d622b706d3ec0ca9f70a8760585a29d6651595159c1805a6f89f99d97d75e6d&
+
+[2026-11-20 09:21] flyingcharmander. (1224769915941158976):
+    Hey <@&1562454857158361098> 
+    
+    Regarding the midterm feedback, could you share a bit more detail? mainly like,
+    1. IDs of the flagged records
+    2. for alignment, with what tolerance you checked against, what was the common error - like, drifting boundaries, fillers or noise mis-timed, or out of bound timings....
+       3.  for translations, roughly what share or % of sentences was flagged and what was the common error occurring - semantic drifts, errors in translation of entities or nouns
+
+[2026-11-20 11:15] dhruvr1108 (1289939521802080378):
+    I'm sorry none of these details are shared with any teams.
