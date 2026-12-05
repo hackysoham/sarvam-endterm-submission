@@ -1,0 +1,4 @@
+{
+  "under_limit": false,
+  "error": "VRAM over budget: peak 6.271 GB > 4.0 GB :: {'cuda': True, 'allocated_gb': 6.254, 'reserved_gb': 6.2715, 'peak_allocated_gb': 6.2608, 'peak_reserved_gb': 6.2754, 'device': 'NVIDIA H100 80GB HBM3', 'total_gb': 79.179, 'limit_gb': 4.0, 'peak_gb': 6.2715, 'under_limit': False}"
+}

@@ -1,0 +1,7 @@
+{
+  "base_target_logprob": -2.947991132736206,
+  "depformer_zeroed_target_logprob": -2.947991132736206,
+  "delta": 0.0,
+  "depformer_params": 905981952,
+  "depformer_layers": 6
+}

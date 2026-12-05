@@ -1,0 +1,25 @@
+# Python 3.10-3.12. torch is installed first by setup.sh (CUDA 12 wheels from PyPI).
+moshi==0.2.13                 # Hibiki-Zero inference (needs torch<2.10, numpy<2.3, huggingface_hub<1.0)
+transformers==4.53.2          # same pin as the Part 1 notebook: IndicTrans2 remote code breaks on newer versions
+huggingface_hub>=0.30,<1.0
+numpy>=1.26,<2.3
+sentencepiece>=0.2,<0.3
+sacremoses
+indictranstoolkit
+accelerate
+faster-whisper
+sacrebleu
+rapidfuzz
+dateparser
+soxr
+soundfile
+silero-vad
+torchmetrics[audio]
+onnxruntime
+librosa
+whisper-normalizer
+openai>=1.40
+spacy>=3.7,<3.9
+pandas
+tqdm
+datasets>=2.19,<4.1

@@ -1,0 +1,222 @@
+{
+  "facts": {
+    "temporal": {
+      "num_layers": 28,
+      "d_model": 2048,
+      "num_heads": 16,
+      "head_dim": 128,
+      "ffn_dim": 8192,
+      "ffn_pre_gate": 16384,
+      "ffn_hidden_scale": 4.0,
+      "context": 3000,
+      "kv_repeat": 2,
+      "causal": true,
+      "positional_embedding": "rope_concat",
+      "max_period": 20000.0,
+      "norm_layer": "RMSNorm",
+      "ffn_module": "ActivationGating",
+      "in_proj_shape": [
+        4096,
+        2048
+      ],
+      "out_proj_shape": [
+        2048,
+        2048
+      ],
+      "fused_qkv": true,
+      "num_in_projs": 1,
+      "num_out_projs": 1
+    },
+    "depth": {
+      "num_layers": 6,
+      "d_model": 1024,
+      "num_heads": 16,
+      "ffn_dim": null,
+      "positional_embedding": "none",
+      "weights_per_step": true,
+      "weights_per_step_schedule": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "io": {
+      "num_codebooks": 33,
+      "num_audio_codebooks": 32,
+      "audio_offset": 1,
+      "dep_q": 16,
+      "n_q": 32,
+      "card": 2048,
+      "text_card": 48000,
+      "delays": [
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "max_delay": 2,
+      "text_emb_shape": [
+        48001,
+        2048
+      ],
+      "text_linear_shape": [
+        48000,
+        2048
+      ],
+      "source_codebooks": 16,
+      "out_norm": "RMSNorm",
+      "existing_text_padding_id": 3,
+      "existing_text_end_padding_id": 0
+    },
+    "conditioning": {
+      "has_fuser": true,
+      "fuse2cond": {
+        "sum": [],
+        "cross": [],
+        "prepend": []
+      },
+      "has_condition_provider": true,
+      "conditioners": []
+    }
+  },
+  "audit": [
+    {
+      "property": "num_layers",
+      "expected_by_report": 28,
+      "observed": 28,
+      "status": "verified"
+    },
+    {
+      "property": "d_model",
+      "expected_by_report": 2048,
+      "observed": 2048,
+      "status": "verified"
+    },
+    {
+      "property": "num_heads",
+      "expected_by_report": 16,
+      "observed": 16,
+      "status": "verified"
+    },
+    {
+      "property": "head_dim",
+      "expected_by_report": 128,
+      "observed": 128,
+      "status": "verified"
+    },
+    {
+      "property": "ffn_dim",
+      "expected_by_report": 8192,
+      "observed": 8192,
+      "status": "verified"
+    },
+    {
+      "property": "context",
+      "expected_by_report": 3000,
+      "observed": 3000,
+      "status": "verified"
+    },
+    {
+      "property": "kv_repeat",
+      "expected_by_report": 2,
+      "observed": 2,
+      "status": "verified"
+    },
+    {
+      "property": "positional_embedding",
+      "expected_by_report": "rope_concat",
+      "observed": "rope_concat",
+      "status": "verified"
+    },
+    {
+      "property": "norm",
+      "expected_by_report": "rms_norm_f32",
+      "observed": "rms_norm_f32",
+      "status": "verified"
+    },
+    {
+      "property": "depformer_num_layers",
+      "expected_by_report": 6,
+      "observed": 6,
+      "status": "verified"
+    },
+    {
+      "property": "depformer_dim",
+      "expected_by_report": 1024,
+      "observed": 1024,
+      "status": "verified"
+    },
+    {
+      "property": "depformer_num_heads",
+      "expected_by_report": 16,
+      "observed": 16,
+      "status": "verified"
+    },
+    {
+      "property": "dep_q",
+      "expected_by_report": 16,
+      "observed": 16,
+      "status": "verified"
+    },
+    {
+      "property": "card",
+      "expected_by_report": 2048,
+      "observed": 2048,
+      "status": "verified"
+    },
+    {
+      "property": "text_card",
+      "expected_by_report": 48000,
+      "observed": 48000,
+      "status": "verified"
+    },
+    {
+      "property": "max_delay",
+      "expected_by_report": 2,
+      "observed": 2,
+      "status": "verified"
+    }
+  ]
+}

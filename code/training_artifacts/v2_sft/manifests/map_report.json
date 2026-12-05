@@ -1,0 +1,17 @@
+{
+  "train": {
+    "status": {
+      "ok": 37511,
+      "drop_text_mfa_mismatch": 4
+    },
+    "remapped": 8165,
+    "one_to_one": 29346
+  },
+  "val": {
+    "status": {
+      "ok": 1219
+    },
+    "one_to_one": 941,
+    "remapped": 278
+  }
+}

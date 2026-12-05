@@ -1,0 +1,14 @@
+{
+  "FIT_4GB_STRICT": false,
+  "MAX_GB": 40.0,
+  "QUANT_4BIT": false,
+  "PROBE_FRAMES": 24,
+  "CORRUPT_CUT": 12,
+  "SYNTH_SOURCE": true,
+  "STORE_DTYPE": "float16",
+  "SEED": 42,
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "n_layers": 28,
+  "probe_frames": 24
+}

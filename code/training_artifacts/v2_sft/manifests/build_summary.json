@@ -1,0 +1,36 @@
+{
+  "train": {
+    "kept": 33587,
+    "drops": {
+      "drop_long_head": 3918,
+      "drop_under_translated": 6
+    },
+    "hours_after_silence": 172.55,
+    "start_silence_p50_p90": [
+      4.0,
+      5.92
+    ],
+    "first_word_p50": 4.03,
+    "pauses_over_1s_per_clip": 0.899,
+    "source_trimmed": 2398,
+    "early_tokens": 0
+  },
+  "val": {
+    "kept": 1095,
+    "drops": {
+      "drop_under_translated": 3,
+      "drop_long_head": 121
+    },
+    "hours_after_silence": 5.73,
+    "start_silence_p50_p90": [
+      4.0,
+      5.84
+    ],
+    "first_word_p50": 4.03,
+    "pauses_over_1s_per_clip": 0.855,
+    "source_trimmed": 87,
+    "early_tokens": 0
+  },
+  "policy": "tight_budget4_sent3_comma3_src1",
+  "max_steps_for_1_epoch": 2100
+}

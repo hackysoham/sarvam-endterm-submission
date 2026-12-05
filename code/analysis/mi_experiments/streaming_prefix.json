@@ -1,0 +1,19 @@
+{
+  "first_nonpad_step": null,
+  "n_text_tokens": 16,
+  "n_unique_text_tokens": 2,
+  "n_unique_audio_frames": 12,
+  "wall_s": 3.115,
+  "first_10_text_tokens": [
+    -1,
+    -1,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+  ]
+}

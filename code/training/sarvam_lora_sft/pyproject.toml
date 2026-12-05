@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sarvam-lora-sft"
+version = "0.1.0"
+description = "Offline-first supervised LoRA fine-tuning for Hibiki-Zero"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "moshi==0.2.13",
+    "torch==2.9.1",
+    "numpy==2.2.6",
+    "safetensors==0.7.0",
+    "sentencepiece==0.2.1",
+    "soundfile==0.14.0",
+    "huggingface-hub==0.36.2",
+    "PyYAML==6.0.3",
+    "tqdm==4.67.1",
+    "scipy==1.18.1",
+    "wandb==0.31.2",
+    "matplotlib==3.11.2",
+    "num2words==0.5.14",
+    "unidecode==1.4.0",
+]
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]
+
+[project.scripts]
+sarvam-lora = "sarvam_lora_sft.cli:main"
+sarvam-lora-select-pairs = "sarvam_lora_sft.pair_selection_cli:main"
+sarvam-lora-stage-audio = "sarvam_lora_sft.stage_audio:main"
+sarvam-lora-build-pairs = "sarvam_lora_sft.causal_pairs:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv]
+python-preference = "only-managed"

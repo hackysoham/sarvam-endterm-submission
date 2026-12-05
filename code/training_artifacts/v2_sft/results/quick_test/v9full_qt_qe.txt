@@ -1,0 +1,25 @@
+You are using the default legacy behaviour of the <class 'transformers.models.t5.tokenization_t5.T5Tokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+/home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/evaluation/.venv/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py:564: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.20s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.31it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.20it/s]
+You're using a T5TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+Passing a tuple of `past_key_values` is deprecated and will be removed in Transformers v4.48.0. You should pass an instance of `EncoderDecoderCache` instead, e.g. `past_key_values=EncoderDecoderCache.from_legacy_cache(past_key_values)`.
+dataset_reference                QE-MetricX 4.730  real_long=6.75 real_numbers=4.03 real_other=3.70 syn_long=5.81 syn_other=5.18
+v9_base                          QE-MetricX 7.474  real_long=9.38 real_numbers=7.48 real_other=6.36 syn_long=8.57 syn_other=7.61
+v9_tight                         QE-MetricX 7.808  real_long=10.25 real_numbers=6.97 real_other=7.00 syn_long=8.54 syn_other=7.74
+v9full_s2100                     QE-MetricX 7.859  real_long=10.11 real_numbers=7.49 real_other=7.28 syn_long=7.61 syn_other=7.74
+v9full_s1800                     QE-MetricX 7.982  real_long=10.38 real_numbers=7.00 real_other=7.31 syn_long=8.69 syn_other=7.80
+v9full_s1500                     QE-MetricX 7.776  real_long=9.99 real_numbers=6.79 real_other=7.60 syn_long=7.69 syn_other=7.18
+v9full_s1200                     QE-MetricX 7.983  real_long=9.63 real_numbers=8.00 real_other=7.18 syn_long=7.92 syn_other=8.44
+v9full_s900                      QE-MetricX 8.245  real_long=9.68 real_numbers=7.63 real_other=7.73 syn_long=8.21 syn_other=8.75
+v9full_s600                      QE-MetricX 8.412  real_long=10.52 real_numbers=7.96 real_other=7.60 syn_long=8.45 syn_other=8.83
+v9full_s300                      QE-MetricX 9.049  real_long=11.60 real_numbers=8.77 real_other=8.16 syn_long=8.91 syn_other=9.25
+v9_base vs dataset_reference: +2.744 [+2.351,+3.144]
+v9_tight vs dataset_reference: +3.078 [+2.710,+3.407]
+v9full_s2100 vs dataset_reference: +3.129 [+2.787,+3.463]
+v9full_s1800 vs dataset_reference: +3.252 [+2.867,+3.651]
+v9full_s1500 vs dataset_reference: +3.046 [+2.650,+3.433]
+v9full_s1200 vs dataset_reference: +3.253 [+2.872,+3.622]
+v9full_s900 vs dataset_reference: +3.515 [+3.106,+3.928]
+v9full_s600 vs dataset_reference: +3.682 [+3.261,+4.063]
+v9full_s300 vs dataset_reference: +4.319 [+3.867,+4.786]

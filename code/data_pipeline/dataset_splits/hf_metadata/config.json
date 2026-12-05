@@ -1,0 +1,66 @@
+{
+  "schema": "1.1 (matches namang34/sarvam-hi-en-s2st-splits; adds english.variant/alt_index)",
+  "sources": {
+    "hindi_audio": {
+      "repo": "team2-2-59/sarvam-midterm-dataset",
+      "revision": "d2d8f9ed6157fc824a93c227bed1e1160d3a2896"
+    },
+    "hindi_alignment": {
+      "repo": "cshravan678/HindiAlignNew",
+      "file": "manifest_realigned.jsonl"
+    },
+    "english_audio_en_text": {
+      "repo": "hackysoham/Audio_files",
+      "dir": "english_target_audio"
+    },
+    "english_audio_en_alt": {
+      "repo": "hackysoham/Audio_files",
+      "dir": "english_alt_audio"
+    },
+    "english_alignment_en_text": {
+      "repo": "hackysoham/Audio_files",
+      "dir": "mfa_alignments_target",
+      "aligner": "MFA 3.4.5 english_us_arpa + g2p"
+    },
+    "english_alignment_en_alt": {
+      "repo": "hackysoham/Audio_files",
+      "dir": "mfa_alignments_alt",
+      "aligner": "MFA 3.4.5 english_us_arpa + g2p"
+    },
+    "variant_selection": "manifest_en_alt_selected.jsonl (en_alt_selection per record)"
+  },
+  "english_targets": {
+    "tts": "bulbul:v3",
+    "speaker": "shubh",
+    "language_code": "en-IN",
+    "sample_rate": 24000,
+    "pace": 1.0,
+    "temperature": 0.7,
+    "note": "pace/temperature apply to both en_text and en_alt audio"
+  },
+  "variants": {
+    "en_text": 29283,
+    "en_alt": 11449
+  },
+  "splits": {
+    "train": {
+      "clips": 37515,
+      "hours": 183.4618,
+      "en_alt": 10554,
+      "en_text": 26961
+    },
+    "val": {
+      "clips": 1219,
+      "hours": 5.9805,
+      "en_alt": 362,
+      "en_text": 857
+    },
+    "test": {
+      "clips": 1998,
+      "hours": 9.9672,
+      "en_alt": 533,
+      "en_text": 1465
+    }
+  },
+  "note_one_variant_per_record": "each record ships exactly one English variant: audio, text and alignment always agree"
+}
