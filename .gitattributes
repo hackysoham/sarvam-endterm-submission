@@ -1,2 +1,2 @@
 HIGH_SARVAM_2259/dataset/manifest.jsonl filter=lfs diff=lfs merge=lfs -text
-HIGH_SARVAM_2259/dataset/manifest_train.jsonl filter=lfs diff=lfs merge=lfs -text
+HIGH_SARVAM_2259/dataset/train.jsonl filter=lfs diff=lfs merge=lfs -text
