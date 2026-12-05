@@ -2,7 +2,7 @@ Sarvam End-Term Submission (Team 2259)
 =======================================
 
 Repository: sarvam-endterm-submission (Team 2259)
-Frozen Commit Hash: 2f6cf2ae6d771ed13afd5be7688b0f4b7c5ed019
+Frozen Commit Hash: 8efaee44f8574fb4b30a9fff16ee39ca7b699e49
 Author: Team 2259
 Date: 2026-12-05
 
