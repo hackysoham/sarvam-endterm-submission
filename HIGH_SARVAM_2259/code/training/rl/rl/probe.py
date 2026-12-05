@@ -270,7 +270,7 @@ def _plain(x):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model-dir", default=str(scratch() / "models" / "v9_best"))
+    ap.add_argument("--model-dir", default=str(scratch() / "models" / "v2_best"))
     ap.add_argument("--clips", type=int, default=200)
     ap.add_argument("--rollouts", type=int, default=8)
     ap.add_argument("--reprobe-clips", type=int, default=50)

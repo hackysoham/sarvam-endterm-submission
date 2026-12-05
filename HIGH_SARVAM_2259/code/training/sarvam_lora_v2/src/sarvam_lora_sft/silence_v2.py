@@ -1,6 +1,6 @@
-"""v9 silence plan for the English target (pure functions, no I/O).
+"""v2 silence plan for the English target (pure functions, no I/O).
 
-What it fixes (measured on v7's en_causal_plan.jsonl, see V9_PLAN.md):
+What it fixes (measured on v1's en_causal_plan.jsonl, see V2_PLAN.md):
   * deadlines: an English word may start only after the LAST Hindi word its content links to
     (word aligner) has ended, + ``lookahead`` more Hindi words + ``margin`` seconds. Only CONTENT
     words set deadlines; function words ("the", "of", ...) inherit, because their links are
@@ -259,7 +259,7 @@ POLICIES = {
     "tight": Policy("tight", lookahead=1, margin_s=0.25),
     "safe": Policy("safe", lookahead=2, margin_s=0.40),
 }
-# v9 final (user decision 2026-12-01): Tight + start budget 4 s + sentence hold 3 s + comma hold 3 s
+# v2 final (user decision 2026-12-01): Tight + start budget 4 s + sentence hold 3 s + comma hold 3 s
 # (the tightB trial plan) + trailing Hindi silence capped at 1 s.
-POLICIES["v9"] = Policy("tight_budget4_sent3_comma3_src1", lookahead=1, margin_s=0.25, sent_hold_s=3.0,
+POLICIES["v2"] = Policy("tight_budget4_sent3_comma3_src1", lookahead=1, margin_s=0.25, sent_hold_s=3.0,
                         punct_hold_s=3.0, head_budget_s=4.0, source_tail_cap_s=1.0)

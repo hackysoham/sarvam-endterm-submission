@@ -34,7 +34,7 @@ def readme() -> str:
     lines = [
         "# sarvam-s2st-rl (private)",
         "",
-        "GRPO-style RL stage on **v9_best** (Hibiki-Zero-3B fine-tune; 65_dep40, audio temperature 0.6) for the "
+        "GRPO-style RL stage on **v2_best** (Hibiki-Zero-3B fine-tune; 65_dep40, audio temperature 0.6) for the "
         "Sarvam Hindi->English streaming S2ST problem statement (Inter IIT Tech Meet 15.0).",
         "",
         "**Private on purpose**: holds merged weights of a checkpoint that may not be redistributed.",

@@ -1,9 +1,9 @@
-# v7 run 1: research-backed settings. Every value below is justified in
-# V7_DECISIONS.md (item numbers in brackets). Normal (Kyutai) loss.
+# v1 run 1: research-backed settings. Every value below is justified in
+# V1_DECISIONS.md (item numbers in brackets). Normal (Kyutai) loss.
 # THIS FILE is the custom-loss twin (numbers / negation words x2 in the text
-# loss). Identical to configs/sarvam_lora_v7.yaml except the loss block and names.
+# loss). Identical to configs/sarvam_lora_v1.yaml except the loss block and names.
 experiment:
-  name: sarvam_lora_v7_critical
+  name: sarvam_lora_v1_critical
   seed: 42
 
 assets:
@@ -138,16 +138,16 @@ wandb:
   enabled: true
   project: sarvam-s2st-lora
   entity: null
-  run_name: v7-custom-loss
-  group: v7
+  run_name: v1-custom-loss
+  group: v1
   mode: online
-  tags: [lora, r64, v7, hindi-en]
+  tags: [lora, r64, v1, hindi-en]
 
 # [1-3] Kyutai's loss (Moshi paper Eq. 7 / moshi-finetune):
 #   total = text_loss + audio_loss
 #   text: PAD (3) and EPAD (0) weighted 0.5
 #   audio: semantic codebook x100, others x1, normalized (100/115, 1/115 ...)
-# tests/test_v7_settings.py checks this equals moshi-finetune's formula.
+# tests/test_v1_settings.py checks this equals moshi-finetune's formula.
 loss:
   text_weight: 1.0
   audio_weight: 1.0
@@ -190,10 +190,10 @@ evaluation:
 
 hub:
   repo_id: "namang34/sarvam-base-checkpoint"
-  adapter_directory: "lora_adapters/sarvam_lora_v7_critical"
+  adapter_directory: "lora_adapters/sarvam_lora_v1_critical"
 
 checkpoint:
-  output_dir: "${RUN_OUTPUT_DIR}/v7_critical"
+  output_dir: "${RUN_OUTPUT_DIR}/v1_critical"
   resume: null
   # Rank-64 checkpoints are ~2 GB (adapter + optimizer). Keep the newest 3 plus
   # the best-validation one. Put RUN_OUTPUT_DIR on local SSD and copy the best

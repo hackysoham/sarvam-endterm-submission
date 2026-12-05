@@ -1016,7 +1016,7 @@ def train(
         pairs, pair_copies = oversample.expand(pairs, factors)
     else:
         pair_copies = [0] * len(pairs)
-    # v9: en_text + en_alt targets of one Hindi clip form a group; one variant per group per epoch.
+    # v2: en_text + en_alt targets of one Hindi clip form a group; one variant per group per epoch.
     group_section = config["data"].get("group_targets") or {}
     target_groups_list = (
         target_groups.build_groups([p.part_a_record_id for p in pairs], pair_copies)
@@ -1799,7 +1799,7 @@ def _word_times_digest(pair: Any) -> str:
     if plan:
         # The padded target audio depends on the plan, so the cache must too.
         digest = {"head_frames": plan["head_frames"], "insertions": [list(i) for i in plan["insertions"]]}
-        for key in ("tail_frames", "fade_ms", "source_end_s"):   # v9 keys: only when present, so old caches keep their keys
+        for key in ("tail_frames", "fade_ms", "source_end_s"):   # v2 keys: only when present, so old caches keep their keys
             if plan.get(key):
                 digest[key] = plan[key]
         payload.append(digest)

@@ -1,4 +1,4 @@
-"""Metric vs LoRA scale for the v9 adapter sweep (validation: 1,053 clips; intent: 500 clips).
+"""Metric vs LoRA scale for the v2 adapter sweep (validation: 1,053 clips; intent: 500 clips).
 Bootstrap 95% CI bands for MetricX and intent (per-clip data); point values for the rest.
   python plot_scale_curve.py  -> scale_curve.png (+ scale_curve_table.csv)"""
 import json
@@ -60,7 +60,7 @@ for ax, (key, title, ci) in zip(axes.flat, panels):
     ax.plot(xs[1:], ys[1:], color=SERIES, linewidth=2, zorder=3)
     ax.scatter(xs, ys, s=28, color=SERIES, edgecolor="white", linewidth=1.5, zorder=4)
     ax.axvline(0.65, color=TEXT2, linewidth=1, linestyle=(0, (3, 3)), zorder=1)
-    for x, lab in ((0.0, "base"), (0.65, "×0.65 pick"), (1.0, "v9")):
+    for x, lab in ((0.0, "base"), (0.65, "×0.65 pick"), (1.0, "v2")):
         y = ys[xs.index(x)]
         ax.annotate(f"{lab}\n{y:.3f}" if key == "intent" else f"{lab}\n{y:.2f}", (x, y), textcoords="offset points",
                     xytext=(6, 10) if x == 0.65 else (0, 9), ha="left" if x == 0.65 else "center", fontsize=8,
@@ -76,7 +76,7 @@ for ax, (key, title, ci) in zip(axes.flat, panels):
     ax.set_ylim(lo, hi + (hi - lo) * 0.18)
 for ax in axes[1]:
     ax.set_xlabel("LoRA scale (0 = base, 1.0 = v9)")
-fig.suptitle("v9 adapter scaled: metric vs scale — validation set (1,053 clips; intent on 500); bands = bootstrap 95% CI",
+fig.suptitle("v2 adapter scaled: metric vs scale — validation set (1,053 clips; intent on 500); bands = bootstrap 95% CI",
              fontsize=11.5, color=TEXT, x=0.01, ha="left")
 fig.tight_layout(rect=(0, 0, 1, 0.96))
 out = Path(__file__).parent / "scale_curve.png"

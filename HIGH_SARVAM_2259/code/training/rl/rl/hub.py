@@ -42,8 +42,8 @@ def token(name: str) -> str:
 # ------------------------------------------------------------------ guarded Hub access (SPEC safety item 1)
 WRITE_REPO = "namang34/sarvam-s2st-rl"              # the ONLY repo this code may write to (hard-coded)
 READ_REPO = "team2-2-59/sarvam-midterm-dataset"     # read-only: downloads at the pinned revision only
-V9_REPO = "namang34/sarvam-hibiki-v9-lora-dep040-ta060"   # v9_best: read-only with HF_TOKEN_RESULTS, pinned commit
-READ_REPOS = frozenset({READ_REPO, V9_REPO, WRITE_REPO})
+V2_REPO = "namang34/sarvam-hibiki-v2-lora-dep040-ta060"   # v2_best: read-only with HF_TOKEN_RESULTS, pinned commit
+READ_REPOS = frozenset({READ_REPO, V2_REPO, WRITE_REPO})
 READ_METHODS = frozenset({"whoami", "repo_info", "model_info", "dataset_info", "list_repo_files", "list_repo_tree",
                           "file_exists", "get_paths_info", "auth_check"})
 WRITE_METHODS = frozenset({"create_repo", "upload_file", "upload_folder", "create_commit"})
@@ -125,7 +125,7 @@ def download(path_in_repo: str, *, local_dir: str | None = None, cache_dir: str 
 
 
 def download_v9(path_in_repo: str, *, revision: str, local_dir: str) -> str:
-    """Read-only download of one file of the v9_best repo (V9_REPO) at a pinned commit, with HF_TOKEN_RESULTS."""
+    """Read-only download of one file of the v2_best repo (V9_REPO) at a pinned commit, with HF_TOKEN_RESULTS."""
     from huggingface_hub import hf_hub_download
     if not SHA_RE.fullmatch(str(revision)):
         raise HubRefused(f"REFUSED: {V9_REPO} downloads need a pinned 40-hex commit (got {revision!r})")

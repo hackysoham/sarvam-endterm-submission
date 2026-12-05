@@ -125,7 +125,7 @@ This model follows the **Hibiki-Zero** architecture from Kyutai's Moshi project:
 
 
 #### V2 (Tight + Start Budget)
-- **Config**: `v9_full.yaml`
+- **Config**: `v2_full.yaml`
 - **Improvements over V7**:
   - Entity/number token weighting 2× (critical_token_weighting: w_max=2.0)
   - Tight silence budget: 4 s start + 3 s sentence + 3 s comma; trailing Hindi silence capped at 1 s
@@ -292,7 +292,7 @@ All supervised training pairs use **Bulbul TTS** for English target audio:
 |-----------|-------------------|
 | **Frozen Git Commit** | `194c560` (`git_commit.txt`) |
 | **Data Pipeline** | `code/data_pipeline/` + `scripts/rebuild.py` (round-trips manifest) |
-| **SFT Training** | `code/training/sarvam_lora_sft/` — configs `v7/`, `v9_full.yaml` |
+| **SFT Training** | `code/training/sarvam_lora_sft/` — configs `v7/`, `v2_full.yaml` |
 | **RL Training** | `code/training/rl/` — `scripts/03_full.sh`, `configs/rl.env` |
 | **Evaluation** | `code/training/evaluation/` — `run_eval.py`, `bash setup.sh` |
 | **Environment** | `HF_TOKEN` for private repos; `OPENCODE_API_KEY` for LLM APIs (data gen only) |

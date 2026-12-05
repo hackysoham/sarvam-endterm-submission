@@ -1,11 +1,11 @@
-# v9 full SFT run (NOT started; waits for the user's go-ahead and final dataset).
-# Built from v9trial_tightb.yaml (Tight + start budget plan). Changes vs that trial:
+# v2 full SFT run (NOT started; waits for the user's go-ahead and final dataset).
+# Built from v2trial_tightb.yaml (Tight + start budget plan). Changes vs that trial:
 #   - entity/number token weighting 2x (critical_token_weighting below); negation words stay 1x
 #   - augmentation on, LR 3e-5 in the config, 1 epoch, checkpoint every 150 steps, keep all
 #   - manifests / target audio root point at the FINAL dataset (placeholders until it arrives)
-# Data: Lorav9T/sarvam-hi-en-s2st @ f7c0f198 (train split only; val for validation; test untouched).
-# Built by cluster/run_build_v9.sh: download -> text->MFA word mapping (all rows) -> word links ->
-#   silence plans (silence_v9.POLICIES["v9"]: Tight + start budget 4 s + sentence 3 s + comma 3 s,
+# Data: Lorav2T/sarvam-hi-en-s2st @ f7c0f198 (train split only; val for validation; test untouched).
+# Built by cluster/run_build_v2.sh: download -> text->MFA word mapping (all rows) -> word links ->
+#   silence plans (silence_v2.POLICIES["v2"]: Tight + start budget 4 s + sentence 3 s + comma 3 s,
 #   trailing Hindi silence capped at 1 s) -> entity tags -> validate -> token cache. It also sets max_steps.
 assets:
   base_checkpoint: ${SARVAM_CHECKPOINT}
@@ -23,17 +23,17 @@ assets:
   upstream_config: ${SARVAM_CONFIG}
 checkpoint:
   keep_last: null          # keep every checkpoint; pick by evaluation, not validation loss
-  output_dir: ${RUN_OUTPUT_DIR}/v9_full
+  output_dir: ${RUN_OUTPUT_DIR}/v2_full
   resume: null
 data:
   audio_roots:
-    source: /mnt/localssd/${USER}/datasets/v9_final      # Hindi + English WAVs both live in the dataset
-    target: /mnt/localssd/${USER}/datasets/v9_final
+    source: /mnt/localssd/${USER}/datasets/v2_final      # Hindi + English WAVs both live in the dataset
+    target: /mnt/localssd/${USER}/datasets/v2_final
   augmentation:
     enabled: true
     seed: 20261128
     variants: 2
-  cache_dir: /mnt/localssd/${USER}/cache/mimi_tokens_v9_final   # backed up to ~/sarvam_v7_data/v9/cache_backup
+  cache_dir: /mnt/localssd/${USER}/cache/mimi_tokens_v2_final   # backed up to ~/sarvam_v1_data/v2/cache_backup
   field_map:
     bulbul_language_code: synthesis.language_code
     bulbul_model: synthesis.model
@@ -55,7 +55,7 @@ data:
   frame_rate: 12.5
   frame_samples: 1920
   inspection_silence_threshold_dbfs: -60.0
-  part_a_manifest: ${HOME}/sarvam_v7_data/v9/final/part_a_train.jsonl
+  part_a_manifest: ${HOME}/sarvam_v1_data/v2/final/part_a_train.jsonl
   part_a_revision: ${PART_A_REVISION}
   sample_rate: 24000
   shuffle: true
@@ -68,7 +68,7 @@ data:
   timeline:
     expected_max_target_audio_delay: 2
     text_eos_policy: after_target_audio
-  training_manifest: ${HOME}/sarvam_v7_data/v9/final/train.jsonl
+  training_manifest: ${HOME}/sarvam_v1_data/v2/final/train.jsonl
 evaluation:
   after_training: false
   cache_dir: ${EVAL_CACHE_DIR}
@@ -81,10 +81,10 @@ evaluation:
   out_root: ${EVAL_OUT_ROOT}
   test_ids: ${EVAL_TEST_IDS}
 experiment:
-  name: v9_full
+  name: v2_full
   seed: 42
 hub:
-  adapter_directory: lora_adapters/v9_full
+  adapter_directory: lora_adapters/v2_full
   repo_id: namang34/sarvam-base-checkpoint
 lora:
   enabled: true
@@ -120,7 +120,7 @@ loss:
     beta_number: 1.0
     beta_entity: 1.0
     beta_critical: 0.0
-    entity_tags_file: /mnt/localssd/${USER}/entity_tags/entities_v9.json
+    entity_tags_file: /mnt/localssd/${USER}/entity_tags/entities_v2.json
   text_padding_ids:
   - 3
   - 0
@@ -141,7 +141,7 @@ training:
   log_every: 10
   lr_schedule: onecycle
   max_grad_norm: 1.0
-  max_steps: 2100          # ceil(train pairs / 16), set by run_build_v9.sh
+  max_steps: 2100          # ceil(train pairs / 16), set by run_build_v2.sh
   micro_batch_size: 4
   pct_start: 0.05
   precision: bf16
@@ -150,19 +150,19 @@ validation:
   at_start: true
   enabled: true
   every_steps: 150
-  manifest: ${HOME}/sarvam_v7_data/v9/final/val.jsonl
-  part_a_manifest: ${HOME}/sarvam_v7_data/v9/final/part_a_val.jsonl
+  manifest: ${HOME}/sarvam_v1_data/v2/final/val.jsonl
+  part_a_manifest: ${HOME}/sarvam_v1_data/v2/final/part_a_val.jsonl
 wandb:
   enabled: true
   entity: null
-  group: v9
+  group: v2
   mode: online
   project: sarvam-s2st-lora
-  run_name: v9_full
+  run_name: v2_full
   tags:
   - lora
   - r64
-  - v9
+  - v2
   - hindi-en
   - tight-start-budget
   - entity-number-2x

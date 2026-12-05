@@ -1,4 +1,4 @@
-"""v9: several English targets per Hindi clip (en_text + 1-3 en_alt), each Hindi clip counted ONCE.
+"""v2: several English targets per Hindi clip (en_text + 1-3 en_alt), each Hindi clip counted ONCE.
 
 Pairs are grouped by (part_a_record_id, oversample copy). Every epoch each group contributes exactly
 one of its variants, chosen by a seeded hash of (seed, epoch, record id, copy): uniform over the

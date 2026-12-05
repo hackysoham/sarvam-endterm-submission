@@ -1,7 +1,7 @@
-"""Paired test-set comparison of the RL pick against v9_best (and base), from run_eval.py per-record files.
+"""Paired test-set comparison of the RL pick against v2_best (and base), from run_eval.py per-record files.
 
     python -m rl.compare_final --rl eval/test/per_record_results.jsonl \
-        [--v9 inputs/per_record_results_65_dep40.jsonl] [--base inputs/per_record_results_base.jsonl] \
+        [--v2 inputs/per_record_results_65_dep40.jsonl] [--base inputs/per_record_results_base.jsonl] \
         [--out eval/test] [--label rl] [--n-boot 2000]
 
 Per metric: means of both runs, paired difference (A - B) with a 95% paired bootstrap CI over clip ids, on the
@@ -40,7 +40,7 @@ METRICS = {
 }
 JUDGE_FAIL = {"t3_mqm_per100": "t3_judge_fail", "t3_has_critical": "t3_judge_fail", "i1_pass": "i1_judge_fail"}
 LATENCY = ["start_offset", "l3_ctx_lag", "l2_end_offset", "l1_laal"]
-# RL_FINAL_EVAL §6: RL worse than v9_best beyond the CI on any of these contradicts val
+# RL_FINAL_EVAL §6: RL worse than v2_best beyond the CI on any of these contradicts val
 CONTRADICTION_KEYS = ["chrF++ sentence mean (T2)", "negation flip rate (I3)", "entity recall (E)", "UTMOS (A1)"]
 
 
@@ -153,7 +153,7 @@ def slices(a: dict, b: dict, ids: list) -> dict:
 
 def run(rl_path, v9_path, base_path, out_dir, label="rl", n_boot=2000) -> dict:
     rl = load(rl_path)
-    refs = {"v9_best": load(v9_path)}
+    refs = {"v2_best": load(v9_path)}
     if base_path and Path(base_path).is_file():
         refs["base"] = load(base_path)
     result = {"a": label, "rl_file": str(rl_path), "n_rl": len(rl), "comparisons": {}}
@@ -169,12 +169,12 @@ def run(rl_path, v9_path, base_path, out_dir, label="rl", n_boot=2000) -> dict:
         comp["latency"] = latency_table({label: rl, ref_name: ref}, ids)
         comp["failures"] = {label: failure_counts(rl, ids), ref_name: failure_counts(ref, ids)}
         result["comparisons"][ref_name] = comp
-    v9 = result["comparisons"]["v9_best"]["slices"]["overall"]["metrics"]
+    v2 = result["comparisons"]["v2_best"]["slices"]["overall"]["metrics"]
     bad = [k for k in CONTRADICTION_KEYS if v9.get(k, {}).get("verdict") == "A worse"]
     result["contradicts_val"] = bad
-    result["headline"] = (f"{label} is WORSE than v9_best beyond the 95% CI on: {', '.join(bad)}. "
+    result["headline"] = (f"{label} is WORSE than v2_best beyond the 95% CI on: {', '.join(bad)}. "
                           "This contradicts the validation result; the user decides what to submit."
-                          if bad else f"{label} is not worse than v9_best beyond the CI on chrF++, flips, "
+                          if bad else f"{label} is not worse than v2_best beyond the CI on chrF++, flips, "
                           "entity recall or UTMOS.")
     from .safety import check_write
     out = check_write(out_dir)

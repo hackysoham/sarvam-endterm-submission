@@ -1,7 +1,7 @@
 # RL stage (GRPO-style) for the streaming Hindi→English S2ST model
 
-**Start:** v9_best: base + 0.65·Δv9, with depth ×0.4 and audio temperature 0.6.
-- Eval tag `v9xdep040ta060`.
+**Start:** v2_best: base + 0.65·Δv9, with depth ×0.4 and audio temperature 0.6.
+- Eval tag `v2xdep040ta060`.
 - Weights: `namang34/sarvam-hibiki-v9-lora-dep040-ta060@319c5bd1:merged/model.safetensors`, sha256 `98ca69de…`.
 
 **Goal:** lower latency without losing quality.
@@ -32,13 +32,13 @@ Because of this, re-running the same seeds and configs gives statistically equiv
 **Policy and data:**
 - **Policy:** a new LoRA (rank 16, alpha 32, dropout 0) on the 112 linear layers of the temporal transformer. The depth transformer, embeddings, heads and Mimi are frozen.
 - **Reference policy:** the same model with the adapter off, computed in identical numerics (a ghost adapter ×0).
-- **Data:** 7,998 Part A prompts from the v9 train split. There is no overlap with val or test.
+- **Data:** 7,998 Part A prompts from the v2 train split. There is no overlap with val or test.
   - The reference for rewards is `en_text` only.
   - RL uses no Bulbul target audio, no rejection-sampling SFT and no SFT on the model's own audio.
 - **Noise augmentation:** 25% of clips get 2–4 s of noise prepended, 10–25 dB below the speech RMS. All Hindi times are shifted to match.
 
 **Rollouts:**
-- 10 clips × G=4 rows in one batched LMGen generation, using the deployment sampling of v9_best (temp 0.6, temp_text 0.8, top_k 250/250) or the probe's temp_text.
+- 10 clips × G=4 rows in one batched LMGen generation, using the deployment sampling of v2_best (temp 0.6, temp_text 0.8, top_k 250/250) or the probe's temp_text.
 - Up to 8 groups that are not flat on every term are kept.
 
 **Rewards:** computed per checkpoint τ_k (end of a Hindi pause unit + 1 s) plus a final checkpoint.
@@ -71,15 +71,15 @@ Because of this, re-running the same seeds and configs gives statistically equiv
 - **Main run:** dev eval every 50 updates on the frozen val suite, with abort and rollback rules (SPEC 10).
 
 **Selection (val only):**
-- **Feasible:** chrF++ ≥ v9_best − 0.5; flips ≤ v9_best; entity recall ≥ v9_best − 0.01; UTMOS ≥ v9_best − 0.05; noise-only hallucinations ≤ v9_best.
+- **Feasible:** chrF++ ≥ v2_best − 0.5; flips ≤ v2_best; entity recall ≥ v2_best − 0.01; UTMOS ≥ v2_best − 0.05; noise-only hallucinations ≤ v2_best.
 - **Among feasible:** lowest L3-style lag, then lowest end offset.
 - **Audio timing:** audio-based start and end offsets (per-frame RMS) are reported next to the text timings. A checkpoint is flagged when its audio end-offset gain is < 0.5 × its text gain, and checkpoints where the two agree are preferred.
 - **Variants:** LoRA scale s ∈ {0.5, 0.75, 1.0}, then temp_text ±0.1.
 
 **Final evaluation:**
 - The official pipeline on the 1,998 test clips (sha 2910825e), with 6 Stage A shards and a calibrated rebuild at 0.0248 s, scored by run_eval. The test set is used once.
-- A pipeline smoke first: v9_best must reproduce its official text on the first clip of each shard.
-- Comparison: `eval/test/final_comparison.md`, covering base → v9_best → RL.
+- A pipeline smoke first: v2_best must reproduce its official text on the first clip of each shard.
+- Comparison: `eval/test/final_comparison.md`, covering base → v2_best → RL.
 
 ## Results
 

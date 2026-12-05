@@ -1,4 +1,4 @@
-"""Parallel scoring coordinator for the official v9 x<TAG> eval (replaces eval_live.py's sequential passes).
+"""Parallel scoring coordinator for the official v2 x<TAG> eval (replaces eval_live.py's sequential passes).
 
 run_eval keeps every result per clip (per_record_results.jsonl, traces/*.jsonl, asr/<id>*.json, vad/<id>*.json,
 l3_scores/<id>.npz) and skips clips already scored. So disjoint clip chunks can be scored by separate run_eval
@@ -9,13 +9,13 @@ Secrets: copied in memory from the running run_eval child of eval_live.py (never
 eval_live.py is then stopped; its running pass (LIVE dir) is left to finish and merged like any chunk.
 
 External dependencies (set via env vars):
-  SARVAM_V7_ROOT: path to sarvam_v7 directory (contains lora_finetuning/ and sarvam_v7_data/)
+  SARVAM_V1_ROOT: path to sarvam_v7 directory (contains lora_finetuning/ and sarvam_v1_data/)
   EVAL_SSD: path to local SSD for eval runs/cache (default: /mnt/localssd/$USER)
   Or individually:
-  SARVAM_LORA_FINETUNING: path to sarvam_v7/lora_finetuning
-  SARVAM_V7_DATA: path to sarvam_v7_data
+  SARVAM_LORA_FINETUNING: path to sarvam_v1/lora_finetuning
+  SARVAM_V1_DATA: path to sarvam_v1_data
   EVAL_RUNS_DIR: path for eval run outputs (default: $EVAL_SSD/eval_runs)
-  CHECKPOINT_DIR: path to v9 checkpoints (default: $EVAL_SSD/lora_runs/...)
+  CHECKPOINT_DIR: path to v2 checkpoints (default: $EVAL_SSD/lora_runs/...)
 """
 import copy
 import json
@@ -34,19 +34,19 @@ SHA = "2910825e"
 USER = os.environ.get("USER", "unknown")
 EVAL_SSD = Path(os.environ.get("EVAL_SSD", f"/mnt/localssd/{USER}"))
 
-SARVAM_V7_ROOT = os.environ.get("SARVAM_V7_ROOT")
-if SARVAM_V7_ROOT:
-    SARVAM_V7_ROOT = Path(SARVAM_V7_ROOT)
-    SARVAM_V7_DATA = SARVAM_V7_ROOT / "sarvam_v7_data"
+SARVAM_V1_ROOT = os.environ.get("SARVAM_V1_ROOT")
+if SARVAM_V1_ROOT:
+    SARVAM_V1_ROOT = Path(SARVAM_V1_ROOT)
+    SARVAM_V1_DATA = SARVAM_V1_ROOT / "sarvam_v1_data"
 else:
-    SARVAM_V7_DATA = Path(os.environ.get("SARVAM_V7_DATA", Path.home() / "sarvam_v7_data"))
+    SARVAM_V1_DATA = Path(os.environ.get("SARVAM_V1_DATA", Path.home() / "sarvam_v1_data"))
 
 OUT = Path(os.environ.get("EVAL_RUNS_DIR", EVAL_SSD / "eval_runs"))
-RUN = f"v9x{TAG}_{SHA}"
-LIVE = f"v9x{TAG}_live_{SHA}"
-FINAL = f"v9x{TAG}_cal_{SHA}"
-CKPT = Path(os.environ.get("CHECKPOINT_DIR", EVAL_SSD / f"lora_runs/sarvam_v7/v9_full/checkpoints/v9s1500_x{TAG}"))
-TEST_FILE = SARVAM_V7_DATA / "splits/test.jsonl"
+RUN = f"v2x{TAG}_{SHA}"
+LIVE = f"v2x{TAG}_live_{SHA}"
+FINAL = f"v2x{TAG}_cal_{SHA}"
+CKPT = Path(os.environ.get("CHECKPOINT_DIR", EVAL_SSD / f"lora_runs/sarvam_v1/v2_full/checkpoints/v2s1500_x{TAG}"))
+TEST_FILE = SARVAM_V1_DATA / "splits/test.jsonl"
 N_SHARDS, N_TOTAL = 6, 1998
 CHUNK_DURING, MIN_FREE_DURING, P_DURING, P_AFTER = 250, 30, 1, 4
 SECRET_KEYS = ("HF_TOKEN", "HF_TOKEN_IT", "LLM_API_KEY", "LLM_API_KEYS", "LLM_PER_KEY_CAP", "LLM_CONCURRENCY",
@@ -110,7 +110,7 @@ def free_gb():
 
 
 def main():
-    say(f"=== parallel scoring coordinator for v9 x{TAG}")
+    say(f"=== parallel scoring coordinator for v2 x{TAG}")
     # 1. secrets from the running run_eval child of eval_live.py
     env = None
     for pid, cmd, e in procs():
@@ -133,10 +133,10 @@ def main():
         say(f"paused eval_live.py (pid {pid})")
     say(f"eval_live's running pass (run_eval pids {live_child}) left to finish into {LIVE}")
 
-    sys.path.insert(0, str(HOME / "sarvam_v7/lora_finetuning/src"))
+    sys.path.insert(0, str(HOME / "sarvam_v1/lora_finetuning/src"))
     from sarvam_lora_sft.config import load_config
     from sarvam_lora_sft.evaluation import collect_secrets, eval_command, prepare_model_folder, run_evaluation, test_id_info
-    config = load_config("configs/variants/v9_eval.yaml")
+    config = load_config("configs/variants/v2_eval.yaml")
     config["evaluation"]["out_root"] = str(OUT)
     assert test_id_info(config)["sha256"][:8] == SHA
     secrets = collect_secrets(isatty=lambda: False)
@@ -156,7 +156,7 @@ def main():
     def launch(chunk, gen):
         nonlocal n
         n += 1
-        name = f"v9x{TAG}_w{n:02d}_{SHA}"
+        name = f"v2x{TAG}_w{n:02d}_{SHA}"
         src, dst = parts / f"src_{n:02d}", parts / f"pass_{n:02d}"
         shutil.rmtree(src, ignore_errors=True); shutil.rmtree(dst, ignore_errors=True)
         (src / "traces").mkdir(parents=True)
@@ -213,7 +213,7 @@ def main():
     prev_log = (SSD / f"eval_par_x{TAG}.log").read_text(encoding="utf-8")
     for ids_file in sorted(parts.glob("ids_*.jsonl")):
         nn = ids_file.stem.split("_")[1]
-        name = f"v9x{TAG}_w{nn}_{SHA}"
+        name = f"v2x{TAG}_w{nn}_{SHA}"
         if not (OUT / name).is_dir():
             continue
         assigned.update(json.loads(l)["id"] for l in ids_file.read_text(encoding="utf-8").splitlines() if l.strip())
@@ -265,7 +265,7 @@ def main():
     final = OUT / FINAL
     shutil.rmtree(final, ignore_errors=True)
     (final / "traces").mkdir(parents=True)
-    srcs = [OUT / LIVE] + sorted(OUT.glob(f"v9x{TAG}_w*_{SHA}"))
+    srcs = [OUT / LIVE] + sorted(OUT.glob(f"v2x{TAG}_w*_{SHA}"))
     stores = {}
     for s in srcs:
         for f in [s / "per_record_results.jsonl"] + sorted((s / "traces").glob("*.jsonl")):

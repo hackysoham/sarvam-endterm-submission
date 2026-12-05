@@ -1,4 +1,4 @@
-"""v7: Kyutai-matched loss, OneCycle schedule, AdamW betas, overrides."""
+"""v1: Kyutai-matched loss, OneCycle schedule, AdamW betas, overrides."""
 
 import math
 from types import SimpleNamespace
@@ -52,7 +52,7 @@ def _moshi_finetune_reference(output, tokens):
     return text + audio
 
 
-def test_v7_loss_equals_kyutai_moshi_finetune_formula():
+def test_v1_loss_equals_kyutai_moshi_finetune_formula():
     output, tokens = _output_and_tokens()
     loss_config = {
         "text_weight": 1.0,
@@ -136,13 +136,13 @@ def _env(monkeypatch, tmp_path):
         monkeypatch.setenv(name, str(tmp_path / name))
 
 
-def test_v7_config_holds_every_finalized_decision(monkeypatch, tmp_path):
+def test_v1_config_holds_every_finalized_decision(monkeypatch, tmp_path):
     from pathlib import Path
     from sarvam_lora_sft.config import load_config
 
     _env(monkeypatch, tmp_path)
     configs = Path(__file__).resolve().parents[1] / "configs"
-    c = load_config(configs / "sarvam_lora_v7.yaml")
+    c = load_config(configs / "sarvam_lora_v1.yaml")
     assert c["loss"]["codebook_weights"] == pytest.approx(KYUTAI_CODEBOOK_WEIGHTS)  # [1]
     assert c["loss"]["text_padding_weight"] == 0.5 and c["loss"]["text_padding_ids"] == [3, 0]  # [2]
     assert (c["loss"]["text_weight"], c["loss"]["audio_weight"]) == (1.0, 1.0)  # [3]
@@ -157,14 +157,14 @@ def test_v7_config_holds_every_finalized_decision(monkeypatch, tmp_path):
     assert c["data"]["augmentation"]["enabled"] is True  # [16]
     assert c["loss"]["critical_token_weighting"]["enabled"] is False
 
-    twin = load_config(configs / "sarvam_lora_v7_critical.yaml")
+    twin = load_config(configs / "sarvam_lora_v1_critical.yaml")
     assert twin["loss"]["critical_token_weighting"]["enabled"] is True
     for section in ("data", "training", "validation", "lora", "model", "assets"):
         assert twin[section] == c[section], section
     assert twin["checkpoint"]["output_dir"] != c["checkpoint"]["output_dir"]
 
 
-def test_end_to_end_training_with_all_v7_settings(tmp_path, monkeypatch):
+def test_end_to_end_training_with_all_v1_settings(tmp_path, monkeypatch):
     import json
 
     from test_training_extras import _multi_pair_fixture

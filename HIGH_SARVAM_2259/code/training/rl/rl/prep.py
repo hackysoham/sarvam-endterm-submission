@@ -5,7 +5,7 @@ outputs atomically and is skipped when they exist.
   python -m rl.prep suite        # freeze the fast_suite val suite (200 speech + 40 noise-only)
   python -m rl.prep audio        # download Part A WAVs for the 8k RL clips + the suite speech clips
   python -m rl.prep align-input  # rows for build_align_map.py (generic mode)
-  python -m rl.prep entities     # spaCy entity tags for clips not covered by entities_v9.json
+  python -m rl.prep entities     # spaCy entity tags for clips not covered by entities_v2.json
   python -m rl.prep clips        # data/rl_clips.jsonl + data/suite_clips.jsonl + data/prep_report.json
   python -m rl.prep noise-index  # inputs/noise_index.json
 """
@@ -79,8 +79,8 @@ def _suite_candidates() -> list[Path]:
     user = os.environ.get("USER", "user")
     return [Path(os.environ["SUITE_FILE"]).expanduser()] if os.environ.get("SUITE_FILE") else [
         Path(f"/mnt/localssd/{user}/fast_suite/suite_v1.jsonl"),
-        Path.home() / "sarvam_v7_data/fast_suite/suite_v1.jsonl",
-        Path.home() / "sarvam_v7_data/v9/suite_v1.jsonl"]
+        Path.home() / "sarvam_v1_data/fast_suite/suite_v1.jsonl",
+        Path.home() / "sarvam_v1_data/v9/suite_v1.jsonl"]
 
 
 def rebuild_suite(main: dict) -> list[dict]:
@@ -234,14 +234,14 @@ def cmd_entities() -> None:
     if out.exists():
         log("extra entities present")
         return
-    base = json.loads((INPUTS / "entities_v9.json").read_text(encoding="utf-8"))["pairs"]
+    base = json.loads((INPUTS / "entities_v2.json").read_text(encoding="utf-8"))["pairs"]
     main = load_main()
     rows = [r for r in all_prep_rows(main) if r["id"] not in base]
-    log(f"entities: {len(rows)} clips not in entities_v9.json -> spaCy en_core_web_lg")
+    log(f"entities: {len(rows)} clips not in entities_v2.json -> spaCy en_core_web_lg")
     add_vendor_path()
     try:
         import spacy
-        import tag_entities as te  # noqa: E402  (same labels / normaliser as entities_v9.json)
+        import tag_entities as te  # noqa: E402  (same labels / normaliser as entities_v2.json)
         nlp = spacy.load("en_core_web_lg", disable=["lemmatizer"])
     except Exception as exc:  # noqa: BLE001
         write_json(out, dict(pairs={}, meta=dict(error=f"{type(exc).__name__}: {exc}", n_untagged=len(rows))))
@@ -280,7 +280,7 @@ def cmd_clips(links_path: str) -> None:
     links = {}
     for x in read_jsonl(links_path):
         links[x["id"]] = x["links"]
-    names = json.loads((INPUTS / "entities_v9.json").read_text(encoding="utf-8"))["pairs"]
+    names = json.loads((INPUTS / "entities_v2.json").read_text(encoding="utf-8"))["pairs"]
     extra_p = DATA / "entities_extra.json"
     if extra_p.exists():
         names.update(json.loads(extra_p.read_text(encoding="utf-8"))["pairs"])

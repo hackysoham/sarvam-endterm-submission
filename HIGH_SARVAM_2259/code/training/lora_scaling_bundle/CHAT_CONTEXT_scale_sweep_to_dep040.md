@@ -1,6 +1,6 @@
 # Context handoff: from the LoRA-scale sweep to the dep040 official eval
 
-**Scope.** This file covers one chat session (2026-12-02 to 2026-12-03). Earlier work lives in other chats: the v7/v9 SFT runs, the data build and the RL research. That work is summarised only as background in section 1.
+**Scope.** This file covers one chat session (2026-12-02 to 2026-12-03). Earlier work lives in other chats: the v7/v2 SFT runs, the data build and the RL research. That work is summarised only as background in section 1.
 
 **Times.** All times are IST. The cluster node clock is IST − 5:30.
 
@@ -10,12 +10,12 @@
 
 | # | When (IST) | Phase | What was done | Outcome |
 |---|---|---|---|---|
-| 1 | 12-02 day | Background | v9 SFT (LoRA r64) evaluated officially | v9 beats base on intent, loses on MetricX, latency and audio |
-| 2 | 12-02 afternoon | LoRA-scale sweep, rounds 1–2 | Blend v9 into base: W + s·ΔW, on validation | Round 1 picked ×0.70; round 2 picked **×0.65** |
+| 1 | 12-02 day | Background | v2 SFT (LoRA r64) evaluated officially | v2 beats base on intent, loses on MetricX, latency and audio |
+| 2 | 12-02 afternoon | LoRA-scale sweep, rounds 1–2 | Blend v2 into base: W + s·ΔW, on validation | Round 1 picked ×0.70; round 2 picked **×0.65** |
 | 3 | 12-02 evening | Scale curve (round 3) | Added ×0.50, 0.60, 0.80, 0.90; plotted the curve | MetricX minimum and intent peak are both near 0.65 |
 | 4 | 12-02 night | Official eval venv | Rebuilt the eval venv on the GPU-node SSD (not the login node) | "setup OK" |
 | 5 | 12-02 night → 12-03 02:44 | **Official test eval of ×0.65** | 6 shards, calibrated rebuild, parallel scoring (eval_par) | Intent 0.317→0.428 vs base; MetricX 7.77 (base 7.66) |
-| 6 | 12-03 ~02:50 | Environment check | Rescored 50 v7 clips in the new venv vs the old one | Identical except the LLM judges, which are not repeatable |
+| 6 | 12-03 ~02:50 | Environment check | Rescored 50 v1 clips in the new venv vs the old one | Identical except the LLM judges, which are not repeatable |
 | 7 | 12-02 night | Research | Per-module scaling literature plus adapter anatomy | Plan: scale the text head and depformer separately |
 | 8 | 12-03 02:46 | Incident | Job 6976 cancelled by root (SSD over 500 GB) | Freed 77 GB; new job 7238 |
 | 9 | 12-03 day | **Per-part scaling round** (validation) | text040/100, dep040/100, top040 vs ×0.65 | Nothing clearly beats ×0.65; dep040 is better on audio and latency |
@@ -36,7 +36,7 @@
 - The temporal transformer plus `text_linear` produce the text token. That token is a word or a PAD, so it also sets the timing.
 - The depformer produces the 16 audio codebooks, conditioned on the text token.
 
-**v9 SFT.** LoRA rank 64, scaling 2, 354 modules (708 tensors).
+**v2 SFT.** LoRA rank 64, scaling 2, 354 modules (708 tensors).
 - 33,587 training clips and 1,095 validation clips.
 - Entities and numbers weighted 2×.
 - Trained 2,100 steps (about 1 epoch, 2 h 12 min, one-cycle LR). The checkpoint used is step 1500.
@@ -45,7 +45,7 @@
 
 **Official results before this chat** (test set: 1,998 clips = 1,408 real + 590 synthetic, test-ID sha `2910825e`):
 
-| Metric | Base | v9 (×1.0) |
+| Metric | Base | v2 (×1.0) |
 |---|---|---|
 | MetricX (lower is better) | 7.66 | 8.39 |
 | chrF | 62.07 | 61.95 |
@@ -55,7 +55,7 @@
 | UTMOS | 3.81 | 3.71 |
 | Pauses per minute | 3.75 | 4.76 |
 
-**Takeaway.** v9 learned intent but made translation, latency and audio worse. The idea that followed was to blend it back toward base.
+**Takeaway.** v2 learned intent but made translation, latency and audio worse. The idea that followed was to blend it back toward base.
 
 **RL plan** (designed, not built): GRPO with a GSPO sequence-level switch, no KL, group size 6.
 - Reward: QE-MetricX + LAAL + entity/number match + a silence penalty.
@@ -92,7 +92,7 @@
 | 1.0 (v9) | 0.464 | 7.597 | 7.33 | 63.68 | 5.47 | 4.96 |
 
 - ×0.65 vs base, paired MetricX: −0.224, 95% CI [−0.41, −0.02]. ×0.65 is the only scale that is significantly better than base.
-- Noise clips where the model spoke words: ×0.65 0/40, v9 1/40.
+- Noise clips where the model spoke words: ×0.65 0/40, v2 1/40.
 - Curve plot: `D:\Finetuning Sarvam\scale_curve.png` and `scale_curve_table.csv` (data in `curve_data\`). Latency and pauses rise steadily with scale.
 
 **Fixes found along the way:**
@@ -114,9 +114,9 @@
 - Patched a DNSMOS thread oversubscription: 12.2 s → 1.7 s per clip, identical scores.
 - The eval venv was rebuilt with uv on `/mnt/localssd` (no compute on the login node).
 
-**Result** (finished 12-03 02:44; files in `~/eval_runs/v9x065_cal_2910825e`):
+**Result** (finished 12-03 02:44; files in `~/eval_runs/v2x065_cal_2910825e`):
 
-| Metric | Base | v9 | **×0.65** |
+| Metric | Base | v2 | **×0.65** |
 |---|---|---|---|
 | MetricX ↓ | 7.66 | 8.39 | 7.77 |
 | chrF | 62.07 | 61.95 | **64.47** |
@@ -127,7 +127,7 @@
 | DNSMOS | – | – | 3.40 |
 | Pauses/min ↓ | 3.75 | 4.76 | **2.36** |
 
-Entities improved too. ×0.65 is much better than v9 overall. Against base it is roughly even on MetricX and worse on LAAL.
+Entities improved too. ×0.65 is much better than v2 overall. Against base it is roughly even on MetricX and worse on LAAL.
 
 **Environment check** (50 clips, old venv vs new venv):
 - ASR, latency, chrF, entities and UTMOS were identical.
@@ -238,13 +238,13 @@ Full write-up: `error_analysis/findings.md`. Scripts: `dump_ea.py`, `stats.py`, 
 ## 10. Current state: official test eval of dep040 at temperature 0.6 (running)
 
 - Started 12-03 19:19 on job 7238.
-- Run names: `v9xdep040ta060_2910825e`, then `v9xdep040ta060_cal_2910825e`.
+- Run names: `v2xdep040ta060_2910825e`, then `v2xdep040ta060_cal_2910825e`.
 - Logs: `$SSD/eval_xdep040ta060.log` and `$SSD/eval_par_xdep040ta060.log`.
 - First launch aborted: my temperature check fired before the model had loaded. Fixed, then relaunched.
 - Progress at 20:07: 556 of 1,998 clips generated. Scoring overlaps with generation.
 - ETA: generation done around 22:00, results around 23:45 to 00:00.
-- Results land in `~/eval_runs/v9xdep040ta060_cal_2910825e/consolidated_results.json`.
-- **Next:** compare base vs v9 vs ×0.65 vs dep040@0.6 on the official numbers. If dep040 holds up, it becomes the submission candidate and the starting point for RL.
+- Results land in `~/eval_runs/v2xdep040ta060_cal_2910825e/consolidated_results.json`.
+- **Next:** compare base vs v2 vs ×0.65 vs dep040@0.6 on the official numbers. If dep040 holds up, it becomes the submission candidate and the starting point for RL.
 
 ---
 

@@ -359,7 +359,7 @@ def build_trainer(a) -> Trainer:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
-    ap.add_argument("--model-dir", default=str(scratch() / "models" / "v9_best"))
+    ap.add_argument("--model-dir", default=str(scratch() / "models" / "v2_best"))
     ap.add_argument("--run-dir", default=None)
     ap.add_argument("--updates", type=int, required=True, help="stop after this update index (absolute)")
     ap.add_argument("--lr", type=float, required=True)
@@ -376,7 +376,7 @@ def main(argv=None) -> int:
     ap.add_argument("--ckpt-every", type=int, default=CKPT_EVERY)
     ap.add_argument("--out-json", default=None)
     ap.add_argument("--dev-every", type=int, default=0, help="in-process dev eval (val suite) every N updates")
-    ap.add_argument("--dev-ref", default="v9_best", help="rl_dev.jsonl name of the reference for dev aborts")
+    ap.add_argument("--dev-ref", default="v2_best", help="rl_dev.jsonl name of the reference for dev aborts")
     a = ap.parse_args(argv)
     a.run_dir = a.run_dir or str(scratch() / "runs" / a.run)
     deadline = parse_deadline(a.deadline)

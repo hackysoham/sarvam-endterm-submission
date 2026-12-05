@@ -30,7 +30,7 @@ def load(p):
 def snap(w, a, win=30):
     """[fix 2026-12-02] The trace rounds play starts to 1 ms (+-12 samples at 24 kHz). Cutting at the
     rounded position took up to 0.5 ms of the contention gap's zeros and dropped as much real audio,
-    giving a dropout at ~60% of speech-chunk boundaries (12.5 Hz buzz: UTMOS 3.67 -> 2.93 on v7 clips).
+    giving a dropout at ~60% of speech-chunk boundaries (12.5 Hz buzz: UTMOS 3.67 -> 2.93 on v1 clips).
     The exact start is the first non-zero sample after >= 8 exact zeros (the gap) near the rounded
     position; without such a gap (no contention, or a silent chunk) the rounded position is kept."""
     best = None

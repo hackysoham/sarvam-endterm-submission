@@ -13,12 +13,12 @@ the model's own text stream (no ASR) and decoded output energy (pauses).
   score: python fast_suite.py score A.jsonl B.jsonl ... [--metricx]   (A = reference)
 
 External dependencies (set via env vars):
-  SARVAM_V7_ROOT: path to sarvam_v7 directory (contains lora_finetuning/ and sarvam_v7_data/)
+  SARVAM_V1_ROOT: path to sarvam_v7 directory (contains lora_finetuning/ and sarvam_v1_data/)
   FAST_SUITE_SSD: path to local SSD for cache/suite files (default: /mnt/localssd/$USER)
   FAST_SUITE_FILE: alternative clip list (default: $FAST_SUITE_SSD/fast_suite/suite_v1.jsonl)
   Or individually:
-  SARVAM_LORA_FINETUNING: path to sarvam_v7/lora_finetuning (for .env.run)
-  SARVAM_V7_DATA: path to sarvam_v7_data (for val.jsonl, val_pairs.staged.jsonl)
+  SARVAM_LORA_FINETUNING: path to sarvam_v1/lora_finetuning (for .env.run)
+  SARVAM_V1_DATA: path to sarvam_v1_data (for val.jsonl, val_pairs.staged.jsonl)
 """
 import argparse
 import hashlib
@@ -40,16 +40,16 @@ QUOTAS = [("real_long", 30), ("real_numbers", 30), ("real_other", 80), ("syn_lon
 USER = os.environ.get("USER", "unknown")
 
 # Configurable paths via environment variables
-SARVAM_V7_ROOT = os.environ.get("SARVAM_V7_ROOT")
+SARVAM_V1_ROOT = os.environ.get("SARVAM_V1_ROOT")
 FAST_SUITE_SSD = Path(os.environ.get("FAST_SUITE_SSD", f"/mnt/localssd/{USER}"))
 
-if SARVAM_V7_ROOT:
-    SARVAM_V7_ROOT = Path(SARVAM_V7_ROOT)
-    SARVAM_LORA_FINETUNING = SARVAM_V7_ROOT / "lora_finetuning"
-    DATA_ROOT = SARVAM_V7_ROOT / "sarvam_v7_data"
+if SARVAM_V1_ROOT:
+    SARVAM_V1_ROOT = Path(SARVAM_V1_ROOT)
+    SARVAM_LORA_FINETUNING = SARVAM_V1_ROOT / "lora_finetuning"
+    DATA_ROOT = SARVAM_V1_ROOT / "sarvam_v1_data"
 else:
     SARVAM_LORA_FINETUNING = Path(os.environ.get("SARVAM_LORA_FINETUNING", Path.home() / "sarvam_v7" / "lora_finetuning"))
-    DATA_ROOT = Path(os.environ.get("SARVAM_V7_DATA", Path.home() / "sarvam_v7_data"))
+    DATA_ROOT = Path(os.environ.get("SARVAM_V1_DATA", Path.home() / "sarvam_v1_data"))
 
 # FAST_SUITE_FILE: an alternative clip list (e.g. held-out real noise for the noise patch); default unchanged
 SUITE = Path(os.environ.get("FAST_SUITE_FILE") or FAST_SUITE_SSD / "fast_suite" / "suite_v1.jsonl")

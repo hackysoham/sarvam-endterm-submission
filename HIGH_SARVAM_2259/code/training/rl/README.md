@@ -1,4 +1,4 @@
-# RL stage for the streaming Hindi→English S2ST model (Hibiki-Zero 3B, v9_best start)
+# RL stage for the streaming Hindi→English S2ST model (Hibiki-Zero 3B, v2_best start)
 
 GRPO-style RL with a rank-16 LoRA on the temporal transformer. The method, seeds, configs and reproducibility notes are in `TRAINING_RL.md`; the full specification is in `docs/`.
 

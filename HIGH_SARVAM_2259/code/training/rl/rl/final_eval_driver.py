@@ -1,11 +1,11 @@
 """Official test evaluation of the RL pick (RL_FINAL_EVAL), run by scripts/05_final_eval.sh inside the team's
-evaluation environment (cwd ~/sarvam_v7/lora_finetuning, `uv run --env-file .env.run`). Stdlib + sarvam_lora_sft only.
+evaluation environment (cwd ~/sarvam_v1/lora_finetuning, `uv run --env-file .env.run`). Stdlib + sarvam_lora_sft only.
 
-Same method as cluster/eval_scaled_run.sh (v9xdep040ta060): configs/variants/v9_eval.yaml, prepare_model_folder,
+Same method as cluster/eval_scaled_run.sh (v2xdep040ta060): configs/variants/v2_eval.yaml, prepare_model_folder,
 6 staggered Stage A shards (SARVAM_EVAL_SHARD=k/6), merge, calibrated rebuild (0.0248 s), run_evaluation, test ids
 sha 2910825e. Only out_root / models_dir point to $RL_SCRATCH/final (write roots); nothing else is written.
 
-    python final_eval_driver.py smoke   # first test id of each shard, v9_best (must reproduce its official text) + RL pick
+    python final_eval_driver.py smoke   # first test id of each shard, v2_best (must reproduce its official text) + RL pick
     python final_eval_driver.py full    # 1998 clips, RL pick
 """
 from __future__ import annotations
@@ -25,9 +25,9 @@ OUT = FINAL / "eval_runs"
 MODELS = FINAL / "eval_models"
 N = 6
 SHA = "2910825e"
-V9_CKPT = Path(f"/mnt/localssd/{os.environ['USER']}/lora_runs/sarvam_v7/v9_full/checkpoints/v9s1500_xdep040ta060")
-V9_OFFICIAL = Path(f"/mnt/localssd/{os.environ['USER']}/eval_runs/v9xdep040ta060_cal_{SHA}/per_record_results.jsonl")
-TEST = Path.home() / "sarvam_v7_data/splits/test.jsonl"
+V9_CKPT = Path(f"/mnt/localssd/{os.environ['USER']}/lora_runs/sarvam_v1/v2_full/checkpoints/v2s1500_xdep040ta060")
+V9_OFFICIAL = Path(f"/mnt/localssd/{os.environ['USER']}/eval_runs/v2xdep040ta060_cal_{SHA}/per_record_results.jsonl")
+TEST = Path.home() / "sarvam_v1_data/splits/test.jsonl"
 
 
 def say(m):
@@ -45,7 +45,7 @@ def setup(ids_file: Path):
     from sarvam_lora_sft.config import load_config
     from sarvam_lora_sft.evaluation import check_ready, collect_secrets, evaluation_section, preflight_tokens
     os.environ["EVAL_TEST_IDS"] = str(ids_file)
-    config = load_config("configs/variants/v9_eval.yaml")
+    config = load_config("configs/variants/v2_eval.yaml")
     config["evaluation"]["out_root"] = str(_inside(OUT))
     config["evaluation"]["models_dir"] = str(_inside(MODELS))
     check_ready(config)
@@ -132,7 +132,7 @@ def cmd_smoke():
     v9dir = _inside(MODELS / V9_CKPT.name)
     v9dir.mkdir(parents=True, exist_ok=True)
     if not (v9dir / "model.safetensors").is_file():                     # a copy: the official folder is read-only
-        shutil.copy2(SCR / "models/v9_best/model.safetensors", v9dir / "model.safetensors.tmp")
+        shutil.copy2(SCR / "models/v2_best/model.safetensors", v9dir / "model.safetensors.tmp")
         os.replace(v9dir / "model.safetensors.tmp", v9dir / "model.safetensors")
     v9folder, _ = prepare_model_folder(config, str(V9_CKPT))
     res = {}
@@ -147,9 +147,9 @@ def cmd_smoke():
         keys = [k for k in fields if k in o]
         cmp_.append(dict(id=rid, keys=keys, same=bool(keys) and all(fields[k] == o[k] for k in keys)))
     v9_ok = len(cmp_) == N and all(c["same"] for c in cmp_)
-    res["v9_best"] = dict(n=len(cmp_), identical=sum(c["same"] for c in cmp_), detail=cmp_)
-    print(f"{'PASS' if v9_ok else 'FAIL'}: smoke_v9_best | {res['v9_best']['identical']}/{len(cmp_)} clips reproduce the "
-          f"official v9xdep040ta060 text (first clip of each shard, same seed)", flush=True)
+    res["v2_best"] = dict(n=len(cmp_), identical=sum(c["same"] for c in cmp_), detail=cmp_)
+    print(f"{'PASS' if v9_ok else 'FAIL'}: smoke_v2_best | {res['v2_best']['identical']}/{len(cmp_)} clips reproduce the "
+          f"official v2xdep040ta060 text (first clip of each shard, same seed)", flush=True)
     folder, fw = rl_folder(config)
     raw = stage_a(config, secrets, section, folder, "smoke_rl_raw")
     n = sum(1 for k in range(N) for _ in open(raw / "shards" / str(k) / "per_record_results.jsonl"))

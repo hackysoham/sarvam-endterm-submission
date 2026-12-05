@@ -1,14 +1,14 @@
-"""v9_best from its Hub repo (user, 2026-12-04): namang34/sarvam-hibiki-v9-lora-dep040-ta060, read-only, with
+"""v2_best from its Hub repo (user, 2026-12-04): namang34/sarvam-hibiki-v2-lora-dep040-ta060, read-only, with
 HF_TOKEN_RESULTS (same namang34 account; no third token).
 
-    python -m rl.v9hub inspect     -> configs/v9_hub.json: pinned commit, file list (size, LFS sha256), small
+    python -m rl.v2hub inspect     -> configs/v2_hub.json: pinned commit, file list (size, LFS sha256), small
                                       metadata files (README / *.json / *.yaml) downloaded and shown, weight kind
 Rules (user: "if anything is missing or unexpected, notify me and ask before deciding"):
   - exactly one weights file must be identifiable (one *.safetensors, or one adapter-named / one >= 3 GB file);
     anything else -> FAIL with the listing, nothing is guessed
   - every later download uses the pinned commit sha, never "main"
-  - a local copy on the node is used only if its sha256 equals the repo file's LFS sha256; a local v9_best-like file
-    that differs -> FAIL (ask), unless V9_SOURCE=hub (use the repo) or V9_SOURCE=local (use V9_BEST_* paths) is set
+  - a local copy on the node is used only if its sha256 equals the repo file's LFS sha256; a local v2_best-like file
+    that differs -> FAIL (ask), unless V2_SOURCE=hub (use the repo) or V2_SOURCE=local (use V2_BEST_* paths) is set
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ SMALL_MAX = 256 * 1024
 MERGED_MIN = 3 << 30
 
 
-class V9SourceProblem(SystemExit):
+class V2SourceProblem(SystemExit):
     pass
 
 
@@ -36,28 +36,28 @@ def _redact(t: str) -> str:
 def inspect() -> dict:
     from . import hub
     a = hub.api("HF_TOKEN_RESULTS")
-    info = a.repo_info(hub.V9_REPO, repo_type="model")
+    info = a.repo_info(hub.V2_REPO, repo_type="model")
     sha = info.sha
     files = []
-    for e in a.list_repo_tree(hub.V9_REPO, repo_type="model", revision=sha, recursive=True):
+    for e in a.list_repo_tree(hub.V2_REPO, repo_type="model", revision=sha, recursive=True):
         if getattr(e, "size", None) is None:          # folders
             continue
         lfs = getattr(e, "lfs", None)
         lsha = (lfs.get("sha256") if isinstance(lfs, dict) else getattr(lfs, "sha256", None)) if lfs else None
         files.append({"path": e.path, "size": int(e.size), "lfs_sha256": lsha})
-    d = {"repo": hub.V9_REPO, "revision": sha, "private": getattr(info, "private", None), "files": files,
+    d = {"repo": hub.V2_REPO, "revision": sha, "private": getattr(info, "private", None), "files": files,
          "metadata": {}, "problems": []}
-    meta_dir = scratch() / "v9_hub" / sha
+    meta_dir = scratch() / "v2_hub" / sha
     for f in files:
         if f["path"].endswith(SMALL_EXT) and f["size"] <= SMALL_MAX:
-            p = hub.download_v9(f["path"], revision=sha, local_dir=str(meta_dir))
+            p = hub.download_v2(f["path"], revision=sha, local_dir=str(meta_dir))
             d["metadata"][f["path"]] = _redact(Path(p).read_text(encoding="utf-8", errors="replace"))[:20000]
     st = [f for f in files if f["path"].endswith(".safetensors")]
-    want = os.environ.get("V9_REPO_FILE", "").strip()       # set by the user's decision (configs/rl.env)
+    want = os.environ.get("V2_REPO_FILE", "").strip()       # set by the user's decision (configs/rl.env)
     if want:
         w = next((f for f in st if f["path"] == want), None)
         if w is None:
-            d["problems"].append(f"V9_REPO_FILE={want!r} is not a .safetensors file in the repo ({[f['path'] for f in st]})")
+            d["problems"].append(f"V2_REPO_FILE={want!r} is not a .safetensors file in the repo ({[f['path'] for f in st]})")
     elif len(st) == 1:
         w = st[0]
     else:
@@ -91,7 +91,7 @@ def inspect() -> dict:
                 if isinstance(j.get(k), dict):
                     gen[f"{name}:{k}"] = j[k]
     d["sampling_in_repo"] = gen
-    write_json(ROOT / "configs/v9_hub.json", d)
+    write_json(ROOT / "configs/v2_hub.json", d)
     return d
 
 
@@ -103,24 +103,24 @@ def local_identical(path: str | Path, w: dict) -> bool:
 
 def resolve(disc: dict) -> dict:
     """-> {"path": local file to use (None = download), "hub": {...}, "kind": merged|adapter, "note": ...}."""
-    hub_json = ROOT / "configs/v9_hub.json"
+    hub_json = ROOT / "configs/v2_hub.json"
     if not hub_json.is_file():
-        raise V9SourceProblem("configs/v9_hub.json missing: run `python -m rl.v9hub inspect` (setup_env.sh does)")
+        raise V2SourceProblem("configs/v2_hub.json missing: run `python -m rl.v2hub inspect` (setup_env.sh does)")
     d = json.loads(hub_json.read_text(encoding="utf-8"))
     if d.get("problems"):
-        raise V9SourceProblem("v9_best repo problem(s): " + "; ".join(d["problems"]) + " -> ask the user")
+        raise V2SourceProblem("v2_best repo problem(s): " + "; ".join(d["problems"]) + " -> ask the user")
     w = d["weights"]
-    source = os.environ.get("V9_SOURCE", "").strip().lower()
-    cands = disc.get("merged_v9best", []) if w["kind"] == "merged" else disc.get("dep040_adapters", [])
+    source = os.environ.get("V2_SOURCE", "").strip().lower()
+    cands = disc.get("merged_v2best", []) if w["kind"] == "merged" else disc.get("dep040_adapters", [])
     same = [c for c in cands if Path(c).is_file() and Path(c).stat().st_size == w["size"]]
     for c in same:
         if local_identical(c, w):
             return {"path": c, "kind": w["kind"], "hub": d, "note": f"local copy {c} is identical to the repo file"}
     if cands and source != "hub":
-        raise V9SourceProblem(
-            f"local v9_best-like {w['kind']} file(s) {cands} differ from {d['repo']}@{d['revision'][:8]}:{w['path']} "
-            "(size/sha256). Not choosing on my own: set V9_SOURCE=hub in configs/rl.env to use the repo file, or "
-            "V9_SOURCE=local with V9_BEST_WEIGHTS / V9_BEST_ADAPTER to use a local one, after checking with the user.")
+        raise V2SourceProblem(
+            f"local v2_best-like {w['kind']} file(s) {cands} differ from {d['repo']}@{d['revision'][:8]}:{w['path']} "
+            "(size/sha256). Not choosing on my own: set V2_SOURCE=hub in configs/rl.env to use the repo file, or "
+            "V2_SOURCE=local with V2_BEST_WEIGHTS / V2_BEST_ADAPTER to use a local one, after checking with the user.")
     return {"path": None, "kind": w["kind"], "hub": d, "note": f"download {d['repo']}@{d['revision'][:8]}:{w['path']}"}
 
 
@@ -135,16 +135,16 @@ def fetch(plan: dict) -> Path:
     if not (target.is_file() and target.stat().st_size == w["size"]):
         disk_guard(dest, w["size"], label=f"download {w['path']}")
         log(f"downloading {d['repo']}@{d['revision'][:8]}:{w['path']} ({w['size'] / 2**30:.2f} GB)")
-        hub.download_v9(w["path"], revision=d["revision"], local_dir=str(dest))
+        hub.download_v2(w["path"], revision=d["revision"], local_dir=str(dest))
     got = sha256_file(target)
     if got != w["lfs_sha256"]:
-        raise V9SourceProblem(f"downloaded {w['path']} sha256 {got[:12]} != repo LFS sha256 {w['lfs_sha256'][:12]}")
+        raise V2SourceProblem(f"downloaded {w['path']} sha256 {got[:12]} != repo LFS sha256 {w['lfs_sha256'][:12]}")
     return target
 
 
 def main():
     if sys.argv[1:] != ["inspect"]:
-        raise SystemExit("usage: python -m rl.v9hub inspect")
+        raise SystemExit("usage: python -m rl.v2hub inspect")
     d = inspect()
     print(f"repo {d['repo']} @ {d['revision']} (private={d['private']})")
     for f in d["files"]:

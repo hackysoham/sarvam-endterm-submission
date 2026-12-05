@@ -1,8 +1,8 @@
-"""v9 silence plan - re-exported from training_pair_construction.silence_v9 to avoid duplication.
+"""v2 silence plan - re-exported from training_pair_construction.silence_v2 to avoid duplication.
 
-See training_pair_construction/silence_v9.py for the full implementation and docs.
+See training_pair_construction/silence_v2.py for the full implementation and docs.
 """
-from training_pair_construction.silence_v9 import *  # noqa: F403,F401
+from training_pair_construction.silence_v2 import *  # noqa: F403,F401
 
 # Ensure all public symbols are available
 __all__ = [

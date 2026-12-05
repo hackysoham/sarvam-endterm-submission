@@ -1,4 +1,4 @@
-# LoRA scaling bundle (v9 adapter -> x0.65 -> dep040 @ temp 0.6)
+# LoRA scaling bundle (v2 adapter -> x0.65 -> dep040 @ temp 0.6)
 Full story + all result tables: CHAT_CONTEXT_scale_sweep_to_dep040.md
 
 1_lora_scaling/       uniform scale: make_scaled_adapter.py (lora_B x s), run_scale_lane.sh (generate on val),
@@ -11,5 +11,5 @@ Full story + all result tables: CHAT_CONTEXT_scale_sweep_to_dep040.md
 common_eval/          fast_suite.py (validation generator, --temp-audio flag), eval_par.* (parallel scoring),
                       eval_shards_only.sh, rebuild_calibrated.py, evaluation.py (applies LM_GEN_OVERRIDE.json)
 
-Scripts expect the repo layout ~/sarvam_v7/lora_finetuning/{cluster,src} and /mnt/localssd/$USER. No secrets inside:
+Scripts expect the repo layout ~/sarvam_v1/lora_finetuning/{cluster,src} and /mnt/localssd/$USER. No secrets inside:
 tokens/keys are asked at hidden prompts.

@@ -15,6 +15,6 @@ os.environ.setdefault("RL_ROOT", str(ROOT))
 os.environ.setdefault("RL_SCRATCH", str(Path(tempfile.gettempdir()).resolve()))
 os.environ.pop("HF_HOME", None)
 import rl.common  # noqa: E402,F401  (fix ROOT before any test monkeypatches RL_ROOT)
-# tests must not see the live run's v9_best selection (scripts/env.sh exports configs/rl.env)
-for _v in ("V9_REPO_FILE", "V9_SOURCE", "V9_BEST_WEIGHTS", "V9_BEST_ADAPTER"):
+# tests must not see the live run's v2_best selection (scripts/env.sh exports configs/rl.env)
+for _v in ("V2_REPO_FILE", "V2_SOURCE", "V2_BEST_WEIGHTS", "V2_BEST_ADAPTER"):
     os.environ.pop(_v, None)

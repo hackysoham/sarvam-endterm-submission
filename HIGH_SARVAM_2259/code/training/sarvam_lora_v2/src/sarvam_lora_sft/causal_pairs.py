@@ -27,7 +27,7 @@ policy, and the English word timings (``words``: per en_text token, and
 Augmentation & Silence Configuration (v2):
   * Hindi source augmentation: seeded DynamicAugmenter (noise, gain, rir, bandpass,
     time_mask, polarity) at 24 kHz; timing augmentations disabled by default.
-  * English target silence: v9 policy (tight_budget4_sent3_comma3_src1) with
+  * English target silence: v2 policy (tight_budget4_sent3_comma3_src1) with
     head_frames, insertions, tail_frames, fade_ms=5ms, source_tail_cap_s=1s.
 """
 
@@ -51,7 +51,7 @@ from training_pair_construction import (
     PLAN_POLICY,
     AUGMENT_CONFIG,
     AUGMENT_CONFIG_SHA256,
-    SILENCE_POLICY_V9,
+    SILENCE_POLICY_V2,
     SILENCE_POLICY_NAME,
 )
 
@@ -204,19 +204,19 @@ def build_pair_manifest(
                 "silence": {
                     "policy": SILENCE_POLICY_NAME,
                     "config": {
-                        "lookahead": SILENCE_POLICY_V9.lookahead,
-                        "margin_s": SILENCE_POLICY_V9.margin_s,
-                        "cap_mid_s": SILENCE_POLICY_V9.cap_mid_s,
-                        "cap_punct_s": SILENCE_POLICY_V9.cap_punct_s,
-                        "cap_sent_s": SILENCE_POLICY_V9.cap_sent_s,
-                        "sent_hold_s": SILENCE_POLICY_V9.sent_hold_s,
-                        "punct_hold_s": SILENCE_POLICY_V9.punct_hold_s,
-                        "head_budget_s": SILENCE_POLICY_V9.head_budget_s,
-                        "tail_s": SILENCE_POLICY_V9.tail_s,
-                        "fade_ms": SILENCE_POLICY_V9.fade_ms,
-                        "gap_min_s": SILENCE_POLICY_V9.gap_min_s,
-                        "max_head_s": SILENCE_POLICY_V9.max_head_s,
-                        "source_tail_cap_s": SILENCE_POLICY_V9.source_tail_cap_s,
+                        "lookahead": SILENCE_POLICY_V2.lookahead,
+                        "margin_s": SILENCE_POLICY_V2.margin_s,
+                        "cap_mid_s": SILENCE_POLICY_V2.cap_mid_s,
+                        "cap_punct_s": SILENCE_POLICY_V2.cap_punct_s,
+                        "cap_sent_s": SILENCE_POLICY_V2.cap_sent_s,
+                        "sent_hold_s": SILENCE_POLICY_V2.sent_hold_s,
+                        "punct_hold_s": SILENCE_POLICY_V2.punct_hold_s,
+                        "head_budget_s": SILENCE_POLICY_V2.head_budget_s,
+                        "tail_s": SILENCE_POLICY_V2.tail_s,
+                        "fade_ms": SILENCE_POLICY_V2.fade_ms,
+                        "gap_min_s": SILENCE_POLICY_V2.gap_min_s,
+                        "max_head_s": SILENCE_POLICY_V2.max_head_s,
+                        "source_tail_cap_s": SILENCE_POLICY_V2.source_tail_cap_s,
                     },
                 },
                 "hashes": {

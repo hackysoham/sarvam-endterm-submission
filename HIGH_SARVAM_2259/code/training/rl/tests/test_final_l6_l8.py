@@ -1,4 +1,4 @@
-"""L6 (private repo), L7 (compare_final on v10 vs v9_best), L8 (shell checks on 04/05 run in test_shell_l5)."""
+"""L6 (private repo), L7 (compare_final on v10 vs v2_best), L8 (shell checks on 04/05 run in test_shell_l5)."""
 import re
 from pathlib import Path
 from types import SimpleNamespace
@@ -87,7 +87,7 @@ def test_l7_compare_final_v10_vs_v9best(tmp_path):
     from rl.compare_final import run
     res = run(FIX / "per_record_results_v10.jsonl", ROOT / "inputs/per_record_results_65_dep40.jsonl",
               ROOT / "inputs/per_record_results_base.jsonl", tmp_path, label="v10", n_boot=300)
-    v9 = res["comparisons"]["v9_best"]
+    v2 = res["comparisons"]["v2_best"]
     assert v9["n_shared"] == 1000
     m = v9["slices"]["overall"]["metrics"]
     assert m["metricx (T1, lower=better)"]["diff"] == pytest.approx(0.70, abs=0.01)

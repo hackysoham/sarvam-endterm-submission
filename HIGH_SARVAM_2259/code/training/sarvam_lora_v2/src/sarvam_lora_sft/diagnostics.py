@@ -1,4 +1,4 @@
-"""v7 diagnostics: learning-rate sweep and base-model end-marker check."""
+"""v1 diagnostics: learning-rate sweep and base-model end-marker check."""
 
 from __future__ import annotations
 

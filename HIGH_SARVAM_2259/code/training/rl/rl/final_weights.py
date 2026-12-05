@@ -6,7 +6,7 @@ W = W_v9best + S * (alpha/rank) * B @ A for every RL LoRA module (fp32 math, sav
 $RL_SCRATCH/final/eval_models/NAME/model.safetensors (prepare_model_folder skips its own merge when this file
 exists) + $RL_SCRATCH/final/ckpts/NAME/{LM_GEN_OVERRIDE.json, RL_FROM.json} (the "checkpoint" handed to
 prepare_model_folder; LM_GEN_OVERRIDE carries the sampling settings). Verified: logits of the exported weights vs
-v9_best + adapter on a random input. Writes configs/final_weights.json (sha256 + exact settings for 05).
+v2_best + adapter on a random input. Writes configs/final_weights.json (sha256 + exact settings for 05).
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ def main(argv=None) -> int:
     ap.add_argument("--scale", type=float, default=1.0)
     ap.add_argument("--temp-text", type=float, required=True)
     ap.add_argument("--name", default="rl_pick")
-    ap.add_argument("--model-dir", default=str(scratch() / "models" / "v9_best"))
+    ap.add_argument("--model-dir", default=str(scratch() / "models" / "v2_best"))
     a = ap.parse_args(argv)
     import torch
     from safetensors.torch import load_file, save_file
@@ -46,14 +46,14 @@ def main(argv=None) -> int:
         for name, m in policy.lora_modules(lm):
             key = name + ".weight"
             if key not in sd:
-                raise SystemExit(f"{key} not in v9_best weights: cannot merge")
+                raise SystemExit(f"{key} not in v2_best weights: cannot merge")
             delta = (m.rl_lora_B.float() @ m.rl_lora_A.float()) * m.rl_scale
             sd[key] = (sd[key].float() + delta.cpu()).to(sd[key].dtype)
             n += 1
     out = prepare_write(dest)
     save_file(sd, str(out), metadata={"format": "pt"})
     sha = sha256_file(out)
-    # verify: exported weights (fresh load) vs v9_best + adapter, same input
+    # verify: exported weights (fresh load) vs v2_best + adapter, same input
     g = torch.Generator().manual_seed(0)
     S = 40
     text = torch.randint(4, 1000, (1, S), generator=g).cuda()
@@ -85,7 +85,7 @@ def main(argv=None) -> int:
     override = dict(cfg.get("lm_gen_config", {}), temp_text=a.temp_text)
     write_json(ck / "LM_GEN_OVERRIDE.json", override)
     write_json(ck / "RL_FROM.json", dict(adapter=a.adapter, adapter_sha256=sha256_file(a.adapter), scale=a.scale,
-                                         base="v9_best", base_sha256=sha256_file(src), modules=n))
+                                         base="v2_best", base_sha256=sha256_file(src), modules=n))
     res = dict(name=a.name, weights=str(out), sha256=sha, ckpt_dir=str(ck), models_dir=str(out.parent.parent),
                lm_gen_config=override, adapter=a.adapter, scale=a.scale, merged_modules=n,
                verify_max_abs_text_logit_diff=diff, verified=ok)

@@ -10,10 +10,10 @@ Whisper transcript) for pt_dep040 / pt_dep100 vs pt_seed2.
 LLM keys: copied in memory from a running x065 scorer (never printed or written).
 
 External dependencies (set via env vars):
-  SARVAM_V7_ROOT: path to sarvam_v7 directory (contains lora_finetuning/)
+  SARVAM_V1_ROOT: path to sarvam_v7 directory (contains lora_finetuning/)
   PART_ROUND_SSD: path to local SSD for logs/results (default: /mnt/localssd/$USER)
   Or individually:
-  SARVAM_LORA_FINETUNING: path to sarvam_v7/lora_finetuning
+  SARVAM_LORA_FINETUNING: path to sarvam_v1/lora_finetuning
   GATE0_PYTHON: path to gate0 venv python
   EVAL_PYTHON: path to eval venv python
   JUDGE_PYTHON: path to judge venv python (with openai)
@@ -28,10 +28,10 @@ from pathlib import Path
 USER = os.environ.get("USER", "unknown")
 PART_ROUND_SSD = Path(os.environ.get("PART_ROUND_SSD", f"/mnt/localssd/{USER}"))
 
-SARVAM_V7_ROOT = os.environ.get("SARVAM_V7_ROOT")
-if SARVAM_V7_ROOT:
-    SARVAM_V7_ROOT = Path(SARVAM_V7_ROOT)
-    REPO = SARVAM_V7_ROOT / "lora_finetuning"
+SARVAM_V1_ROOT = os.environ.get("SARVAM_V1_ROOT")
+if SARVAM_V1_ROOT:
+    SARVAM_V1_ROOT = Path(SARVAM_V1_ROOT)
+    REPO = SARVAM_V1_ROOT / "lora_finetuning"
 else:
     REPO = Path(os.environ.get("SARVAM_LORA_FINETUNING", Path.home() / "sarvam_v7" / "lora_finetuning"))
 

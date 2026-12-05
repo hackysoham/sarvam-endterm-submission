@@ -1,8 +1,8 @@
-"""Locate (or merge) the v9_best start weights and build a model folder fast_suite can load.
+"""Locate (or merge) the v2_best start weights and build a model folder fast_suite can load.
 
-v9_best = 65_dep40: base + 0.65 * delta_v9 (temporal), depth-transformer delta x 0.4, already baked
+v2_best = 65_dep40: base + 0.65 * delta_v2 (temporal), depth-transformer delta x 0.4, already baked
 into a scaled adapter ("dep040") by the team. Merging = W + scaling * B @ A for every adapted Linear
-(the v9 recipe in sarvam_lora_sft/export.py), saved in BF16, reloaded and checked on random tokens.
+(the v2 recipe in sarvam_lora_sft/export.py), saved in BF16, reloaded and checked on random tokens.
 
   python -m rl.weights discover            # writes configs/discovered.json, prints candidates
   python -m rl.weights build OUT_DIR       # model folder (merge if needed) + start_weights.json
@@ -27,7 +27,7 @@ DEP_RE = re.compile(r"dep0?40|65_dep40|x065_dep", re.I)
 
 
 def _own_dirs() -> set:
-    """Our own job folder and scratch: never searched (they hold copies of v9_best made by this code)."""
+    """Our own job folder and scratch: never searched (they hold copies of v2_best made by this code)."""
     return {str(Path(os.environ[v]).expanduser().absolute()) for v in ("RL_ROOT", "RL_SCRATCH") if os.environ.get(v)}
 
 
@@ -46,7 +46,7 @@ def _walk(roots, max_depth=7):
 
 
 def read_env_run() -> dict:
-    p = HOME / "sarvam_v7/lora_finetuning/.env.run"
+    p = HOME / "sarvam_v1/lora_finetuning/.env.run"
     env = {}
     if p.is_file():
         for line in p.read_text().splitlines():
@@ -79,14 +79,14 @@ def discover() -> dict:
                 found["fast_suite_files"].append(str(d / f))
         if d.name == "fast_suite":
             found["fast_suite_files"] += [str(d / f) for f in files if f.endswith((".jsonl", ".meta.json"))
-                                          and ("dep04" in f or "suite_v1" in f or "v9x" in f)]
+                                          and ("dep04" in f or "suite_v1" in f or "v2x" in f)]
     for k in ("merged_v9best", "dep040_adapters", "fast_suite_files", "count_negations"):
         found[k] = sorted(set(found[k]))
     ck = env.get("SARVAM_CHECKPOINT")
     if ck and Path(ck).is_file():
         found["base_checkpoints"].append(ck)
-    for v in (HOME / "sarvam_v7/lora_finetuning/evaluation/.venv", HOME / "venvs/sarvam-lora",
-              HOME / "sarvam_v7/lora_finetuning/.venv"):
+    for v in (HOME / "sarvam_v1/lora_finetuning/evaluation/.venv", HOME / "venvs/sarvam-lora",
+              HOME / "sarvam_v1/lora_finetuning/.venv"):
         if (v / "bin/python").exists():
             found["venvs"].append(str(v))
     return found
@@ -94,7 +94,7 @@ def discover() -> dict:
 
 # ----------------------------------------------------------------------------- merge
 def _yaml_lora_scaling(path: Path):
-    """lora.scaling from a team yaml (v9_eval.yaml is what the official export used for the dep040 adapter)."""
+    """lora.scaling from a team yaml (v2_eval.yaml is what the official export used for the dep040 adapter)."""
     if not path.is_file():
         return None
     text = path.read_text(encoding="utf-8", errors="replace")
@@ -118,8 +118,8 @@ def _yaml_lora_scaling(path: Path):
 
 
 def _scaling_for(adapter: Path, extra_dirs=()) -> tuple[float, str]:
-    """LoRA scaling for merging the v9_best adapter. Sources: metadata next to the adapter (or in the v9 repo's
-    files), then the official pipeline's v9_eval.yaml / v9_full.yaml. No default: if none is found, or two sources
+    """LoRA scaling for merging the v2_best adapter. Sources: metadata next to the adapter (or in the v2 repo's
+    files), then the official pipeline's v2_eval.yaml / v2_full.yaml. No default: if none is found, or two sources
     disagree, stop and ask the user."""
     found = []
     for d in (adapter.parent, *map(Path, extra_dirs)):
@@ -137,14 +137,14 @@ def _scaling_for(adapter: Path, extra_dirs=()) -> tuple[float, str]:
             lora = meta.get("lora") or (meta.get("resolved_config") or {}).get("lora") or {}
             if isinstance(lora, dict) and isinstance(lora.get("scaling"), (int, float)):
                 found.append((float(lora["scaling"]), f"{p}:lora.scaling"))
-    lf = Path(os.environ.get("OFFICIAL_EVAL_ROOT", HOME / "sarvam_v7/lora_finetuning"))
-    for y in (lf / "configs/variants/v9_eval.yaml", lf / "configs/variants/v9_full.yaml", lf / "configs/v9_full.yaml"):
+    lf = Path(os.environ.get("OFFICIAL_EVAL_ROOT", HOME / "sarvam_v1/lora_finetuning"))
+    for y in (lf / "configs/variants/v2_eval.yaml", lf / "configs/variants/v2_full.yaml", lf / "configs/v2_full.yaml"):
         v = _yaml_lora_scaling(y)
         if v is not None:
             found.append((v, f"{y}:lora.scaling"))
     if not found:
         raise SystemExit(f"LoRA scaling for {adapter} not found (no SCALED_FROM/adapter_config/metadata json, no "
-                         "v9_eval.yaml lora.scaling). Not guessing: ask the user for the scaling.")
+                         "v2_eval.yaml lora.scaling). Not guessing: ask the user for the scaling.")
     values = {round(v, 6) for v, _ in found}
     if len(values) > 1:
         raise SystemExit(f"LoRA scaling sources disagree for {adapter}: {found}. Not choosing: ask the user.")
@@ -217,9 +217,9 @@ def merge_adapter(base_weights, adapter, config_path, mimi, tokenizer, out_file:
     sd = {k: v.detach().cpu().contiguous() for k, v in lm.state_dict().items()}
     from .safety import disk_guard, prepare_write
     out_file = prepare_write(out_file)
-    disk_guard(out_file.parent, int(Path(base_weights).stat().st_size * 1.05), label="merged v9_best weights")
+    disk_guard(out_file.parent, int(Path(base_weights).stat().st_size * 1.05), label="merged v2_best weights")
     partial = prepare_write(out_file.with_name(".partial." + out_file.name))
-    save_file(sd, str(partial), metadata={"format": "hibiki_zero_lm_merged", "source": "rl v9_best merge"})
+    save_file(sd, str(partial), metadata={"format": "hibiki_zero_lm_merged", "source": "rl v2_best merge"})
     # verify: reload through moshi's loader, compare logits on random tokens
     fresh = checkpoint_info(partial, config_path, mimi, tokenizer).get_moshi(device="cuda", dtype=torch.bfloat16).eval()
     g = torch.Generator().manual_seed(0)
@@ -270,7 +270,7 @@ def build_folder(out_dir: Path, weights: Path, config_path: Path, mimi: Path, to
 
 
 def resolve_inputs(disc: dict) -> dict:
-    """Pick the v9_best source: env overrides (configs/rl.env) win, else a unique discovered candidate."""
+    """Pick the v2_best source: env overrides (configs/rl.env) win, else a unique discovered candidate."""
     env = disc.get("env_run", {})
     pick = dict(
         merged=os.environ.get("V9_BEST_WEIGHTS") or None,
@@ -281,7 +281,7 @@ def resolve_inputs(disc: dict) -> dict:
         tokenizer=os.environ.get("TEXT_TOKENIZER") or env.get("SARVAM_TOKENIZER"),
     )
     if not pick["merged"] and not pick["adapter"]:
-        # the user named the v9_best repo (namang34/sarvam-hibiki-v9-lora-dep040-ta060) as the source of truth
+        # the user named the v2_best repo (namang34/sarvam-hibiki-v9-lora-dep040-ta060) as the source of truth
         from .v9hub import resolve
         plan = resolve(disc)
         pick["hub_plan"] = plan
@@ -301,7 +301,7 @@ def build(out_dir: Path) -> dict:
     out_dir = Path(out_dir)
     rec_path = out_dir / "start_weights.json"
     if rec_path.exists() and (out_dir / "model.safetensors").exists():
-        log(f"v9_best folder already built: {out_dir}")
+        log(f"v2_best folder already built: {out_dir}")
         return json.loads(rec_path.read_text())
     plan = pick.get("hub_plan")
     source = {}
@@ -313,16 +313,16 @@ def build(out_dir: Path) -> dict:
             from .v9hub import fetch
             pick[plan["kind"]] = str(fetch(plan))
             source["note"] = f"downloaded to {pick[plan['kind']]} (sha256 verified)"
-        log(f"v9_best source: {source}")
+        log(f"v2_best source: {source}")
     meta_dirs = [plan["hub"]["meta_dir"]] if plan else []
     if pick["merged"]:
         weights = Path(pick["merged"])
-        recipe = dict(kind="existing merged v9_best", path=str(weights), source=source)
+        recipe = dict(kind="existing merged v2_best", path=str(weights), source=source)
         hub_cfg = (plan or {}).get("hub", {}).get("merged_config")
         src_cfg = Path(hub_cfg) if hub_cfg else weights.parent / "config.json"
         config_path = src_cfg if _is_moshi_config(src_cfg) else Path(pick["config"])
         if plan and hub_cfg and config_path != src_cfg:
-            raise SystemExit(f"{hub_cfg} from the v9_best repo is not a moshi LM config: ask the user")
+            raise SystemExit(f"{hub_cfg} from the v2_best repo is not a moshi LM config: ask the user")
         if plan:   # the repo ships the mimi + tokenizer for these weights: ours must be the same files
             comp = plan["hub"].get("companions") or {}
             for key in ("mimi", "tokenizer"):

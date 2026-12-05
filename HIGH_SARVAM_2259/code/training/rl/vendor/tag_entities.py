@@ -20,7 +20,7 @@ import spacy
 
 LABELS = {"PERSON", "NORP", "GPE", "LOC", "FAC", "ORG", "PRODUCT"}
 SKIP_WORDS = {"the", "mr", "mrs", "ms", "dr", "shri", "smt", "ji", "sir", "madam", "of", "and"}
-DATA = Path.home() / "sarvam_v7_data"
+DATA = Path.home() / "sarvam_v1_data"
 _PUNCT = re.compile(r"^[^\w']+|[^\w']+$")
 
 

@@ -265,7 +265,7 @@ def splice_plan(en_text, mfa_words, arrivals, hi_ends, lookahead, margin, gap_mi
 def apply_plan(y, sr, plan, fill=None):
     """Insert the plan's silence into a 1-D numpy waveform (trimmed audio). fill(n) -> samples.
 
-    v9 optional keys (absent = old behaviour, bit-identical): ``tail_frames`` (trailing silence
+    v2 optional keys (absent = old behaviour, bit-identical): ``tail_frames`` (trailing silence
     appended after the audio) and ``fade_ms`` (linear fade-out / fade-in of that many ms on the
     speech on both sides of every mid-utterance insertion, so cuts do not click)."""
     import numpy as np

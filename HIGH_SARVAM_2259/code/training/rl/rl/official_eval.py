@@ -2,8 +2,8 @@
 
     python -m rl.official_eval discover      -> configs/official_eval.json + readable lines
 
-Finds what RL_FINAL_EVAL §3 needs to reproduce v9_best's official run (tag v9xdep040ta060) exactly:
-  - the team pipeline folder (~/sarvam_v7/lora_finetuning), its eval venv, v9_eval.yaml, the test-id file
+Finds what RL_FINAL_EVAL §3 needs to reproduce v2_best's official run (tag v2xdep040ta060) exactly:
+  - the team pipeline folder (~/sarvam_v1/lora_finetuning), its eval venv, v2_eval.yaml, the test-id file
     (sha256 prefix 2910825e, 1,998 ids)
   - sha256 of the cluster copies of run_eval.py / evaluation.py / eval_live.py / rebuild_calibrated.py vs the
     local copies we read (inputs/official_eval_local_sha.json): a difference means the cluster code was patched
@@ -28,7 +28,7 @@ from .common import ROOT, write_json
 HOME = Path.home()
 USER = os.environ.get("USER", "")
 SSD = Path(f"/mnt/localssd/{USER}")
-LF = Path(os.environ.get("OFFICIAL_EVAL_ROOT", HOME / "sarvam_v7/lora_finetuning"))
+LF = Path(os.environ.get("OFFICIAL_EVAL_ROOT", HOME / "sarvam_v1/lora_finetuning"))
 TAG_RE = re.compile(r"dep0?40.*ta0?60|ta0?60.*dep0?40", re.I)
 FILES = {"run_eval.py": "evaluation/run_eval.py", "evaluation.py": "src/sarvam_lora_sft/evaluation.py",
          "eval_live.py": "cluster/eval_live.py", "rebuild_calibrated.py": "cluster/rebuild_calibrated.py",
@@ -92,11 +92,11 @@ def discover() -> dict:
                             "same_as_local_copy": (s == local_sha.get(name)) if s and name in local_sha else None}
     d["eval_venv"] = (LF / "evaluation/.venv/bin/python").is_file()
     d["eval_env_sh"] = (LF / "evaluation/env.sh").is_file()
-    d["v9_eval_yaml"] = str(LF / "configs/variants/v9_eval.yaml") if (LF / "configs/variants/v9_eval.yaml").is_file() else None
+    d["v9_eval_yaml"] = str(LF / "configs/variants/v2_eval.yaml") if (LF / "configs/variants/v2_eval.yaml").is_file() else None
     d["setup_sh"] = (LF / "setup.sh").is_file()
     d["uv"] = any(Path(p, "uv").is_file() for p in [HOME / ".local/bin", *os.environ.get("PATH", "").split(":")])
 
-    test = HOME / "sarvam_v7_data/splits/test.jsonl"
+    test = HOME / "sarvam_v1_data/splits/test.jsonl"
     d["test_ids"] = {"path": str(test), "exists": test.is_file()}
     if test.is_file() and (LF / "evaluation/test_ids.py").is_file():
         import importlib.util
@@ -158,7 +158,7 @@ def main():
     if sys.argv[1:] != ["discover"]:
         raise SystemExit("usage: python -m rl.official_eval discover")
     d = discover()
-    print(f"pipeline {d['pipeline_root']} exists={d['exists']} eval_venv={d['eval_venv']} v9_eval.yaml={bool(d['v9_eval_yaml'])}")
+    print(f"pipeline {d['pipeline_root']} exists={d['exists']} eval_venv={d['eval_venv']} v2_eval.yaml={bool(d['v9_eval_yaml'])}")
     print(f"test ids: {d['test_ids']}")
     for k, v in d["files"].items():
         print(f"  {k}: sha {v['sha256']} same_as_local={v['same_as_local_copy']}")

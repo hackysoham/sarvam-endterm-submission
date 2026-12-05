@@ -1,9 +1,9 @@
 # Sarvam Hibiki-Zero LoRA fine-tuning
 
-> **Bundle v7 (research-backed settings).** Use `configs/sarvam_lora_v7.yaml`
-> (normal Kyutai loss) for run 1, and `configs/sarvam_lora_v7_critical.yaml`
+> **Bundle v7 (research-backed settings).** Use `configs/sarvam_lora_v1.yaml`
+> (normal Kyutai loss) for run 1, and `configs/sarvam_lora_v1_critical.yaml`
 > (custom loss) only if there is time for run 2. Every setting is justified in
-> `V7_DECISIONS.md` (kept next to the bundle). Changes from v3:
+> `V1_DECISIONS.md` (kept next to the bundle). Changes from v3:
 >
 > - Loss = Kyutai's: semantic codebook ×100 (others ×1, normalized), PAD **and**
 >   EPAD at 0.5, text + audio 1:1. A test checks it equals moshi-finetune's formula.
@@ -17,7 +17,7 @@
 > - Still on hold: the team's own validation split (item 17) and the causal
 >   filter / English-shift question (item 15).
 >
-> **v7 data: team split + causal plan (replaces select-pairs / repair / causal filter).**
+> **v1 data: team split + causal plan (replaces select-pairs / repair / causal filter).**
 > English targets are the head-trimmed WAVs from `samplergugu/sarvam-checkpoint-ft-pairs`
 > padded with `en_causal_plan.jsonl` (`causal_offset.apply_plan`, before Mimi). Text
 > targets are the original `en_text.split()` tokens timed from the plan's `words_out`
@@ -30,12 +30,12 @@
 > ```sh
 > # split manifests: namang34/sarvam-hi-en-s2st-splits@1ad85592 (splits/train.jsonl, splits/val.jsonl)
 > uv run sarvam-lora-build-pairs --split-manifest splits/train.jsonl --plan en_causal_plan.jsonl \
->   --split-name train --output "$HOME/sarvam_v7_data/train_pairs.jsonl"
+>   --split-name train --output "$HOME/sarvam_v1_data/train_pairs.jsonl"
 > uv run sarvam-lora-build-pairs --split-manifest splits/val.jsonl --plan en_causal_plan.jsonl \
->   --split-name val --output "$HOME/sarvam_v7_data/val_pairs.jsonl"
+>   --split-name val --output "$HOME/sarvam_v1_data/val_pairs.jsonl"
 > # audio: Hindi from team2-2-59/sarvam-midterm-dataset@d2d8f9e, English from
 > # samplergugu/sarvam-checkpoint-ft-pairs@d51f339 (tokens asked at a hidden prompt)
-> uv run sarvam-lora-stage-audio --manifest "$HOME/sarvam_v7_data/train_pairs.jsonl" \
+> uv run sarvam-lora-stage-audio --manifest "$HOME/sarvam_v1_data/train_pairs.jsonl" \
 >   --part-a-root "$PART_A_AUDIO_ROOT" --part-b-root "$TRAIN_AUDIO_ROOT" --report train_audio_report.json
 > # overfit ~20 clips first (spec step 6), then decode them like the server
 > uv run --env-file .env sarvam-lora prepare-tokens --config $C --limit 20
@@ -52,7 +52,7 @@
 > **v7 order of work on the GPU node (inside tmux):**
 >
 > ```sh
-> C=configs/sarvam_lora_v7.yaml
+> C=configs/sarvam_lora_v1.yaml
 > # 1. Smoke test on ~10 pairs (include one ~60 s clip) with W&B offline
 > uv run --env-file .env sarvam-lora validate --config $C
 > uv run --env-file .env sarvam-lora prepare-tokens --config $C --limit 10
@@ -102,7 +102,7 @@
 > (`namang34/sarvam-base-checkpoint`) pushes the best-validation checkpoint (the one
 > the after-training eval scores; final step if no validation or if validation never
 > beat step 0, recorded in `adapter_config.json` `checkpoint_selection`) under
-> `lora_adapters/sarvam_lora_v7/step_XXXXXXXX/`: `adapter.safetensors`,
+> `lora_adapters/sarvam_lora_v1/step_XXXXXXXX/`: `adapter.safetensors`,
 > `adapter_config.json`, `README.md`, and `training_artifacts/` with
 > `training_run.jsonl` (production log), `train.jsonl` (append-only history),
 > `run_metadata.json` (asset + pair audio hashes, environment, trainable inventory),

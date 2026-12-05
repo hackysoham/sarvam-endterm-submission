@@ -5,7 +5,7 @@ embeddings, heads and Mimi stay frozen.
 The existing nn.Linear objects are turned into RLLoRALinear in place (class swap + two new parameters),
 so the 6 GB of base weights are not copied, isinstance(m, nn.Linear) still holds (moshi asserts it) and
 `.weight` is the untouched base weight. LoRA factors are fp32 master weights, cast to the activation dtype
-in forward. B starts at zero, so the policy starts exactly at v9_best.
+in forward. B starts at zero, so the policy starts exactly at v2_best.
 
 Reference policy = same module with the adapter switched off (adapter_off()); no second model copy.
 """

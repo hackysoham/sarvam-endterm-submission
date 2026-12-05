@@ -65,7 +65,7 @@ def _setup(tmp_path):
         "tokenizer_name": "tokenizer_spm_48k_multi6_2.model",
     }))
     config = {
-        "experiment": {"name": "sarvam_lora_v7"},
+        "experiment": {"name": "sarvam_lora_v1"},
         "assets": {
             "base_checkpoint": str(assets / "model.safetensors"),
             "upstream_config": str(assets / "config.json"),
@@ -173,7 +173,7 @@ def test_finetuned_eval_merges_once_then_reuses(tmp_path):
 
     secrets = {"HF_TOKEN": SECRET_HF, "LLM_API_KEY": SECRET_LLM}
     first = run_evaluation(config, checkpoint="best", secrets=secrets, exporter=fake_export)
-    assert first["run_name"].startswith("sarvam_lora_v7_step_00000200_")
+    assert first["run_name"].startswith("sarvam_lora_v1_step_00000200_")
     folder = tmp_path / "run" / "eval_models" / "step_00000200"
     assert (folder / "model.safetensors").read_bytes() == b"MERGED"
     run_evaluation(config, checkpoint="best", run_name="again", secrets=secrets, exporter=fake_export)

@@ -75,7 +75,7 @@ def row(name, **kw):
 
 
 def test_selection_rule_and_audio_flag():
-    ref = row("v9_best", l3_s=2.8, end_offset_s=2.8, audio_end_offset_s=2.9)
+    ref = row("v2_best", l3_s=2.8, end_offset_s=2.8, audio_end_offset_s=2.9)
     a = row("a", l3_s=2.0, end_offset_s=2.0, audio_end_offset_s=2.85)     # text gain .8, audio gain .05 -> flagged
     b = row("b", l3_s=2.2, end_offset_s=2.3, audio_end_offset_s=2.4)      # agrees
     c = row("c", l3_s=1.0, chrf=59.0)                                     # infeasible (chrF - 1.0)

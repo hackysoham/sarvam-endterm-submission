@@ -245,7 +245,7 @@ def load_target_waveform(pair: Any, sample_rate: int = 24_000) -> Tensor:
 
 def load_source_waveform(pair: Any, sample_rate: int = 24_000) -> Tensor:
     """Hindi source as the model must hear it: the WAV, cut at the pair plan's
-    ``source_end_s`` when present (v9: trailing silence capped at 1 s after the
+    ``source_end_s`` when present (v2: trailing silence capped at 1 s after the
     last Hindi word). Source EOS then follows the cut, as at a real clip end."""
     waveform = load_mono_float32_wav(pair.source_audio, sample_rate=sample_rate)
     end = (getattr(pair, "target_plan", None) or {}).get("source_end_s")

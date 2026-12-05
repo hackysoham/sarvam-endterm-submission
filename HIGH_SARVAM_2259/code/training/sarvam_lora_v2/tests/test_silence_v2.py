@@ -1,7 +1,7 @@
 import numpy as np
 
 from sarvam_lora_sft.causal_offset import apply_plan, shift_words
-from sarvam_lora_sft.silence_v9 import (
+from sarvam_lora_sft.silence_v2 import (
     FRAME_S, POLICIES, Policy, build_plan, deadlines, gap_kind, unshift_tokens,
 )
 
@@ -110,8 +110,8 @@ def test_head_budget_fills_start_before_holds_and_stays_causal():
     assert r["plan"]["insertions"]                                     # the rest went to the comma
 
 
-# ---- v9 data-prep tweaks (2026-12-01) ----
-from sarvam_lora_sft.silence_v9 import merge_punct_tokens  # noqa: E402
+# ---- v2 data-prep tweaks (2026-12-01) ----
+from sarvam_lora_sft.silence_v2 import merge_punct_tokens  # noqa: E402
 
 
 def test_merge_punct_tokens_closing_opening_and_links():
@@ -147,8 +147,8 @@ def test_source_tail_cap_trims_hindi_clip_and_records_source_end():
     assert "source_end_s" not in no_cap["plan"]
 
 
-def test_v9_policy_is_tight_plus_start_budget():
-    p = POLICIES["v9"]
+def test_v2_policy_is_tight_plus_start_budget():
+    p = POLICIES["v2"]
     assert (p.lookahead, p.margin_s, p.head_budget_s, p.sent_hold_s, p.punct_hold_s, p.source_tail_cap_s) == (
         1, 0.25, 4.0, 3.0, 3.0, 1.0)
 

@@ -40,7 +40,7 @@ def summarize(rows) -> dict:
 
 
 def agreement(cand: dict, ref: dict, min_frac: float = 0.5) -> dict:
-    """Compare a checkpoint's timing summary against the reference (v9_best on the same clips).
+    """Compare a checkpoint's timing summary against the reference (v2_best on the same clips).
     Improvement = ref - cand (seconds earlier). flag_end: the text end offset improved but the audio end offset
     improved by less than min_frac of it. Start is reported the same way (flag_start), for information."""
     out = {}

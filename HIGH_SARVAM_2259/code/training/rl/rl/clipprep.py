@@ -113,12 +113,12 @@ def unit_negations(hi_words: Sequence[dict], units: list[list[int]]) -> list[int
 
 # ----------------------------------------------------------------------------- deadlines
 def deadlines(tokens: Sequence[str], links: Sequence[Sequence[int]], hi_words: Sequence[dict]) -> list[float]:
-    """silence_v9.deadlines(lookahead=1, margin 0.25 s): earliest start of each en_text token."""
-    from silence_v9 import deadlines as v9_deadlines   # vendor/ on sys.path
+    """silence_v2.deadlines(lookahead=1, margin 0.25 s): earliest start of each en_text token."""
+    from silence_v2 import deadlines as v2_deadlines   # vendor/ on sys.path
     if len(tokens) != len(links):
         raise ValueError(f"{len(tokens)} tokens but {len(links)} link lists")
     hi_ends = [float(w["end"]) for w in hi_words]
-    return v9_deadlines(tokens, links, hi_ends, DEADLINE_LOOKAHEAD, DEADLINE_MARGIN_S)
+    return v2_deadlines(tokens, links, hi_ends, DEADLINE_LOOKAHEAD, DEADLINE_MARGIN_S)
 
 
 # ----------------------------------------------------------------------------- entities
@@ -162,7 +162,7 @@ def number_entities(tokens: Sequence[str]) -> list[dict]:
 
 
 def name_entities(pairs: Sequence[Sequence]) -> list[dict]:
-    """entities_v9.json 'pairs' entry [[word_index, normalised_word], ...] -> entity dicts."""
+    """entities_v2.json 'pairs' entry [[word_index, normalised_word], ...] -> entity dicts."""
     return [dict(tok=int(i), kind="name", value=str(w)) for i, w in pairs]
 
 

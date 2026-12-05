@@ -1,9 +1,9 @@
 """P1 merge / code-path reproduction (SPEC section 7).
 
-P1a greedy, 20 val-suite clips: RecordingGenerator == fast_suite.BatchModel on the v9_best folder
+P1a greedy, 20 val-suite clips: RecordingGenerator == fast_suite.BatchModel on the v2_best folder
     (identical text pieces, frames, stop reasons and step counts).
 P1b deployment sampling (audio temp RL_AUDIO_TEMP, text temp as configured), 50 clips, same seed:
-    identical outputs again (same RNG use), and chrF++ / first-word / end-offset vs the v9_best
+    identical outputs again (same RNG use), and chrF++ / first-word / end-offset vs the v2_best
     eval run on the same clips when its fast_suite file is found (paired 95% CI must include 0).
 P1c recording consistency: the text token recorded at sampling step k - TEXT_LAG decodes to the piece
     fast_suite stamps at loop k (checks the delay bookkeeping on the real model).
@@ -91,7 +91,7 @@ def main(model_dir: str, out_json: str) -> int:
     del mine
     torch.cuda.empty_cache()
 
-    # P1b: deployment sampling identity (2 batches of 25) + metrics vs the v9_best eval run
+    # P1b: deployment sampling identity (2 batches of 25) + metrics vs the v2_best eval run
     B = 25
     ref = fs.BatchModel(model_dir, B, over.get("temp_text"))
     for k in ("temp", "top_k", "top_k_text"):
@@ -141,7 +141,7 @@ def main(model_dir: str, out_json: str) -> int:
         res["p1b_vs_v9best_eval"] = dict(file=ref_file, n=len(ids), cmp=cmp)
         res["p1b_within_noise"] = all(v["within_noise"] for v in cmp.values()) if cmp else None
     else:
-        res["p1b_vs_v9best_eval"] = "no v9xdep040ta060 fast_suite file found (set V9_BEST_SUITE_RUN in configs/rl.env)"
+        res["p1b_vs_v9best_eval"] = "no v2xdep040ta060 fast_suite file found (set V9_BEST_SUITE_RUN in configs/rl.env)"
         res["p1b_within_noise"] = None
     res["pass"] = bool(ok_all)
     write_json(out_json, res)

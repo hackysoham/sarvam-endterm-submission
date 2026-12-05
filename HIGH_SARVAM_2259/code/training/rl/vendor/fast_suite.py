@@ -1,6 +1,6 @@
 """Fast, key-free validation suite for comparing v8 variants (items 1, 4, 5, 18).
 
-VALIDATION split only (never test): 200 speech clips, seeded and stratified toward where v7
+VALIDATION split only (never test): 200 speech clips, seeded and stratified toward where v1
 lost (real long, real numbers, synthetic long), plus 40 noise-only clips (filler check).
 
 Generation is BATCHED (B streams in one LMGen, official server loop per stream: 80 ms
@@ -33,12 +33,12 @@ QUOTAS = [("real_long", 30), ("real_numbers", 30), ("real_other", 80), ("syn_lon
 USER = os.environ["USER"]
 SSD = Path(f"/mnt/localssd/{USER}")
 SUITE = SSD / "fast_suite" / "suite_v1.jsonl"
-DATA = Path.home() / "sarvam_v7_data"
+DATA = Path.home() / "sarvam_v1_data"
 
 
 def _env_run():
     env = {}
-    for line in open(Path.home() / "sarvam_v7/lora_finetuning/.env.run"):
+    for line in open(Path.home() / "sarvam_v1/lora_finetuning/.env.run"):
         if "=" in line and not line.lstrip().startswith("#"):
             k, v = line.strip().split("=", 1)
             env[k] = v

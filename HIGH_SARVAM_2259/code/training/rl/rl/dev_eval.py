@@ -151,7 +151,7 @@ DEV_ABORT = dict(utmos=-0.10, chrf=-1.0, flip_rate=+0.03, entity_recall=-0.02, l
 
 
 def dev_abort(cur: dict, ref: dict) -> str | None:
-    """SPEC 10 dev rules vs v9_best on the same suite."""
+    """SPEC 10 dev rules vs v2_best on the same suite."""
     why = []
     for k, lim in DEV_ABORT.items():
         if cur.get(k) is None or ref.get(k) is None:
@@ -176,7 +176,7 @@ def append_dev(row: dict) -> None:
         f.write(json.dumps(row, default=str) + "\n")
 
 
-def reference(name: str = "v9_best") -> dict | None:
+def reference(name: str = "v2_best") -> dict | None:
     p = ROOT / "logs" / "rl_dev.jsonl"
     if not p.is_file():
         return None
@@ -188,14 +188,14 @@ def reference(name: str = "v9_best") -> dict | None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
-    ap.add_argument("--model-dir", default=str(scratch() / "models" / "v9_best"))
+    ap.add_argument("--model-dir", default=str(scratch() / "models" / "v2_best"))
     ap.add_argument("--adapter", default=None)
     ap.add_argument("--scale", type=float, default=1.0)
     ap.add_argument("--temp-text", type=float, default=None)
     ap.add_argument("--n-speech", type=int, default=None)
     ap.add_argument("--batch", type=int, default=40)
     ap.add_argument("--no-utmos", action="store_true")
-    ap.add_argument("--no-probe-temp", action="store_true", help="v9_best reference: deployment temp_text")
+    ap.add_argument("--no-probe-temp", action="store_true", help="v2_best reference: deployment temp_text")
     ap.add_argument("--run", default=None)
     ap.add_argument("--update", type=int, default=None)
     ap.add_argument("--ref", default=None, help="rl_dev.jsonl name to check the dev abort rules against")

@@ -481,7 +481,7 @@ def _parse_plan(value: Any) -> Mapping[str, Any] | None:
 
 
 def plan_added_seconds(plan: Mapping[str, Any] | None, frame_s: float = 0.08) -> float:
-    """Exact seconds apply_plan() adds (head + insertions + optional v9 tail)."""
+    """Exact seconds apply_plan() adds (head + insertions + optional v2 tail)."""
     if not plan:
         return 0.0
     return (int(plan["head_frames"]) + sum(int(f) for _, f in plan["insertions"])

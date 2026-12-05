@@ -35,7 +35,7 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "training_pair_construction"))
-from training_pair_construction import FRAME_S, token_spans
+from training_pair_construction import FRAME_S, token_spans, SILENCE_POLICY_V2
 
 # Bulbul settings used to synthesise every English target (team spec).
 BULBUL_SETTINGS = {

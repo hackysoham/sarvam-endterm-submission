@@ -1,7 +1,7 @@
 """Filesystem + disk safety (SPEC amendment "Safety additions" items 2-3).
 
 Write roots: $RL_ROOT, $RL_SCRATCH (= /mnt/localssd/$USER/rl) and the HF cache ($HF_HOME, inside the scratch).
-Nothing is written, moved or deleted anywhere else; v9_best's weights, the base checkpoint, the team's Part A copy
+Nothing is written, moved or deleted anywhere else; v2_best's weights, the base checkpoint, the team's Part A copy
 and all earlier eval_runs are read-only inputs (they are only ever opened for reading, hard-linked FROM, or
 symlinked TO; a hard-linked or symlinked file inside our roots is unlinked first, never written through).
 
@@ -77,7 +77,7 @@ def check_remove(path) -> Path:
 
 def prepare_write(path) -> Path:
     """check_write + break hard links / symlinks before writing, so the shared inode (a read-only input such
-    as v9_best's weights or a team audio file) is never truncated."""
+    as v2_best's weights or a team audio file) is never truncated."""
     p = Path(path).expanduser()
     if p.is_symlink() or (p.exists() and p.stat().st_nlink > 1):
         check_remove(p).unlink()          # drop our link; the linked input itself is untouched

@@ -2,7 +2,7 @@
 
     python -m rl.smoke --out-dir tests
 
-One process, one model load: the trainer (v9_best + RL LoRA, B = 0, so the policy IS v9_best), then
+One process, one model load: the trainer (v2_best + RL LoRA, B = 0, so the policy IS v2_best), then
   P2  4 sampled rollouts (one noise-prepended) with logits captured inside the generator (test-only
       hook, no CUDA graphs) vs the trainer's teacher-forced log-probs on the recorded tokens:
       mean |delta| < 0.02 nats (text), < 0.05 (audio); plus 4 greedy rollouts: teacher-forced argmax ==
@@ -198,7 +198,7 @@ def p3_p5(tr, out_dir: Path, n_timing: int = 2) -> tuple[bool, bool]:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", default=str(ROOT / "tests"))
-    ap.add_argument("--model-dir", default=str(scratch() / "models" / "v9_best"))
+    ap.add_argument("--model-dir", default=str(scratch() / "models" / "v2_best"))
     ap.add_argument("--only", default="P2,P3,P5")
     a = ap.parse_args(argv)
     from .train import build_trainer

@@ -1,4 +1,4 @@
-"""Map the punctuated English ``text`` onto MFA word times (v9 final dataset).
+"""Map the punctuated English ``text`` onto MFA word times (v2 final dataset).
 
 MFA aligned a normalised rendering of the text (lowercase, no punctuation, numbers spelled out),
 so ``english.words`` does not always line up 1:1 with ``text.split()``:

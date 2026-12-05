@@ -1,9 +1,9 @@
 """Selection (SPEC 9, 11; safety item 4). Val only.
 
-    python -m rl.select sweep  --runs lr3e-6,lr1e-5 --ref v9_best_mini      -> configs/sweep_pick.json
-    python -m rl.select final  --ref v9_best [--stage checkpoints|variants]  -> configs/selection.json
+    python -m rl.select sweep  --runs lr3e-6,lr1e-5 --ref v2_best_mini      -> configs/sweep_pick.json
+    python -m rl.select final  --ref v2_best [--stage checkpoints|variants]  -> configs/selection.json
 
-Feasible (vs the reference v9_best on the same suite): chrF++ >= ref - 0.5, flips <= ref, entity recall >=
+Feasible (vs the reference v2_best on the same suite): chrF++ >= ref - 0.5, flips <= ref, entity recall >=
 ref - 0.01, UTMOS >= ref - 0.05, noise-only clips with words <= ref (the last two only when measured), and
 no dev abort. Among feasible: lowest mean L3-style lag, tie (within 0.01 s) -> lowest end offset.
 Audio timing (safety item 4): every candidate also reports audio-based start / end offsets next to the text
@@ -119,11 +119,11 @@ def cmd_final(a) -> int:
     res = dict(ref=a.ref, ref_row={k: ref.get(k) for k in ("chrf", "l3_s", "end_offset_s", "audio_end_offset_s", "first_word_s",
                                                          "audio_first_s", "flip_rate", "entity_recall", "utmos",
                                                          "noise_only_with_words")},
-               stage=a.stage, pick=pick, submit="RL pick" if pick else "v9_best (no feasible RL checkpoint, SPEC 11)",
+               stage=a.stage, pick=pick, submit="RL pick" if pick else "v2_best (no feasible RL checkpoint, SPEC 11)",
                ranked=ranked)
     out = ROOT / "configs" / ("selection.json" if a.stage == "variants" else "selection_checkpoints.json")
     write_json(out, res)
-    log(f"SELECT[{a.stage}] -> {pick['name'] if pick else 'v9_best'}; {len([e for e in ranked if e['feasible']])}/{len(ranked)} feasible")
+    log(f"SELECT[{a.stage}] -> {pick['name'] if pick else 'v2_best'}; {len([e for e in ranked if e['feasible']])}/{len(ranked)} feasible")
     for e in ranked[:12]:
         ag = e["timing_agreement"]
         log(f"  {e['name']}: feas={e['feasible']} l3 {e['l3_s']} end {e['end_offset_s']} (audio {e['audio_end_offset_s']}) "
@@ -137,7 +137,7 @@ def main(argv=None) -> int:
     ap.add_argument("cmd", choices=["sweep", "final"])
     ap.add_argument("--runs", default="")
     ap.add_argument("--update", type=int, default=25)
-    ap.add_argument("--ref", default="v9_best")
+    ap.add_argument("--ref", default="v2_best")
     ap.add_argument("--stage", default="checkpoints", choices=["checkpoints", "variants"])
     a = ap.parse_args(argv)
     return cmd_sweep(a) if a.cmd == "sweep" else cmd_final(a)

@@ -126,7 +126,7 @@ def test_l10_linked_inputs_never_written_through(tmp_path, monkeypatch):
     root.mkdir(); team.mkdir()
     monkeypatch.setenv("RL_ROOT", str(root))
     monkeypatch.setenv("RL_SCRATCH", str(root))
-    src = team / "v9_best.json"
+    src = team / "v2_best.json"
     src.write_text('{"weights": "original"}')
     hl = root / "hard.json"
     os.link(src, hl)

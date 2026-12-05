@@ -1,4 +1,4 @@
-"""Step 1 (v9 silence plan): Hindi<->English word links for every train/val pair.
+"""Step 1 (v2 silence plan): Hindi<->English word links for every train/val pair.
 
 SimAlign-style (Jalili Sabet et al., 2020): contextual embeddings from multilingual BERT
 (bert-base-multilingual-cased, layer 8), subword vectors averaged per word, cosine similarity,
@@ -34,7 +34,7 @@ def load_pairs(limit, input_path=None):
         hi[r["id"]] = [w["w"] for w in r["hi_words"]]
     pairs = []
     for name in ("train_pairs.staged.jsonl", "val_pairs.staged.jsonl"):
-        for line in open(H / "sarvam_v7_data" / name, encoding="utf-8"):
+        for line in open(H / "sarvam_v1_data" / name, encoding="utf-8"):
             p = json.loads(line)
             if p["id"] in hi:
                 pairs.append((p["id"], hi[p["id"]], p["part_b"]["en_text"].split()))

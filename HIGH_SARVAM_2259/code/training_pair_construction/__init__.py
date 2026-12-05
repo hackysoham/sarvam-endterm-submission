@@ -8,7 +8,7 @@ from .augment import (
     AudioTransforms,
 )
 
-from .silence_v9 import (
+from .silence_v2 import (
     POLICIES as SILENCE_POLICIES,
     Policy as SilencePolicy,
     build_plan,
@@ -34,7 +34,7 @@ from .causal_pairs import (
     PLAN_POLICY,
     AUGMENT_CONFIG,
     AUGMENT_CONFIG_SHA256,
-    SILENCE_POLICY_V9,
+    SILENCE_POLICY_V2,
     SILENCE_POLICY_NAME,
 )
 
@@ -89,7 +89,7 @@ __all__ = [
     "PLAN_POLICY",
     "AUGMENT_CONFIG",
     "AUGMENT_CONFIG_SHA256",
-    "SILENCE_POLICY_V9",
+    "SILENCE_POLICY_V2",
     "SILENCE_POLICY_NAME",
     # English Audio Generation
     "TTSResult",
