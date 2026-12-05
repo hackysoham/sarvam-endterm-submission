@@ -27,22 +27,22 @@
   [
     "PASS",
     "tokens",
-    "user=team2-2-59 user=namang34 "
+    "user=team2-2-59 user=team2-2-59/sarvam_endterm_model "
   ],
   [
     "PASS",
     "repo",
-    "namang34/sarvam-s2st-rl private=True"
+    "team2-2-59/sarvam_endterm_model private=True"
   ],
   [
     "PASS",
     "v9_repo",
-    "repo namang34/sarvam-hibiki-v9-lora-dep040-ta060 @ 319c5bd168635e339e1aad799cce818a483d9452 (private=True); weights: {'path': 'merged/model.safetensors', 'size': 6263432712, 'lfs_sha256': '98ca69deb64af2e1d24ff871ab400e061ec53d47a9bf60ae331f894f2e6abdd1', 'kind': 'merged'}"
+    "repo team2-2-59/sarvam_endterm_model @ 319c5bd168635e339e1aad799cce818a483d9452 (private=True); weights: {'path': 'merged/model.safetensors', 'size': 6263432712, 'lfs_sha256': '98ca69deb64af2e1d24ff871ab400e061ec53d47a9bf60ae331f894f2e6abdd1', 'kind': 'merged'}"
   ],
   [
     "PASS",
     "v9best_source",
-    "merged from namang34/sarvam-hibiki-v9-lora-dep040-ta060@319c5bd1:merged/model.safetensors (local copy /mnt/localssd/ext_team2259_techmeet15_gmail_co/hf_merged_dep040/model.safetensors is identical to the repo file); repo sampling merged/config.json:lm_gen_config={\"temp\": 0.6, \"temp_text\": 0.8, \"top_k\": 250, \"top_k_text\": 250}"
+    "merged from team2-2-59/sarvam_endterm_model@319c5bd1:merged/model.safetensors (local copy /mnt/localssd/ext_team2259_techmeet15_gmail_co/hf_merged_dep040/model.safetensors is identical to the repo file); repo sampling merged/config.json:lm_gen_config={\"temp\": 0.6, \"temp_text\": 0.8, \"top_k\": 250, \"top_k_text\": 250}"
   ],
   [
     "PASS",

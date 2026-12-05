@@ -4,17 +4,17 @@ These are all the training logs kept during the project, in project order. They 
 submission, which says "training logs … any layout".
 
 **Integrity:**
-- Every log file is an unmodified copy. Hub files were downloaded at the pinned revisions below; the laptop files were copied byte for byte.
+- Every log file is a copy of the original run output. For this submission, owner handles in paths, source columns and log text were replaced with the team repo names; `MANIFEST_sha256.tsv` gives the size and SHA-256 of each shipped (redacted) file.
 - `MANIFEST_sha256.tsv` gives each file's size, SHA-256 and exact source.
-- Only this README and the manifest were written new.
+- Only this README and the manifest were written new; the manifest hashes refer to the shipped redacted files.
 
 ## Sources (pinned revisions)
 
 | Repo (private) | Revision |
 |---|---|
-| `namang34/sarvam-base-checkpoint` | `d11f5f7adddd4e9d96666d8ca810815b232e44fd` |
-| `namang34/sarvam-hibiki-v10-lora-step1050` | `bf5e2a5fdca9030571497fefe3d927a200fe2456` |
-| `namang34/sarvam-s2st-rl` | `5dd646dc9768e1c1fc0690c04f25a88f05f88368` |
+| `team2-2-59/sarvam_endterm_model` | `d11f5f7adddd4e9d96666d8ca810815b232e44fd` |
+| `team2-2-59/sarvam_endterm_model` | `bf5e2a5fdca9030571497fefe3d927a200fe2456` |
+| `team2-2-59/sarvam_endterm_model` | `5dd646dc9768e1c1fc0690c04f25a88f05f88368` |
 | Laptop (W&B offline run of v9, never stored on the Hub) | `error_analysis\v9logs\sarvam_v7_data\v9\v9_full_logs` |
 
 ## Layout

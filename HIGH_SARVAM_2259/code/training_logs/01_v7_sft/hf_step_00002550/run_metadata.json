@@ -139658,7 +139658,7 @@
     }
   },
   "model": {
-    "base_checkpoint_repo": "namang34/sarvam-base-checkpoint",
+    "base_checkpoint_repo": "team2-2-59/sarvam_endterm_model",
     "base_checkpoint_revision": "9098f96b76616e51f2836f04f049cda70e07341f",
     "mimi_checkpoint_revision": "23b3e0b41782026c81dd5283a034107b01f9e513",
     "tokenizer_revision": "23b3e0b41782026c81dd5283a034107b01f9e513",

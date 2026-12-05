@@ -1,21 +1,21 @@
 [13:39:15] === prep start on interiit-nodeset1-2 (log /home/ext_team2259_techmeet15_gmail_co/rl_job/logs/prep_20261204_133915.log)
 provenance provenance_prep.json: code f9dc6b866c6f (27 files), seed 20261204, torch 2.9.1+cu128, moshi 0.2.13, gpu NVIDIA H100 80GB HBM3
-PASS: tokens | user=team2-2-59 user=namang34 
-PASS: repo | namang34/sarvam-s2st-rl private=True
-repo: namang34/sarvam-s2st-rl private=True
+PASS: tokens | user=team2-2-59 user=team2-2-59/sarvam_endterm_model 
+PASS: repo | team2-2-59/sarvam_endterm_model private=True
+repo: team2-2-59/sarvam_endterm_model private=True
 [13:39:37] 41699 files in team2-2-59/sarvam-midterm-dataset@d2d8f9ed; manifest candidates: ['manifest.jsonl', 'manual/manifest.jsonl', 'new_hindi_timestamps/model_comparison/indicmfa-hindi/benchmark-1.5h/manifest_realigned.jsonl', 'new_hindi_timestamps/model_comparison/theainerd-Wav2Vec2-large-xlsr-hindi/benchmark-1.5h/manifest_realigned.jsonl']
 [13:39:45] main manifest: manifest.jsonl (40732 rows)
 PASS: main_manifest | manifest.jsonl 40732 rows
 [13:39:48] suite: {'source': '/mnt/localssd/ext_team2259_techmeet15_gmail_co/fast_suite/suite_v1.jsonl', 'sha256': 'd28e710b63412601d1adaadfa4f5e8bf34a518a19edf2f965e31980d3b2f7db0', 'rebuilt': False, 'n': 240, 'strata': {'real_long': 30, 'real_numbers': 30, 'real_other': 80, 'syn_long': 25, 'syn_other': 35, 'noise_only': 40}}
 PASS: suite | 240 clips, frozen copy {'real_long': 30, 'real_numbers': 30, 'real_other': 80, 'syn_long': 25, 'syn_other': 35, 'noise_only': 40}
 [13:39:49] noise index: kind=synthetic, prepend fraction 0.25
-[13:39:53] v9_best source: {'repo': 'namang34/sarvam-hibiki-v9-lora-dep040-ta060', 'revision': '319c5bd168635e339e1aad799cce818a483d9452', 'file': 'merged/model.safetensors', 'lfs_sha256': '98ca69deb64af2e1d24ff871ab400e061ec53d47a9bf60ae331f894f2e6abdd1', 'note': 'local copy /mnt/localssd/ext_team2259_techmeet15_gmail_co/hf_merged_dep040/model.safetensors is identical to the repo file'}
+[13:39:53] v9_best source: {'repo': 'team2-2-59/sarvam_endterm_model', 'revision': '319c5bd168635e339e1aad799cce818a483d9452', 'file': 'merged/model.safetensors', 'lfs_sha256': '98ca69deb64af2e1d24ff871ab400e061ec53d47a9bf60ae331f894f2e6abdd1', 'note': 'local copy /mnt/localssd/ext_team2259_techmeet15_gmail_co/hf_merged_dep040/model.safetensors is identical to the repo file'}
 {
   "recipe": {
     "kind": "existing merged v9_best",
     "path": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf_merged_dep040/model.safetensors",
     "source": {
-      "repo": "namang34/sarvam-hibiki-v9-lora-dep040-ta060",
+      "repo": "team2-2-59/sarvam_endterm_model",
       "revision": "319c5bd168635e339e1aad799cce818a483d9452",
       "file": "merged/model.safetensors",
       "lfs_sha256": "98ca69deb64af2e1d24ff871ab400e061ec53d47a9bf60ae331f894f2e6abdd1",
@@ -40,7 +40,7 @@ PASS: suite | 240 clips, frozen copy {'real_long': 30, 'real_numbers': 30, 'real
 }
 disk OK for v9_best start copy: home 574 GB free, ssd 359 GB free, weight copies in home 0/2
 INFO: disk | home 568 GB free, ssd 359 GB free, weight copies in home 1/2
-PASS: v9_best | sha256 98ca69deb64af2e1d24ff871ab400e061ec53d47a9bf60ae331f894f2e6abdd1 (existing merged v9_best | scaling None  | from namang34/sarvam-hibiki-v9-lora-dep040-ta060 319c5bd1 local copy /mnt/localssd/ext_team2259_techmeet15_gmail_co/hf_merged_dep040/model.safetensors is identical to the repo file)
+PASS: v9_best | sha256 98ca69deb64af2e1d24ff871ab400e061ec53d47a9bf60ae331f894f2e6abdd1 (existing merged v9_best | scaling None  | from team2-2-59/sarvam_endterm_model 319c5bd1 local copy /mnt/localssd/ext_team2259_techmeet15_gmail_co/hf_merged_dep040/model.safetensors is identical to the repo file)
 PASS: part_a_audio | 8200 / 8200 WAVs
 [13:40:30] align input: 8200 rows -> /mnt/localssd/ext_team2259_techmeet15_gmail_co/rl/data/align_input.jsonl
 PASS: links | ALIGN MAP DONE: 8200 pairs, English tokens linked 70.5%, pairs truncated at 512 subwords 0
@@ -54,12 +54,12 @@ INFO: uploads | queued in background: README, STATUS, configs, inputs, data, tes
 INFO: next | paste this block; Ship 2 (02_smoke.sh) follows
 == SUMMARY ==
 job: prep  host: interiit-nodeset1-2  time: 2026-12-04 13:45:10
-PASS: tokens | user=team2-2-59 user=namang34 
-PASS: repo | namang34/sarvam-s2st-rl private=True
+PASS: tokens | user=team2-2-59 user=team2-2-59/sarvam_endterm_model 
+PASS: repo | team2-2-59/sarvam_endterm_model private=True
 PASS: main_manifest | manifest.jsonl 40732 rows
 PASS: suite | 240 clips, frozen copy {'real_long': 30, 'real_numbers': 30, 'real_other': 80, 'syn_long': 25, 'syn_other': 35, 'noise_only': 40}
 INFO: disk | home 568 GB free, ssd 359 GB free, weight copies in home 1/2
-PASS: v9_best | sha256 98ca69deb64af2e1d24ff871ab400e061ec53d47a9bf60ae331f894f2e6abdd1 (existing merged v9_best | scaling None  | from namang34/sarvam-hibiki-v9-lora-dep040-ta060 319c5bd1 local copy /mnt/localssd/ext_team2259_techmeet15_gmail_co/hf_merged_dep040/model.safetensors is identical to the repo file)
+PASS: v9_best | sha256 98ca69deb64af2e1d24ff871ab400e061ec53d47a9bf60ae331f894f2e6abdd1 (existing merged v9_best | scaling None  | from team2-2-59/sarvam_endterm_model 319c5bd1 local copy /mnt/localssd/ext_team2259_techmeet15_gmail_co/hf_merged_dep040/model.safetensors is identical to the repo file)
 PASS: part_a_audio | 8200 / 8200 WAVs
 PASS: links | ALIGN MAP DONE: 8200 pairs, English tokens linked 70.5%, pairs truncated at 512 subwords 0
 PASS: rl_clips | {'rl_clips': 7998, 'suite_clips': 200, 'drops': {'longer_than_45s': 2}, 'hours': 34.36, 'with_negation': 2705, 'with_entities': 4712, 'deadlines_non_decreasing': True, 'links_coverage': 0.706}

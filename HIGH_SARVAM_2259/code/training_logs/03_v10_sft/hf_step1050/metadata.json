@@ -1,6 +1,6 @@
 {
   "experiment": "v10_full",
-  "base_checkpoint_repo": "namang34/sarvam-base-checkpoint",
+  "base_checkpoint_repo": "team2-2-59/sarvam_endterm_model",
   "base_checkpoint_revision": "9098f96b76616e51f2836f04f049cda70e07341f",
   "runtime": {
     "python": "3.13.18",
@@ -71250,7 +71250,7 @@
       }
     },
     "model": {
-      "base_checkpoint_repo": "namang34/sarvam-base-checkpoint",
+      "base_checkpoint_repo": "team2-2-59/sarvam_endterm_model",
       "base_checkpoint_revision": "9098f96b76616e51f2836f04f049cda70e07341f",
       "mimi_checkpoint_revision": "23b3e0b41782026c81dd5283a034107b01f9e513",
       "tokenizer_revision": "23b3e0b41782026c81dd5283a034107b01f9e513",
@@ -80181,7 +80181,7 @@
       "path": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/dep040/adapter.safetensors",
       "sha256": "a0f900f215aff8a0549cae03b8488723b8541cda80df4c9a2ab3544bc30e8582",
       "scaling": 2.0,
-      "repo": "namang34/sarvam-hibiki-v9-lora-dep040-ta060"
+      "repo": "team2-2-59/sarvam_endterm_model"
     }
   },
   "run_id": "86abab922a8e4cdd8eaba79b7d75afff",

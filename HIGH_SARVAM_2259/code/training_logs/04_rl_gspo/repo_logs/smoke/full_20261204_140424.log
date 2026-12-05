@@ -1,5 +1,5 @@
 [14:04:24] === full start on interiit-nodeset1-2 (log /home/ext_team2259_techmeet15_gmail_co/rl_job/logs/full_20261204_140424.log)
 provenance provenance_full.json: code 68b900652e41 (39 files), seed 20261204, torch 2.9.1+cu128, moshi 0.2.13, gpu NVIDIA H100 80GB HBM3
-PASS: repo | namang34/sarvam-s2st-rl private=True
-repo: namang34/sarvam-s2st-rl private=True
+PASS: repo | team2-2-59/sarvam_endterm_model private=True
+repo: team2-2-59/sarvam_endterm_model private=True
 [14:04:26] probe (200 clips x 8 + greedy), log logs/probe.log

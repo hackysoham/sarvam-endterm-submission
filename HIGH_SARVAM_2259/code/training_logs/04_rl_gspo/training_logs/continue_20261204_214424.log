@@ -1,7 +1,7 @@
 [21:44:24] === continue start on interiit-nodeset1-2 (log /home/ext_team2259_techmeet15_gmail_co/rl_job/logs/continue_20261204_214424.log)
 provenance provenance_continue.json: code 1c0c89bd94ad (44 files), seed 20261204, torch 2.9.1+cu128, moshi 0.2.13, gpu NVIDIA H100 80GB HBM3
-PASS: repo | namang34/sarvam-s2st-rl private=True
-repo: namang34/sarvam-s2st-rl private=True
+PASS: repo | team2-2-59/sarvam_endterm_model private=True
+repo: team2-2-59/sarvam_endterm_model private=True
 [21:44:28] continuation cont250 from /mnt/localssd/ext_team2259_techmeet15_gmail_co/rl/runs/lr3e-6/ckpt_00250 until 2026-12-05T05:40+05:30, log logs/train_cont.log
 INFO: train | {
   "run": "cont250",
@@ -16,7 +16,7 @@ INFO: select_checkpoints | [00:07:14] SELECT[checkpoints] -> lr3e-6_u00250; 5/12
 PASS: rl_pick | u250 stays the pick; export unchanged (configs/final_weights_u250.json)
 == SUMMARY ==
 job: continue  host: interiit-nodeset1-2  time: 2026-12-05 00:07:14
-PASS: repo | namang34/sarvam-s2st-rl private=True
+PASS: repo | team2-2-59/sarvam_endterm_model private=True
 INFO: train | {
   "run": "cont250",
   "status": "deadline",

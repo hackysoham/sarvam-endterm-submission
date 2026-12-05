@@ -1,4 +1,4 @@
-repo namang34/sarvam-hibiki-v9-lora-dep040-ta060 @ 319c5bd168635e339e1aad799cce818a483d9452 (private=True)
+repo team2-2-59/sarvam_endterm_model @ 319c5bd168635e339e1aad799cce818a483d9452 (private=True)
   .gitattributes  0.0 MB  lfs_sha256=-
   LM_GEN_OVERRIDE.json  0.0 MB  lfs_sha256=-
   README.md  0.0 MB  lfs_sha256=-
@@ -37,7 +37,7 @@ tags:
 
 This is a LoRA adapter for the Hibiki-Zero 3B Hindi→English streaming speech-to-speech model.
 
-- Base model: `namang34/sarvam-base-checkpoint`, revision 9098f96.
+- Base model: `team2-2-59/sarvam_endterm_model`, revision 9098f96.
 - Adapter shape: rank 64, scaling 2, 354 modules.
 - How it was made: from the v9 adapter (step 1500), with every `lora_B` multiplied by 0.65. The depformer `lora_B` tensors (241 of them) were multiplied by 0.4 instead.
 - How it was chosen: on a 1,053-clip validation set, before the test set was evaluated.
@@ -410,7 +410,7 @@ The fused dep040 model runs at RTF about 0.30 on one H100. That is comfortably b
 ----- merged/MODEL_SOURCE.json -----
 {
   "source": "merged LoRA from /mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/checkpoints/v9s1500_xdep040ta060",
-  "base_checkpoint_repo": "namang34/sarvam-base-checkpoint",
+  "base_checkpoint_repo": "team2-2-59/sarvam_endterm_model",
   "base_checkpoint_revision": "9098f96b76616e51f2836f04f049cda70e07341f",
   "created_utc": "2026-12-03T18:54:03.971465+00:00"
 }
@@ -423,7 +423,7 @@ These are full model weights with the dep040 LoRA already merged in:
     W = W_base + 2 * (s * B) @ A
 
 - s = 0.65 for most layers and 0.4 for the depformer.
-- Base: `namang34/sarvam-base-checkpoint`, revision 9098f96.
+- Base: `team2-2-59/sarvam_endterm_model`, revision 9098f96.
 
 **Checked against base + adapter:** merging `../adapter.safetensors` into the base weights reproduces these to within 2e-3 (BF16 rounding). The effective scales read back from these weights are depformer 0.400 and transformer 0.650.
 

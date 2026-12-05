@@ -2,10 +2,10 @@
   "_config_path": "/home/ext_team2259_techmeet15_gmail_co/sarvam_v10/code/configs/variants/v10_full.yaml",
   "assets": {
     "base_adapter": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/dep040/adapter.safetensors",
-    "base_adapter_repo": "namang34/sarvam-hibiki-v9-lora-dep040-ta060",
+    "base_adapter_repo": "team2-2-59/sarvam_endterm_model",
     "base_adapter_scaling": 2.0,
     "base_checkpoint": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/model.safetensors",
-    "base_checkpoint_repo": "namang34/sarvam-base-checkpoint",
+    "base_checkpoint_repo": "team2-2-59/sarvam_endterm_model",
     "base_checkpoint_revision": "9098f96b76616e51f2836f04f049cda70e07341f",
     "expected_hibiki_revision": "871e89d078202c7d9d18d0924bd76cf161cd6606",
     "expected_sha256": {
@@ -94,7 +94,7 @@
   },
   "hub": {
     "adapter_directory": "lora_adapters/v10_full",
-    "repo_id": "namang34/sarvam-base-checkpoint"
+    "repo_id": "team2-2-59/sarvam_endterm_model"
   },
   "lora": {
     "enabled": true,

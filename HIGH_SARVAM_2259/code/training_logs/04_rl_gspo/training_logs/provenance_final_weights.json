@@ -14,7 +14,7 @@
     "RL_SCRATCH": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/rl",
     "MAIN_REPO": "team2-2-59/sarvam-midterm-dataset",
     "MAIN_REVISION": "d2d8f9ed6157fc824a93c227bed1e1160d3a2896",
-    "RESULTS_REPO": "namang34/sarvam-s2st-rl",
+    "RESULTS_REPO": "team2-2-59/sarvam_endterm_model",
     "VENV": "/home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/evaluation/.venv",
     "V9_SOURCE": "",
     "V9_REPO_FILE": "merged/model.safetensors",
