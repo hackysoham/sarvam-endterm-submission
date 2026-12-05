@@ -1,0 +1,8 @@
+{
+  "model": "bulbul:v3",
+  "voice": "shubh",
+  "language_code": "en-IN",
+  "speech_sample_rate": 24000,
+  "pace": 1.0,           // ← REQUIRED: numeric, can vary per pair
+  "temperature": 0.7     // ← REQUIRED: numeric, can vary per pair
+}
