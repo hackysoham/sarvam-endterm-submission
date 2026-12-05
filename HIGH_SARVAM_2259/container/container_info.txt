@@ -3,7 +3,7 @@ HIGH_SARVAM_2259 — final streaming container
 
 Format: Enroot squashfs image (.sqsh, amd64)
 Final location on the competition cluster:
-  /home/ext_team2259_techmeet15_gmail_co/submission/2259.sqsh
+  ~/submission/2259.sqsh
 
 Size: 11114819584 bytes (11.1 GB)
 SHA-256: 5b8fd2f180f0533ab7b25041c00b4ea3b67dc9db7ea7b88ea9135992d661b954
@@ -18,7 +18,7 @@ Python:          3.12 venv at /opt/venv
 Entrypoint:      /etc/rc
 Command:         cd /app && /opt/venv/bin/python -m server
 Service:         0.0.0.0:8000, WebSocket /ws, GET /health
-Model:           namang34/sarvam-s2st-rl @ 5dd646dc9768e1c1fc0690c04f25a88f05f88368
+Model:           team2-2-59/sarvam_hf @ 72098cff11cf934606eaf362770f1575c424c17c
                  models/u300_t065 (merged v9_best + RL u300, text temperature 0.65)
 Bundled files:   /models/model.safetensors, config.json,
                  mimi-pytorch-e351c8d8@125.safetensors,

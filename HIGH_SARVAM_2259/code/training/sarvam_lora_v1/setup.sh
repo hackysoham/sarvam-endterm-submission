@@ -43,8 +43,8 @@ __sarvam_lora_setup_install() {
         __sarvam_lora_setup_error 'could not locate the project directory.'
         return 1
     fi
-    if [[ ! -f "$project_dir/pyproject.toml" || ! -f "$project_dir/uv.lock" ]]; then
-        __sarvam_lora_setup_error 'pyproject.toml or uv.lock is missing from the project directory.'
+    if [[ ! -f "$project_dir/pyproject.toml" ]]; then
+        __sarvam_lora_setup_error 'pyproject.toml is missing from the project directory.'
         return 1
     fi
 
@@ -56,8 +56,13 @@ __sarvam_lora_setup_install() {
     fi
 
     cd -- "$project_dir"
-    printf 'Installing the locked development environment into %s\n' "$UV_PROJECT_ENVIRONMENT"
-    uv sync --locked --group dev
+    if [[ -f "$project_dir/uv.lock" ]]; then
+        printf 'Installing the locked development environment into %s\n' "$UV_PROJECT_ENVIRONMENT"
+        uv sync --locked --group dev
+    else
+        printf 'No uv.lock found; resolving the pinned dependencies from pyproject.toml into %s\n' "$UV_PROJECT_ENVIRONMENT"
+        uv sync --group dev
+    fi
 }
 
 __sarvam_lora_setup_activate() {

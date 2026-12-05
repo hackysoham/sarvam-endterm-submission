@@ -21,5 +21,5 @@ Base Checkpoint
 
 Part A Record ID Pin
 -------------------
-- revision: d2d8f9ed6157fc824a93c227bed1e1160d3a2896
+- revision: 485ed9e95b5ed505bbe2025e92a0b49e6c2a390d
 - description: Audio-verified Part A manifest revision used for training
