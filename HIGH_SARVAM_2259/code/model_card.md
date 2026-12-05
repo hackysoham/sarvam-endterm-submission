@@ -193,7 +193,7 @@ This model follows the **Hibiki-Zero** architecture from Kyutai's Moshi project:
 - **Word Alignments**: Vakyansh wav2vec2 CTC (MIT licence, open weights only)
 - **English Translations**: IndicTrans2 draft → LLM-1 correction (entities, numbers, lakh/crore, roles, self-corrections) → LLM-2 alternatives (`en_alt`)
 - **Translation Methods**: `nmt` (22,249) · `nmt+llm` (11,216) · `indictrans2` (7,267)
-- **Manifest Schema**: §5.2 JSONL (no empty `source` fields, SHA-256 `bc0d76a2308391f21fc7b0bfef64bad8ce3369f12278abff37548879de85123d`)
+- **Manifest Schema**: §5.2 JSONL (no empty `source` fields, SHA-256 `19a6b524faa467551722a57e6dcbc9283e450a0e5e3e0ded681b1e08f26ae852`)
 
 ### English Target Synthesis (Bulbul v3)
 All supervised training pairs use **Bulbul TTS** for English target audio:

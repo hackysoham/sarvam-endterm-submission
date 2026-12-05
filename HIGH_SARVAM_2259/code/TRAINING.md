@@ -35,7 +35,7 @@
 - [ ] Base checkpoint pinned to revision d11f5f7...
 - [ ] All hyperparameters documented
 - [ ] Random seed 20261204 used for RL
-- [ ] Data manifest §5.2 JSONL pinned to revision d2d8f9ed...
+- [ ] Data manifest §5.2 JSONL pinned to revision 485ed9e95b5ed505bbe2025e92a0b49e6c2a390d
 - [ ] Training code SHA-256 verified
 - [ ] Hardware: NVIDIA H100 80GB HBM3 (1 GPU, 8 CPUs, 64 GB RAM)
 - [ ] Environment: CUDA 12.8, Python 3.12, PyTorch 2.9.1
