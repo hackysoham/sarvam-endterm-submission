@@ -1,0 +1,37 @@
+HIGH_SARVAM_2259 — final streaming container
+==========================================
+
+Format: Enroot squashfs image (.sqsh, amd64)
+Final location on the competition cluster:
+  /home/ext_team2259_techmeet15_gmail_co/submission/2259.sqsh
+
+Size: 11114819584 bytes (11.1 GB)
+SHA-256: 5b8fd2f180f0533ab7b25041c00b4ea3b67dc9db7ea7b88ea9135992d661b954
+
+The .sqsh is the submission container and is NOT included in the upload zip,
+as required by the end-term instructions.
+
+Image details
+-------------
+Base:            nvidia/cuda:12.8.1-base-ubuntu24.04 (CUDA 12.8 runtime)
+Python:          3.12 venv at /opt/venv
+Entrypoint:      /etc/rc
+Command:         cd /app && /opt/venv/bin/python -m server
+Service:         0.0.0.0:8000, WebSocket /ws, GET /health
+Model:           namang34/sarvam-s2st-rl @ 5dd646dc9768e1c1fc0690c04f25a88f05f88368
+                 models/u300_t065 (merged v9_best + RL u300, text temperature 0.65)
+Bundled files:   /models/model.safetensors, config.json,
+                 mimi-pytorch-e351c8d8@125.safetensors,
+                 tokenizer_spm_48k_multi6_2.model
+Offline:         HF_HUB_OFFLINE=1; no network or home mount required
+Startup:         NO_TORCH_COMPILE=1 (no C compiler needed at runtime)
+
+Official container check (container_check.zip, run 2026-12-05)
+---------------------------------------------------------------
+Result:          PASS, 3 of 3 sessions passed
+Health:          HTTP 200 after 8.0 s
+Sessions:        check-01, check-02, check-03 all PASS
+Report on VM:    ~/container_check_out/run2/report.json
+Note:            The shared interactive GPU job reports 8 CPUs / 64 GB,
+                 so the checker emitted its HARDWARE warning; the image was
+                 also exercised on the job's H100 80 GB.
