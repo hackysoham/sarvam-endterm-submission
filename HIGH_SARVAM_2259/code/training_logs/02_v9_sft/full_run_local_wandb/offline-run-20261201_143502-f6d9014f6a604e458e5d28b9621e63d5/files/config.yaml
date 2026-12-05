@@ -1,0 +1,290 @@
+_wandb:
+    value:
+        cli_version: 0.31.2
+        e:
+            01a23558-d663-7654-b293-7ccef55c2abc:
+                args:
+                    - train
+                    - --config
+                    - configs/variants/v9_full.yaml
+                    - --learning-rate
+                    - "3e-5"
+                    - --no-evaluate
+                cpu:
+                    model: Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+                cpu_count: 104
+                cpu_count_logical: 208
+                cudaVersion: "13.0"
+                disk:
+                    /:
+                        total: "103865303040"
+                        used: "86521368576"
+                executable: /home/ext_team2259_techmeet15_gmail_co/venvs/sarvam-lora/bin/python
+                gpu: NVIDIA H100 80GB HBM3
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Hopper
+                      cudaCores: 16896
+                      memoryTotal: "85520809984"
+                      name: NVIDIA H100 80GB HBM3
+                      numaNode: 0
+                      pciBusId: "00000000:04:00.0"
+                      uuid: GPU-df722af8-acb1-e79b-e723-2bf4f115203a
+                host: interiit-nodeset1-1
+                memory:
+                    total: "1978433171456"
+                os: Linux-6.8.0-1073-gcp-x86_64-with-glibc2.35
+                program: /home/ext_team2259_techmeet15_gmail_co/venvs/sarvam-lora/bin/sarvam-lora
+                python: CPython 3.13.18
+                root: /mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full
+                slurm:
+                    conf: /var/spool/slurmd/conf-cache/slurm.conf
+                    cpu_bind: quiet,mask_cpu:0x0000000000000000000000000F0000000000000000000000000F
+                    cpu_bind_list: 0x0000000000000000000000000F0000000000000000000000000F
+                    cpu_bind_type: 'mask_cpu:'
+                    cpu_bind_verbose: quiet
+                    cpus_on_node: "8"
+                    distribution: cyclic
+                    gpus_on_node: "1"
+                    gtids: "0"
+                    job_cpus_per_node: "8"
+                    job_end_time: "1827591758"
+                    job_gid: "2289644560"
+                    job_id: "6418"
+                    job_name: bash
+                    job_nodelist: interiit-nodeset1-1
+                    job_partition: part1
+                    job_start_time: "1796055758"
+                    job_uid: "2289644560"
+                    job_user: ext_team2259_techmeet15_gmail_co
+                    jobid: "6418"
+                    launch_node_ipaddr: 10.21.0.6
+                    localid: "0"
+                    mem_per_node: "65536"
+                    nnodes: "1"
+                    nodeid: "0"
+                    nodelist: interiit-nodeset1-1
+                    nprocs: "1"
+                    ntasks: "1"
+                    oom_kill_step: "0"
+                    prio_process: "0"
+                    procid: "0"
+                    srun_comm_host: 10.21.0.6
+                    srun_comm_port: "41001"
+                    step_gpus: "0"
+                    step_id: "324"
+                    step_launcher_port: "41001"
+                    step_nodelist: interiit-nodeset1-1
+                    step_num_nodes: "1"
+                    step_num_tasks: "1"
+                    step_tasks_per_node: "1"
+                    stepid: "324"
+                    task_pid: "1044828"
+                    tasks_per_node: "1"
+                    topology_addr: s0.s0_2.s0_2_0.interiit-nodeset1-1
+                    topology_addr_pattern: switch.switch.switch.node
+                    umask: "0007"
+                startedAt: "2026-12-01T14:35:02.332952Z"
+                writerId: 01a23207-d593-72dc-86b3-bdabda9eda4a
+        m:
+            - "1": global_step
+              "6":
+                - 3
+              "7": []
+            - "2": '*'
+              "5": 1
+              "6":
+                - 1
+              "7": []
+        python_version: 3.13.18
+        t:
+            "1":
+                - 1
+                - 49
+            "2":
+                - 1
+                - 49
+            "3":
+                - 2
+                - 4
+                - 7
+                - 13
+                - 14
+                - 15
+                - 16
+                - 76
+                - 62
+            "4": 3.13.18
+            "5": 0.31.2
+            "8":
+                - 17
+            "12": 0.31.2
+            "13": linux-x86_64
+assets:
+    value:
+        base_checkpoint: /mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/model.safetensors
+        base_checkpoint_repo: namang34/sarvam-base-checkpoint
+        base_checkpoint_revision: 9098f96b76616e51f2836f04f049cda70e07341f
+        expected_hibiki_revision: 871e89d078202c7d9d18d0924bd76cf161cd6606
+        expected_sha256:
+            base_checkpoint: 030931a2aae2e994faef43d195a2f880abec8f27870da73816d861da1945c73e
+            mimi_checkpoint: 09b782f0629851a271227fb9d36db65c041790365f11bbe5d3d59369cf863f50
+            tokenizer: c22110fb855aa049e17346ea2e88355bdd664f06cbfd09948380ab5e85b39697
+            upstream_config: a99f354a6131034b688fc9f91c889dc10e7eeff96ce65e94447be33d1be325a5
+        expected_support_assets_revision: 23b3e0b41782026c81dd5283a034107b01f9e513
+        mimi_checkpoint: /mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/mimi-pytorch-e351c8d8@125.safetensors
+        tokenizer: /mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/tokenizer_spm_48k_multi6_2.model
+        upstream_config: /mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/config.json
+checkpoint:
+    value:
+        keep_last: null
+        output_dir: /mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full
+        resume: null
+data:
+    value:
+        audio_roots:
+            source: /mnt/localssd/ext_team2259_techmeet15_gmail_co/datasets/v9_final
+            target: /mnt/localssd/ext_team2259_techmeet15_gmail_co/datasets/v9_final
+        augmentation:
+            enabled: true
+            seed: 20261128
+            variants: 2
+        cache_dir: /mnt/localssd/ext_team2259_techmeet15_gmail_co/cache/mimi_tokens_v9_final
+        field_map:
+            bulbul_language_code: synthesis.language_code
+            bulbul_model: synthesis.model
+            bulbul_pace: synthesis.pace
+            bulbul_sample_rate: synthesis.speech_sample_rate
+            bulbul_temperature: synthesis.temperature
+            bulbul_voice: synthesis.voice
+            pair_id: id
+            part_a_record_id: part_a.record_id
+            source_audio: part_a.audio
+            source_revision: part_a.revision
+            span_end: end
+            span_start: start
+            span_text: word
+            target_audio: part_b.file_name
+            target_plan: part_b.plan
+            target_text: part_b.en_text
+            target_words: part_b.words
+        frame_rate: 12.5
+        frame_samples: 1920
+        inspection_silence_threshold_dbfs: -60
+        part_a_manifest: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7_data/v9/final/part_a_train.jsonl
+        part_a_revision: d2d8f9ed6157fc824a93c227bed1e1160d3a2896
+        sample_rate: 24000
+        shuffle: true
+        text_alignment:
+            collision_policy: frame_placement
+            epad_token_id: 0
+            pad_token_id: 3
+            shift_first_word_at_zero: true
+            timestamp_rounding: floor
+        timeline:
+            expected_max_target_audio_delay: 2
+            text_eos_policy: after_target_audio
+        training_manifest: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7_data/v9/final/train.jsonl
+evaluation:
+    value:
+        after_training: false
+        cache_dir: /mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_cache
+        checkpoint: best
+        dataset_repo: team2-2-59/sarvam-midterm-dataset
+        dataset_revision: d2d8f9ed6157fc824a93c227bed1e1160d3a2896
+        eval_dir: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/evaluation
+        gpu_profile: large
+        n_records: 0
+        out_root: /home/ext_team2259_techmeet15_gmail_co/eval_runs
+        test_ids: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7_data/splits/test_real.jsonl
+experiment:
+    value:
+        name: v9_full
+        seed: 42
+hub:
+    value:
+        adapter_directory: lora_adapters/v9_full
+        repo_id: namang34/sarvam-base-checkpoint
+lora:
+    value:
+        enabled: true
+        rank: 64
+        scaling: 2
+        scope: all_supported_lm_linear
+        trainable_dtype: float32
+loss:
+    value:
+        audio_weight: 1
+        codebook_weights:
+            - 0.8695652173913043
+            - 0.008695652173913044
+            - 0.008695652173913044
+            - 0.008695652173913044
+            - 0.008695652173913044
+            - 0.008695652173913044
+            - 0.008695652173913044
+            - 0.008695652173913044
+            - 0.008695652173913044
+            - 0.008695652173913044
+            - 0.008695652173913044
+            - 0.008695652173913044
+            - 0.008695652173913044
+            - 0.008695652173913044
+            - 0.008695652173913044
+            - 0.008695652173913044
+        critical_token_weighting:
+            beta_critical: 0
+            beta_entity: 1
+            beta_number: 1
+            enabled: true
+            entity_tags_file: /mnt/localssd/ext_team2259_techmeet15_gmail_co/entity_tags/entities_v9.json
+            w_max: 2
+        text_padding_ids:
+            - 3
+            - 0
+        text_padding_weight: 0.5
+        text_weight: 1
+model:
+    value:
+        device: auto
+        dtype: bfloat16
+        max_context_frames: 3000
+training:
+    value:
+        adam_betas:
+            - 0.9
+            - 0.95
+        checkpoint_every_steps: 150
+        gradient_accumulation_steps: 4
+        learning_rate: 3e-05
+        length_bucket_size: 64
+        log_every: 10
+        lr_schedule: onecycle
+        max_grad_norm: 1
+        max_steps: 2100
+        micro_batch_size: 4
+        pct_start: 0.05
+        precision: bf16
+        weight_decay: 0.1
+validation:
+    value:
+        at_start: true
+        enabled: true
+        every_steps: 150
+        manifest: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7_data/v9/final/val.jsonl
+        part_a_manifest: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7_data/v9/final/part_a_val.jsonl
+wandb:
+    value:
+        enabled: true
+        entity: null
+        group: v9
+        mode: online
+        project: sarvam-s2st-lora
+        run_name: v9_full
+        tags:
+            - lora
+            - r64
+            - v9
+            - hindi-en
+            - tight-start-budget
+            - entity-number-2x

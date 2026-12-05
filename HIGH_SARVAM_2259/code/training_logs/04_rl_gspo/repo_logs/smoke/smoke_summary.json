@@ -1,0 +1,47 @@
+[
+  [
+    "PASS",
+    "repo",
+    "namang34/sarvam-s2st-rl private=True"
+  ],
+  [
+    "INFO",
+    "gpu",
+    "NVIDIA H100 80GB HBM3, 4913 MiB, 81559 MiB"
+  ],
+  [
+    "PASS",
+    "P4",
+    "8 passed in 0.16s"
+  ],
+  [
+    "PASS",
+    "unit_tests",
+    "141 passed, 6 skipped in 22.20s"
+  ],
+  [
+    "PASS",
+    "lora_reach",
+    "224/224 LoRA factors get a gradient (112 modules, ['RLLoRAGating', 'RLLoRALinear'])"
+  ],
+  [
+    "PASS",
+    "P2",
+    "|dlogp| text 0.0030 (<0.02) audio 0.0174 (<0.05); greedy argmax text 1.0000 audio 0.9999 (>=0.99); top-k outside 0; noise clip prepend 3.0s"
+  ],
+  [
+    "PASS",
+    "P3",
+    "weights unchanged True, max|log r| 0.00e+00, ratio_mean 1.000000, KL 0.00e+00, pg 0.9118, groups kept 8/10"
+  ],
+  [
+    "PASS",
+    "P5",
+    "46 s/update = gen 31 + ref 4 + bwd 11 + reward 0.1 (+ old 0); peak 21.0 GB; ~562 updates fit before DEADLINE_MAIN"
+  ],
+  [
+    "INFO",
+    "uploads",
+    "queued: STATUS, tests, logs (logs/upload.log)"
+  ]
+]

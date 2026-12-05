@@ -1,0 +1,36 @@
+[13:52:49] === smoke start on interiit-nodeset1-2 (log /home/ext_team2259_techmeet15_gmail_co/rl_job/logs/smoke_20261204_135249.log)
+provenance provenance_smoke.json: code 652abc2bda96 (35 files), seed 20261204, torch 2.9.1+cu128, moshi 0.2.13, gpu NVIDIA H100 80GB HBM3
+PASS: repo | namang34/sarvam-s2st-rl private=True
+repo: namang34/sarvam-s2st-rl private=True
+INFO: gpu | NVIDIA H100 80GB HBM3, 3151 MiB, 81559 MiB
+PASS: P4 | 8 passed in 0.17s
+FAIL: unit_tests | 2 failed, 136 passed, 6 skipped in 16.94s (logs/smoke_pytest.txt)
+[13:53:10] GPU smoke: lora_reach, P2, P3, P5 (log logs/smoke_gpu.log)
+PASS: lora_reach | 224/224 LoRA factors get a gradient (112 modules, ['RLLoRAGating', 'RLLoRALinear'])
+PASS: P2 | |dlogp| text 0.0030 (<0.02) audio 0.0174 (<0.05); greedy argmax text 1.0000 audio 0.9999 (>=0.99); top-k outside 0; noise clip prepend 3.0s
+FAIL: P3 | weights unchanged True, max|log r| 1.09e-01, ratio_mean 1.000544, KL 5.38e-04, pg 0.912, groups kept 8/10
+PASS: P5 | 42 s/update = gen 28 + ref 3 + bwd 11 + reward 0.1 (+ old 0); peak 21.0 GB; ~637 updates fit before DEADLINE_MAIN
+[13:53:16] trainer ready in 6s: 112 LoRA modules, gen {'temp': 0.6, 'temp_text': 0.8, 'top_k': 250, 'top_k_text': 250}, B=40, cond=none
+PASS: lora_reach | 224/224 LoRA factors get a gradient (112 modules, ['RLLoRAGating', 'RLLoRALinear'])
+PASS: P2 | |dlogp| text 0.0030 (<0.02) audio 0.0174 (<0.05); greedy argmax text 1.0000 audio 0.9999 (>=0.99); top-k outside 0; noise clip prepend 3.0s
+W1204 13:55:43.366000 1446656 /mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_venv/lib/python3.10/site-packages/torch/_dynamo/convert_frame.py:1358] [0/8] torch._dynamo hit config.recompile_limit (8)
+W1204 13:55:43.366000 1446656 /mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_venv/lib/python3.10/site-packages/torch/_dynamo/convert_frame.py:1358] [0/8]    function: '_rms_norm' (/home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/evaluation/.venv/lib/python3.10/site-packages/moshi/modules/transformer.py:45)
+W1204 13:55:43.366000 1446656 /mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_venv/lib/python3.10/site-packages/torch/_dynamo/convert_frame.py:1358] [0/8]    last reason: 0/4: GLOBAL_STATE changed: autocast 
+W1204 13:55:43.366000 1446656 /mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_venv/lib/python3.10/site-packages/torch/_dynamo/convert_frame.py:1358] [0/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1204 13:55:43.366000 1446656 /mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_venv/lib/python3.10/site-packages/torch/_dynamo/convert_frame.py:1358] [0/8] To diagnose recompilation issues, see https://pytorch.org/docs/main/torch.compiler_troubleshooting.html
+FAIL: P3 | weights unchanged True, max|log r| 1.09e-01, ratio_mean 1.000544, KL 5.38e-04, pg 0.912, groups kept 8/10
+PASS: P5 | 42 s/update = gen 28 + ref 3 + bwd 11 + reward 0.1 (+ old 0); peak 21.0 GB; ~637 updates fit before DEADLINE_MAIN
+INFO: uploads | queued: STATUS, tests, logs (logs/upload.log)
+== SUMMARY ==
+job: smoke  host: interiit-nodeset1-2  time: 2026-12-04 13:57:38
+PASS: repo | namang34/sarvam-s2st-rl private=True
+INFO: gpu | NVIDIA H100 80GB HBM3, 3151 MiB, 81559 MiB
+PASS: P4 | 8 passed in 0.17s
+FAIL: unit_tests | 2 failed, 136 passed, 6 skipped in 16.94s (logs/smoke_pytest.txt)
+PASS: lora_reach | 224/224 LoRA factors get a gradient (112 modules, ['RLLoRAGating', 'RLLoRALinear'])
+PASS: P2 | |dlogp| text 0.0030 (<0.02) audio 0.0174 (<0.05); greedy argmax text 1.0000 audio 0.9999 (>=0.99); top-k outside 0; noise clip prepend 3.0s
+FAIL: P3 | weights unchanged True, max|log r| 1.09e-01, ratio_mean 1.000544, KL 5.38e-04, pg 0.912, groups kept 8/10
+PASS: P5 | 42 s/update = gen 28 + ref 3 + bwd 11 + reward 0.1 (+ old 0); peak 21.0 GB; ~637 updates fit before DEADLINE_MAIN
+INFO: uploads | queued: STATUS, tests, logs (logs/upload.log)
+OVERALL: FAIL
+== END ==

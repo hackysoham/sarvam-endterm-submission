@@ -1,0 +1,5 @@
+[00:27:00] === ablate4 start on interiit-nodeset1-2 (log /home/ext_team2259_techmeet15_gmail_co/rl_job/logs/ablate4_20261205_002700.log)
+provenance provenance_ablate4.json: code 1cf638ded381 (54 files), seed 20261204, torch 2.9.1+cu128, moshi 0.2.13, gpu NVIDIA H100 80GB HBM3
+[00:33:01] eval conf_u300_t0.65 (suite confirm)
+49 rows -> logs/val_results_all.csv, logs/val_results_all.md
+[00:36:18] ABLATIONS4 DONE

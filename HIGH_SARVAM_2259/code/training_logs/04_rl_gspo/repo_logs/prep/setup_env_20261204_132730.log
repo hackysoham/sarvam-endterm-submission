@@ -1,0 +1,120 @@
+[13:27:30] === setup_env start on interiit-nodeset1-2 (log /home/ext_team2259_techmeet15_gmail_co/rl_job/logs/setup_env_20261204_132730.log)
+provenance provenance_setup_env.json: code f8b247e47bf1 (27 files), seed 20261204, torch 2.9.1+cu128, moshi 0.2.13, gpu NVIDIA H100 80GB HBM3
+PASS: secrets | /home/ext_team2259_techmeet15_gmail_co/.rl_secrets present, mode 600
+[13:27:39] venv /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/evaluation/.venv: score 18, torch 2.9.1+cu128
+[13:27:48] venv /home/ext_team2259_techmeet15_gmail_co/venvs/sarvam-lora: score 17, torch 2.9.1+cu128
+PASS: venv | /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/evaluation/.venv (torch 2.9.1+cu128 moshi 0.2.13)
+[13:27:50] installing into .pydeps: pytest pluggy iniconfig
+PASS: extras | installed pytest pluggy iniconfig
+extras import OK
+INFO: wandb | missing: metrics go to logs/*.jsonl only
+INFO: spacy | en_core_web_lg OK
+PASS: tokens | user=team2-2-59 user=namang34 
+PASS: repo | namang34/sarvam-s2st-rl private=True
+repo: namang34/sarvam-s2st-rl private=True
+  merged_v9best: ['/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf_merged_dep040/model.safetensors', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_pt_dep040/model.safetensors', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_xdep040ta060/model.safetensors']
+  dep040_adapters: ['/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/checkpoints/v9s1500_pt_dep040/adapter.safetensors', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/checkpoints/v9s1500_xdep040ta060/adapter.safetensors']
+  base_checkpoints: ['/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/model.safetensors']
+  fast_suite_files: ['/home/ext_team2259_techmeet15_gmail_co/fs_pull/suite_v1.jsonl', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/fast_suite/dep040_ta060.jsonl', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/fast_suite/dep040_ta060.meta.json', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/fast_suite/judge_dep040_ta060.jsonl', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/fast_suite/judge_pt_dep040.jsonl', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/fast_suite/pt_dep040.jsonl', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/fast_suite/pt_dep040.meta.json', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/fast_suite/suite_v1.jsonl']
+  count_negations: []
+  env_run: {"SARVAM_CHECKPOINT": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/model.safetensors", "SARVAM_CONFIG": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/config.json", "MIMI_CHECKPOINT": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/mimi-pytorch-e351c8d8@125.safetensors", "SARVAM_TOKENIZER": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/tokenizer_spm_48k_multi6_2.model", "PART_A_AUDIO_ROOT": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/datasets/part_a", "RUN_OUTPUT_DIR": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7"}
+    8
+  ],
+  "model_type": "hibiki",
+  "lm_gen_config": {
+    "temp": 0.6,
+    "temp_text": 0.8,
+    "top_k": 250,
+    "top_k_text": 250
+  },
+  "mimi_name": "mimi-pytorch-e351c8d8@125.safetensors",
+  "tokenizer_name": "tokenizer_spm_48k_multi6_2.model",
+  "moshi_name": "model.safetensors"
+}
+
+----- merged/model.export.json -----
+{
+  "output": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_pt_dep040/model.safetensors",
+  "sha256": "98ca69deb64af2e1d24ff871ab400e061ec53d47a9bf60ae331f894f2e6abdd1",
+  "tensors": 504,
+  "parameters": 3131686912,
+  "source_checkpoint": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/checkpoints/v9s1500_pt_dep040",
+  "verified": true,
+  "verification": {
+    "max_abs_text_logit_diff": 0.0,
+    "max_abs_audio_logit_diff": 0.0,
+    "passed": true
+  }
+}
+
+PROBLEM: cannot identify ONE weights file among ['adapter.safetensors', 'merged/mimi-pytorch-e351c8d8@125.safetensors', 'merged/model.safetensors']
+FAIL: v9_repo | cannot use namang34/sarvam-hibiki-v9-lora-dep040-ta060 as expected: see logs/v9hub_inspect.txt (ask the user)
+v9_best repo problem(s): cannot identify ONE weights file among ['adapter.safetensors', 'merged/mimi-pytorch-e351c8d8@125.safetensors', 'merged/model.safetensors'] -> ask the user
+FAIL: v9best_source | v9_best repo problem(s): cannot identify ONE weights file among ['adapter.safetensors', 'merged/mimi-pytorch-e351c8d8@125.safetensors', 'merged/model.safetensors'] -> ask the user
+pipeline /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning exists=True eval_venv=True v9_eval.yaml=True
+test ids: {'path': '/home/ext_team2259_techmeet15_gmail_co/sarvam_v7_data/splits/test.jsonl', 'exists': True, 'count': 1998, 'sha256': '2910825e0c45', 'ok': True}
+  run_eval.py: sha a08594759246 same_as_local=True
+  evaluation.py: sha be64b9753c40 same_as_local=False
+  eval_live.py: sha 80b9a072eb01 same_as_local=True
+  rebuild_calibrated.py: sha 7553586b8fe1 same_as_local=True
+  eval_scaled_run.sh: sha 761713442f13 same_as_local=True
+  eval_shards_only.sh: sha 70240e235f13 same_as_local=True
+  config.py: sha 0410229db10e same_as_local=True
+launchers mentioning dep040/ta060: ['/home/ext_team2259_techmeet15_gmail_co/demo_dep040.sh', '/home/ext_team2259_techmeet15_gmail_co/demo_dep040_v2.sh', '/home/ext_team2259_techmeet15_gmail_co/ev2.sh', '/home/ext_team2259_techmeet15_gmail_co/ev4.sh', '/home/ext_team2259_techmeet15_gmail_co/ev5.sh', '/home/ext_team2259_techmeet15_gmail_co/ev6.sh', '/home/ext_team2259_techmeet15_gmail_co/evst.sh', '/home/ext_team2259_techmeet15_gmail_co/fin.sh', '/home/ext_team2259_techmeet15_gmail_co/get_dep040.sh', '/home/ext_team2259_techmeet15_gmail_co/gpu.sh', '/home/ext_team2259_techmeet15_gmail_co/hz_help.sh', '/home/ext_team2259_techmeet15_gmail_co/mx.sh', '/home/ext_team2259_techmeet15_gmail_co/rd.sh', '/home/ext_team2259_techmeet15_gmail_co/res.sh', '/home/ext_team2259_techmeet15_gmail_co/rtf_probe3.sh', '/home/ext_team2259_techmeet15_gmail_co/rtf_probe5.sh', '/home/ext_team2259_techmeet15_gmail_co/rtf_probe6.sh', '/home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/combo_lane.sh', '/home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/combo_prep.sh', '/home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/eval_combo.sh', '/home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/eval_combo_run.sh', '/home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/eval_v10_run.sh', '/home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/judge_parts.sh', '/home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/v10_compare.py', '/home/ext_team2259_techmeet15_gmail_co/tc.sh', '/home/ext_team2259_techmeet15_gmail_co/tchk.sh', '/home/ext_team2259_techmeet15_gmail_co/tr.sh', '/home/ext_team2259_techmeet15_gmail_co/up_v10.sh', '/home/ext_team2259_techmeet15_gmail_co/w7.sh', '/home/ext_team2259_techmeet15_gmail_co/why.sh']
+  temp: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/utmos_fix.sh:7: until [ $(grep -c "TEMP GEN DONE" $SSD/temp_lane.log 2>/dev/null) -ge 2 ]; do sleep 60; done
+  temp: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/judge_intent_sweep.py:25: API_BASE, MODEL, TEMP, MAX_TOK, TIMEOUT = "https://opencode.ai/inference/go/openai/v1", "deepseek-v4.1-flash", 0.0, 16000, 120
+  temp: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/judge_intent_sweep.py:76: r = clients[i].chat.completions.create(model=MODEL, temperature=TEMP, max_tokens=MAX_TOK,
+  temp: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/combo_prep.sh:22: print("config lm_gen_config", json.load(open(folder / "config.json"))["lm_gen_config"])
+  temp: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/combo_prep.sh:27: print("moshi CheckpointInfo.lm_gen_config", info.lm_gen_config)
+  temp: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/eval_v10_run.sh:76: g = json.load(open(Path(folder) / "config.json"))["lm_gen_config"]
+  temp: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/eval_v10_run.sh:77: say(f"lm_gen_config in model folder: {g}")
+  temp: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/eval_v10_run.sh:102: while procs[-1][2].poll() is None and "lm_gen_config=" not in log.read_text(errors="replace") and time.time() - t0 < 1200:
+  temp: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/eval_v10_run.sh:105: ok = "lm_gen_config=" in txt and "'temp': 0.6" in txt.split("lm_gen_config=", 1)[1][:200]
+  temp: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/temp_lane.sh:12: echo "[$(date +%T)] === TEMP GEN DONE" >> $L
+  temp: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/fast_suite.py:106: def __init__(self, model_dir, batch, temp_text=None, greedy=False, temp_audio=None):
+  temp: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/fast_suite.py:120: self.gen_config = dict(info.lm_gen_config)
+adapter: {'path': '/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/checkpoints/v9s1500_pt_dep040', 'SCALED_FROM': {'source': '/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/checkpoints/step_00001500', 'source_sha256': '79a7945db1f1608a79fa042af55a98fd1079fff02098ce8f59e75ab17086f176', 'scale': 0.65, 'part_scales': {'depformer': 0.4}, 'lora_B_tensors_by_part': {'depformer': 241, 'rest': 113}, 'lora_B_tensors_scaled': 354}}
+adapter: {'path': '/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/checkpoints/v9s1500_xdep040ta060', 'SCALED_FROM': {'source': '/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/checkpoints/step_00001500', 'source_sha256': '79a7945db1f1608a79fa042af55a98fd1079fff02098ce8f59e75ab17086f176', 'scale': 0.65, 'part_scales': {'depformer': 0.4}, 'lora_B_tensors_by_part': {'depformer': 241, 'rest': 113}, 'lora_B_tensors_scaled': 354}}
+model folder: {'path': '/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_pt_dep040', 'lm_gen_config': {'temp': 0.8, 'temp_text': 0.8, 'top_k': 250, 'top_k_text': 250}, 'MODEL_SOURCE': {'source': 'merged LoRA from /mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/checkpoints/v9s1500_pt_dep040', 'base_checkpoint_repo': 'namang34/sarvam-base-checkpoint', 'base_checkpoint_revision': '9098f96b76616e51f2836f04f049cda70e07341f', 'created_utc': '2026-12-03T07:08:34.668777+00:00'}}
+model folder: {'path': '/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_xdep040ta060', 'lm_gen_config': {'temp': 0.6, 'temp_text': 0.8, 'top_k': 250, 'top_k_text': 250}, 'MODEL_SOURCE': {'source': 'merged LoRA from /mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/checkpoints/v9s1500_xdep040ta060', 'base_checkpoint_repo': 'namang34/sarvam-base-checkpoint', 'base_checkpoint_revision': '9098f96b76616e51f2836f04f049cda70e07341f', 'created_utc': '2026-12-03T18:54:03.971465+00:00'}}
+loaded: /mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/logs/shard_v9xdep040ta060_2910825e_0of6.out:12: loaded /mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_xdep040ta060 (hibiki, bfloat16), lm_gen_config={'temp': 0.6, 'temp_text': 0.8, 'top_k': 250, 'top_
+loaded: /mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/logs/shard_v9xdep040ta060_2910825e_1of6.out:12: loaded /mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_xdep040ta060 (hibiki, bfloat16), lm_gen_config={'temp': 0.6, 'temp_text': 0.8, 'top_k': 250, 'top_
+loaded: /mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/logs/shard_v9xdep040ta060_2910825e_2of6.out:12: loaded /mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_xdep040ta060 (hibiki, bfloat16), lm_gen_config={'temp': 0.6, 'temp_text': 0.8, 'top_k': 250, 'top_
+loaded: /mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/logs/shard_v9xdep040ta060_2910825e_3of6.out:12: loaded /mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_xdep040ta060 (hibiki, bfloat16), lm_gen_config={'temp': 0.6, 'temp_text': 0.8, 'top_k': 250, 'top_
+loaded: /mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/logs/shard_v9xdep040ta060_2910825e_4of6.out:12: loaded /mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_xdep040ta060 (hibiki, bfloat16), lm_gen_config={'temp': 0.6, 'temp_text': 0.8, 'top_k': 250, 'top_
+loaded: /mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/logs/shard_v9xdep040ta060_2910825e_5of6.out:12: loaded /mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_xdep040ta060 (hibiki, bfloat16), lm_gen_config={'temp': 0.6, 'temp_text': 0.8, 'top_k': 250, 'top_
+run dirs: ['/home/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_cal_2910825e', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_2910825e', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_cal_2910825e', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_cal_2910825e_results.tar.gz', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_live_2910825e_parts', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_w01_2910825e', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_w01_2910825e_results.tar.gz', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_w02_2910825e', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_w02_2910825e_results.tar.gz', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_w03_2910825e', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_w03_2910825e_results.tar.gz', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_w04_2910825e', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_w04_2910825e_results.tar.gz', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_w05_2910825e', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_w05_2910825e_results.tar.gz', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_w06_2910825e', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_w06_2910825e_results.tar.gz', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_w07_2910825e', '/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9xdep040ta060_w07_2910825e_results.tar.gz']
+timing eval_live_x065.log: 1.37 h, ['[17:07:23] pass 1: rebuilt 306 clips into /mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_runs/v9x065_live_2910825e_parts/pass_01 (306 had contention delays']
+timing eval_x065.log: 4.64 h, ['[16:35:37] === OFFICIAL EVAL x065 FAILED (rc 1)', '[20:01:24] all 6 shards done (scoring continues in eval_live.py)']
+timing eval_xdep040ta060.log: 5.69 h, ['[19:30:36] === OFFICIAL EVAL xdep040ta060 DONE']
+timing eval_xdep040ta060_try1.log: 0.01 h, ['[13:42:45] === OFFICIAL EVAL xdep040ta060 FAILED (rc 1)']
+timing eval_xv10s1050ta060.log: 2.33 h, ['[07:31:05] FAILED: secret check (re-run eval_scaled.sh)', '[09:51:01] === OFFICIAL EVAL xv10s1050ta060 DONE']
+timing eval_xv10s1050ta060.prep.log: 0.01 h, ['[07:09:06] === PREP DONE']
+PASS: official_test_ids | 1998 ids sha 2910825e0c45
+INFO: official_pipeline | venv=True yaml=True run_eval.py=same evaluation.py=DIFF eval_live.py=same rebuild_calibrated.py=same eval_scaled_run.sh=same eval_shards_only.sh=same config.py=same
+INFO: dep040ta060_launchers | /home/ext_team2259_techmeet15_gmail_co/demo_dep040.sh, /home/ext_team2259_techmeet15_gmail_co/demo_dep040_v2.sh, /home/ext_team2259_techmeet15_gmail_co/ev2.sh, /home/ext_team2259_techmeet15_gmail_co/ev4.sh, /home/ext_team2259_techmeet15_gmail_co/ev5.sh, /home/ext_team2259_techmeet15_gmail_co/ev6.sh, /home/ext_team2259_techmeet15_gmail_co/evst.sh, /home/ext_team2259_techmeet15_gmail_co/fin.sh, /home/ext_team2259_techmeet15_gmail_co/get_dep040.sh, /home/ext_team2259_techmeet15_gmail_co/gpu.sh, /home/ext_team2259_techmeet15_gmail_co/hz_help.sh, /home/ext_team2259_techmeet15_gmail_co/mx.sh, /home/ext_team2259_techmeet15_gmail_co/rd.sh, /home/ext_team2259_techmeet15_gmail_co/res.sh, /home/ext_team2259_techmeet15_gmail_co/rtf_probe3.sh, /home/ext_team2259_techmeet15_gmail_co/rtf_probe5.sh, /home/ext_team2259_techmeet15_gmail_co/rtf_probe6.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/combo_lane.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/combo_prep.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/eval_combo.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/eval_combo_run.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/eval_v10_run.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/judge_parts.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/v10_compare.py, /home/ext_team2259_techmeet15_gmail_co/tc.sh, /home/ext_team2259_techmeet15_gmail_co/tchk.sh, /home/ext_team2259_techmeet15_gmail_co/tr.sh, /home/ext_team2259_techmeet15_gmail_co/up_v10.sh, /home/ext_team2259_techmeet15_gmail_co/w7.sh, /home/ext_team2259_techmeet15_gmail_co/why.sh
+INFO: dep040ta060_loaded | 10825e_0of6.out:12: loaded /mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_xdep040ta060 (hibiki, bfloat16), lm_gen_config={'temp': 0.6, 'temp_text': 0.8, 'top_k': 250, 'top_
+INFO: official_eval_durations_h | {"eval_live_x065.log": 1.37, "eval_x065.log": 4.64, "eval_xdep040ta060.log": 5.69, "eval_xdep040ta060_try1.log": 0.01, "eval_xv10s1050ta060.log": 2.33, "eval_xv10s1050ta060.prep.log": 0.01}
+NVIDIA H100 80GB HBM3, 4 MiB, 81559 MiB
+INFO: resources | cpus 8, mem 1842 GB, 1656 GB free, ssd free 373G, home free 569G
+PASS: unit_tests | 103 passed, 5 skipped in 2.49s
+== SUMMARY ==
+job: setup_env  host: interiit-nodeset1-2  time: 2026-12-04 13:28:22
+PASS: secrets | /home/ext_team2259_techmeet15_gmail_co/.rl_secrets present, mode 600
+PASS: venv | /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/evaluation/.venv (torch 2.9.1+cu128 moshi 0.2.13)
+PASS: extras | installed pytest pluggy iniconfig
+INFO: wandb | missing: metrics go to logs/*.jsonl only
+INFO: spacy | en_core_web_lg OK
+PASS: tokens | user=team2-2-59 user=namang34 
+PASS: repo | namang34/sarvam-s2st-rl private=True
+FAIL: v9_repo | cannot use namang34/sarvam-hibiki-v9-lora-dep040-ta060 as expected: see logs/v9hub_inspect.txt (ask the user)
+FAIL: v9best_source | v9_best repo problem(s): cannot identify ONE weights file among ['adapter.safetensors', 'merged/mimi-pytorch-e351c8d8@125.safetensors', 'merged/model.safetensors'] -> ask the user
+PASS: official_test_ids | 1998 ids sha 2910825e0c45
+INFO: official_pipeline | venv=True yaml=True run_eval.py=same evaluation.py=DIFF eval_live.py=same rebuild_calibrated.py=same eval_scaled_run.sh=same eval_shards_only.sh=same config.py=same
+INFO: dep040ta060_launchers | /home/ext_team2259_techmeet15_gmail_co/demo_dep040.sh, /home/ext_team2259_techmeet15_gmail_co/demo_dep040_v2.sh, /home/ext_team2259_techmeet15_gmail_co/ev2.sh, /home/ext_team2259_techmeet15_gmail_co/ev4.sh, /home/ext_team2259_techmeet15_gmail_co/ev5.sh, /home/ext_team2259_techmeet15_gmail_co/ev6.sh, /home/ext_team2259_techmeet15_gmail_co/evst.sh, /home/ext_team2259_techmeet15_gmail_co/fin.sh, /home/ext_team2259_techmeet15_gmail_co/get_dep040.sh, /home/ext_team2259_techmeet15_gmail_co/gpu.sh, /home/ext_team2259_techmeet15_gmail_co/hz_help.sh, /home/ext_team2259_techmeet15_gmail_co/mx.sh, /home/ext_team2259_techmeet15_gmail_co/rd.sh, /home/ext_team2259_techmeet15_gmail_co/res.sh, /home/ext_team2259_techmeet15_gmail_co/rtf_probe3.sh, /home/ext_team2259_techmeet15_gmail_co/rtf_probe5.sh, /home/ext_team2259_techmeet15_gmail_co/rtf_probe6.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/combo_lane.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/combo_prep.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/eval_combo.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/eval_combo_run.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/eval_v10_run.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/judge_parts.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/v10_compare.py, /home/ext_team2259_techmeet15_gmail_co/tc.sh, /home/ext_team2259_techmeet15_gmail_co/tchk.sh, /home/ext_team2259_techmeet15_gmail_co/tr.sh, /home/ext_team2259_techmeet15_gmail_co/up_v10.sh, /home/ext_team2259_techmeet15_gmail_co/w7.sh, /home/ext_team2259_techmeet15_gmail_co/why.sh
+INFO: dep040ta060_loaded | 10825e_0of6.out:12: loaded /mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_xdep040ta060 (hibiki, bfloat16), lm_gen_config={'temp': 0.6, 'temp_text': 0.8, 'top_k': 250, 'top_
+INFO: official_eval_durations_h | {"eval_live_x065.log": 1.37, "eval_x065.log": 4.64, "eval_xdep040ta060.log": 5.69, "eval_xdep040ta060_try1.log": 0.01, "eval_xv10s1050ta060.log": 2.33, "eval_xv10s1050ta060.prep.log": 0.01}
+INFO: resources | cpus 8, mem 1842 GB, 1656 GB free, ssd free 373G, home free 569G
+PASS: unit_tests | 103 passed, 5 skipped in 2.49s
+OVERALL: FAIL
+== END ==

@@ -1,0 +1,37 @@
+{
+  "env_run": {
+    "SARVAM_CHECKPOINT": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/model.safetensors",
+    "SARVAM_CONFIG": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/config.json",
+    "MIMI_CHECKPOINT": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/mimi-pytorch-e351c8d8@125.safetensors",
+    "SARVAM_TOKENIZER": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/tokenizer_spm_48k_multi6_2.model",
+    "PART_A_AUDIO_ROOT": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/datasets/part_a",
+    "RUN_OUTPUT_DIR": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7"
+  },
+  "merged_v9best": [
+    "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf_merged_dep040/model.safetensors",
+    "/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_pt_dep040/model.safetensors",
+    "/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_xdep040ta060/model.safetensors"
+  ],
+  "dep040_adapters": [
+    "/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/checkpoints/v9s1500_pt_dep040/adapter.safetensors",
+    "/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/checkpoints/v9s1500_xdep040ta060/adapter.safetensors"
+  ],
+  "fast_suite_files": [
+    "/home/ext_team2259_techmeet15_gmail_co/fs_pull/suite_v1.jsonl",
+    "/mnt/localssd/ext_team2259_techmeet15_gmail_co/fast_suite/dep040_ta060.jsonl",
+    "/mnt/localssd/ext_team2259_techmeet15_gmail_co/fast_suite/dep040_ta060.meta.json",
+    "/mnt/localssd/ext_team2259_techmeet15_gmail_co/fast_suite/judge_dep040_ta060.jsonl",
+    "/mnt/localssd/ext_team2259_techmeet15_gmail_co/fast_suite/judge_pt_dep040.jsonl",
+    "/mnt/localssd/ext_team2259_techmeet15_gmail_co/fast_suite/pt_dep040.jsonl",
+    "/mnt/localssd/ext_team2259_techmeet15_gmail_co/fast_suite/pt_dep040.meta.json",
+    "/mnt/localssd/ext_team2259_techmeet15_gmail_co/fast_suite/suite_v1.jsonl"
+  ],
+  "count_negations": [],
+  "base_checkpoints": [
+    "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/model.safetensors"
+  ],
+  "venvs": [
+    "/home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/evaluation/.venv",
+    "/home/ext_team2259_techmeet15_gmail_co/venvs/sarvam-lora"
+  ]
+}

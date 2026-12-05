@@ -1,0 +1,10 @@
+[14:00:07] trainer ready in 6s: 112 LoRA modules, gen {'temp': 0.6, 'temp_text': 0.8, 'top_k': 250, 'top_k_text': 250}, B=40, cond=none
+PASS: lora_reach | 224/224 LoRA factors get a gradient (112 modules, ['RLLoRAGating', 'RLLoRALinear'])
+PASS: P2 | |dlogp| text 0.0030 (<0.02) audio 0.0174 (<0.05); greedy argmax text 1.0000 audio 0.9999 (>=0.99); top-k outside 0; noise clip prepend 3.0s
+W1204 14:02:20.169000 1764559 /mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_venv/lib/python3.10/site-packages/torch/_dynamo/convert_frame.py:1358] [0/8] torch._dynamo hit config.recompile_limit (8)
+W1204 14:02:20.169000 1764559 /mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_venv/lib/python3.10/site-packages/torch/_dynamo/convert_frame.py:1358] [0/8]    function: '_rms_norm' (/home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/evaluation/.venv/lib/python3.10/site-packages/moshi/modules/transformer.py:45)
+W1204 14:02:20.169000 1764559 /mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_venv/lib/python3.10/site-packages/torch/_dynamo/convert_frame.py:1358] [0/8]    last reason: 0/4: GLOBAL_STATE changed: grad_mode autocast 
+W1204 14:02:20.169000 1764559 /mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_venv/lib/python3.10/site-packages/torch/_dynamo/convert_frame.py:1358] [0/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1204 14:02:20.169000 1764559 /mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_venv/lib/python3.10/site-packages/torch/_dynamo/convert_frame.py:1358] [0/8] To diagnose recompilation issues, see https://pytorch.org/docs/main/torch.compiler_troubleshooting.html
+PASS: P3 | weights unchanged True, max|log r| 0.00e+00, ratio_mean 1.000000, KL 0.00e+00, pg 0.9118, groups kept 8/10
+PASS: P5 | 46 s/update = gen 31 + ref 4 + bwd 11 + reward 0.1 (+ old 0); peak 21.0 GB; ~562 updates fit before DEADLINE_MAIN

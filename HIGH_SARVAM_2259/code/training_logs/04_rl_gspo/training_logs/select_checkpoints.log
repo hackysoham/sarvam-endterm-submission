@@ -1,0 +1,9 @@
+[20:22:55] SELECT[checkpoints] -> lr3e-6_u00250; 5/8 feasible
+[20:22:55]   lr3e-6_u00250: feas=True l3 2.3779909213767474 end 1.1407999999999996 (audio 1.5404000000000002) text gain 1.1876 audio gain 1.254 flag=False chrF 66.14 utmos 3.925453948974609 []
+[20:22:55]   lr3e-6_u00200: feas=True l3 2.607029788648548 end 1.3379999999999996 (audio 1.8024) text gain 0.9904 audio gain 0.992 flag=False chrF 65.40 utmos 3.926447318792343 []
+[20:22:55]   lr3e-6_u00150: feas=True l3 2.8206588143747613 end 1.3719999999999999 (audio 1.8048) text gain 0.9564 audio gain 0.9896 flag=False chrF 65.79 utmos 3.9432196128368378 []
+[20:22:55]   lr3e-6_u00100: feas=True l3 3.2646906315231616 end 2.0315999999999996 (audio 2.4504) text gain 0.2968 audio gain 0.344 flag=False chrF 65.80 utmos 3.9166801393032076 []
+[20:22:55]   lr3e-6_u00050: feas=True l3 3.562580704791226 end 2.3808 (audio 2.8072000000000004) text gain -0.0524 audio gain -0.0128 flag=False chrF 66.87 utmos 3.9137312781810762 []
+[20:22:55]   lr3e-6_u00300: feas=False l3 2.2328165168569614 end 0.9927999999999997 (audio 1.4147999999999998) text gain 1.3356 audio gain 1.3796 flag=False chrF 65.08 utmos 3.9210944676399233 ['chrF 65.08 < 65.69 - 0.5']
+[20:22:55]   lr3e-6_u00350: feas=False l3 2.2085644486652485 end 0.9379999999999997 (audio 1.3692000000000002) text gain 1.3904 audio gain 1.4252 flag=False chrF 64.82 utmos 3.934276034832001 ['chrF 64.82 < 65.69 - 0.5']
+[20:22:55]   lr3e-6_u00400: feas=False l3 2.074315234135646 end 0.6751999999999998 (audio 1.1172) text gain 1.6532 audio gain 1.6772 flag=False chrF 63.95 utmos 3.9368396294116974 ['dev abort: chrf -1.741 (limit -1.0)', 'chrF 63.95 < 65.69 - 0.5']

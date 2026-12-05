@@ -1,0 +1,17 @@
+[20:22:53] === final_weights start on interiit-nodeset1-2 (log /home/ext_team2259_techmeet15_gmail_co/rl_job/logs/final_weights_20261204_202253.log)
+provenance provenance_final_weights.json: code 7617f893083d (43 files), seed 20261204, torch 2.9.1+cu128, moshi 0.2.13, gpu NVIDIA H100 80GB HBM3
+PASS: repo | namang34/sarvam-s2st-rl private=True
+repo: namang34/sarvam-s2st-rl private=True
+PASS: best_checkpoint | lr3e-6/ckpt_00250 (temp_text 0.8)
+PASS: rl_pick | lr3e-6/ckpt_00250 scale 1.0 temp_text 0.8 ([20:35:25] SELECT[variants] -> sel_s1.0_t0.8; 4/5 feasible)
+PASS: final_weights | 112 modules merged, sha256 3bdce88930bc7c32, max text-logit diff 0.312 (bf16 rounding), gen {'temp': 0.6, 'temp_text': 0.8, 'top_k': 250, 'top_k_text': 250}
+INFO: next | bash scripts/05_final_eval.sh
+== SUMMARY ==
+job: final_weights  host: interiit-nodeset1-2  time: 2026-12-04 20:36:02
+PASS: repo | namang34/sarvam-s2st-rl private=True
+PASS: best_checkpoint | lr3e-6/ckpt_00250 (temp_text 0.8)
+PASS: rl_pick | lr3e-6/ckpt_00250 scale 1.0 temp_text 0.8 ([20:35:25] SELECT[variants] -> sel_s1.0_t0.8; 4/5 feasible)
+PASS: final_weights | 112 modules merged, sha256 3bdce88930bc7c32, max text-logit diff 0.312 (bf16 rounding), gen {'temp': 0.6, 'temp_text': 0.8, 'top_k': 250, 'top_k_text': 250}
+INFO: next | bash scripts/05_final_eval.sh
+OVERALL: PASS
+== END ==

@@ -1,0 +1,4 @@
+[13:35:40] === setup_env start on interiit-login-001 (log /home/ext_team2259_techmeet15_gmail_co/rl_job/logs/setup_env_20261204_133540.log)
+scripts/env.sh: line 59: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/evaluation/.venv/bin/python: No such file or directory
+provenance not written (see above)
+scripts/env.sh: line 63: /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/evaluation/.venv/bin/python: No such file or directory

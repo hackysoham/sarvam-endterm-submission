@@ -1,0 +1,34 @@
+{
+  "run": "lr3e-6",
+  "model_dir": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/rl/models/v9_best",
+  "lr": 3e-06,
+  "seed": 20261204,
+  "G": 4,
+  "clips": 10,
+  "micro": 4,
+  "beta_audio": 0.02,
+  "text_only": false,
+  "gen_config": {
+    "temp": 0.6,
+    "temp_text": 0.8,
+    "top_k": 250,
+    "top_k_text": 250
+  },
+  "weights": {
+    "R1": 1.5,
+    "R2": 0.5,
+    "R3": 0.25,
+    "R4": 0.25,
+    "R5": 0.6,
+    "pre": 0.5
+  },
+  "beta_r1": 2,
+  "q_thres": 0.5346484905857982,
+  "lora": {
+    "rank": 16,
+    "alpha": 32,
+    "modules": 112
+  },
+  "old_pass": false,
+  "deadline": "2026-12-05T02:48+05:30"
+}

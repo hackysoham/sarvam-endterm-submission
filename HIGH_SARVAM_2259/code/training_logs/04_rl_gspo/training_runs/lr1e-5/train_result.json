@@ -1,0 +1,9 @@
+{
+  "run": "lr1e-5",
+  "status": "done",
+  "update": 25,
+  "trips": 0,
+  "lr_factor": 1.0,
+  "median_update_s": 50.09649395942688,
+  "log": "/home/ext_team2259_techmeet15_gmail_co/rl_job/logs/rl_train_lr1e-5.jsonl"
+}

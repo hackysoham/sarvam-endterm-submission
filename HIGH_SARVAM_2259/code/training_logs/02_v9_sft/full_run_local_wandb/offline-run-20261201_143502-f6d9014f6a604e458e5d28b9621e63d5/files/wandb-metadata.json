@@ -1,0 +1,94 @@
+{
+  "os":  "Linux-6.8.0-1073-gcp-x86_64-with-glibc2.35",
+  "python":  "CPython 3.13.18",
+  "startedAt":  "2026-12-01T14:35:02.332952Z",
+  "args":  [
+    "train",
+    "--config",
+    "configs/variants/v9_full.yaml",
+    "--learning-rate",
+    "3e-5",
+    "--no-evaluate"
+  ],
+  "program":  "/home/ext_team2259_techmeet15_gmail_co/venvs/sarvam-lora/bin/sarvam-lora",
+  "root":  "/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full",
+  "host":  "interiit-nodeset1-1",
+  "executable":  "/home/ext_team2259_techmeet15_gmail_co/venvs/sarvam-lora/bin/python",
+  "cpu_count":  104,
+  "cpu_count_logical":  208,
+  "gpu":  "NVIDIA H100 80GB HBM3",
+  "gpu_count":  1,
+  "disk":  {
+    "/":  {
+      "total":  "103865303040",
+      "used":  "86521368576"
+    }
+  },
+  "memory":  {
+    "total":  "1978433171456"
+  },
+  "cpu":  {
+    "model":  "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz"
+  },
+  "gpu_nvidia":  [
+    {
+      "name":  "NVIDIA H100 80GB HBM3",
+      "memoryTotal":  "85520809984",
+      "cudaCores":  16896,
+      "architecture":  "Hopper",
+      "uuid":  "GPU-df722af8-acb1-e79b-e723-2bf4f115203a",
+      "pciBusId":  "00000000:04:00.0",
+      "numaNode":  0
+    }
+  ],
+  "cudaVersion":  "13.0",
+  "slurm":  {
+    "conf":  "/var/spool/slurmd/conf-cache/slurm.conf",
+    "cpu_bind":  "quiet,mask_cpu:0x0000000000000000000000000F0000000000000000000000000F",
+    "cpu_bind_list":  "0x0000000000000000000000000F0000000000000000000000000F",
+    "cpu_bind_type":  "mask_cpu:",
+    "cpu_bind_verbose":  "quiet",
+    "cpus_on_node":  "8",
+    "distribution":  "cyclic",
+    "gpus_on_node":  "1",
+    "gtids":  "0",
+    "job_cpus_per_node":  "8",
+    "job_end_time":  "1827591758",
+    "job_gid":  "2289644560",
+    "job_id":  "6418",
+    "job_name":  "bash",
+    "job_nodelist":  "interiit-nodeset1-1",
+    "job_partition":  "part1",
+    "job_start_time":  "1796055758",
+    "job_uid":  "2289644560",
+    "job_user":  "ext_team2259_techmeet15_gmail_co",
+    "jobid":  "6418",
+    "launch_node_ipaddr":  "10.21.0.6",
+    "localid":  "0",
+    "mem_per_node":  "65536",
+    "nnodes":  "1",
+    "nodeid":  "0",
+    "nodelist":  "interiit-nodeset1-1",
+    "nprocs":  "1",
+    "ntasks":  "1",
+    "oom_kill_step":  "0",
+    "prio_process":  "0",
+    "procid":  "0",
+    "srun_comm_host":  "10.21.0.6",
+    "srun_comm_port":  "41001",
+    "step_gpus":  "0",
+    "step_id":  "324",
+    "step_launcher_port":  "41001",
+    "step_nodelist":  "interiit-nodeset1-1",
+    "step_num_nodes":  "1",
+    "step_num_tasks":  "1",
+    "step_tasks_per_node":  "1",
+    "stepid":  "324",
+    "task_pid":  "1044828",
+    "tasks_per_node":  "1",
+    "topology_addr":  "s0.s0_2.s0_2_0.interiit-nodeset1-1",
+    "topology_addr_pattern":  "switch.switch.switch.node",
+    "umask":  "0007"
+  },
+  "writerId":  "01a23207-d593-72dc-86b3-bdabda9eda4a"
+}

@@ -1,0 +1,29 @@
+You are using the default legacy behaviour of the <class 'transformers.models.t5.tokenization_t5.T5Tokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+/home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/evaluation/.venv/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py:564: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.41s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.17it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.07it/s]
+You're using a T5TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+Passing a tuple of `past_key_values` is deprecated and will be removed in Transformers v4.48.0. You should pass an instance of `EncoderDecoderCache` instead, e.g. `past_key_values=EncoderDecoderCache.from_legacy_cache(past_key_values)`.
+[00:19:41] metricx abl_u350_t0.65: 8.173 (200 clips)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.23s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.30it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.19it/s]
+You're using a T5TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+[00:19:47] metricx abl_u375_t0.7: 8.537 (200 clips)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.25s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.31it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.19it/s]
+You're using a T5TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+[00:19:52] metricx abl_u400_t0.7: 8.510 (200 clips)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.32s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.23it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.12it/s]
+You're using a T5TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+[00:19:58] metricx abl_u300_t0.65: 7.838 (200 clips)
+name                                MetricX  diff vs v9_best [95% CI]  P(better)
+v9_best                               7.714  +0.000 [+0.000, +0.000]  0.00
+sel_s1.0_t0.8                         8.712  +0.999 [+0.635, +1.398]  0.00
+sel_s1.0_t0.7                         8.186  +0.473 [+0.134, +0.829]  0.00
+abl_v9_t0.7                           7.231  -0.483 [-0.758, -0.210]  1.00
+abl_u250_t0.6                         7.658  -0.055 [-0.339, +0.229]  0.64
+abl_u250_t0.65                        7.850  +0.136 [-0.201, +0.475]  0.21
+abl_u300_t0.7                         8.317  +0.604 [+0.220, +0.973]  0.00
+abl_u350_t0.7                         8.354  +0.640 [+0.288, +0.976]  0.00
+abl_u350_t0.65                        8.173  +0.460 [+0.107, +0.812]  0.00
+abl_u375_t0.7                         8.537  +0.824 [+0.457, +1.193]  0.00
+abl_u400_t0.7                         8.510  +0.796 [+0.429, +1.165]  0.00
+abl_u300_t0.65                        7.838  +0.124 [-0.218, +0.476]  0.27

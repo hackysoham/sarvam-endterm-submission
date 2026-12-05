@@ -1,0 +1,6 @@
+[20:35:25] SELECT[variants] -> sel_s1.0_t0.8; 4/5 feasible
+[20:35:25]   sel_s1.0_t0.8: feas=True l3 2.3779909213767474 end 1.1407999999999996 (audio 1.5404000000000002) text gain 1.1876 audio gain 1.254 flag=False chrF 66.14 utmos 3.925453948974609 []
+[20:35:25]   sel_s0.75_t0.8: feas=True l3 2.6006360790509326 end 1.2808 (audio 1.7012) text gain 1.0476 audio gain 1.0932 flag=False chrF 65.96 utmos 3.921563882827759 []
+[20:35:25]   sel_s1.0_t0.7: feas=True l3 2.6884820364427338 end 1.3491999999999995 (audio 1.7675999999999998) text gain 0.9792 audio gain 1.0268 flag=False chrF 67.45 utmos 3.927441428899765 []
+[20:35:25]   sel_s0.5_t0.8: feas=True l3 2.9183826812885183 end 1.6803999999999997 (audio 2.1136) text gain 0.648 audio gain 0.6808 flag=False chrF 66.05 utmos 3.9248527097702026 []
+[20:35:25]   sel_s1.0_t0.9: feas=False l3 2.196334726176399 end 0.8515999999999997 (audio 1.2488) text gain 1.4768 audio gain 1.5456 flag=False chrF 63.56 utmos 3.938183994293213 ['dev abort: chrf -2.136 (limit -1.0)', 'chrF 63.56 < 65.69 - 0.5']

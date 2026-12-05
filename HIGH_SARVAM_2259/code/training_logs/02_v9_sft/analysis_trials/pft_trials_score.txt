@@ -1,0 +1,24 @@
+You are using the default legacy behaviour of the <class 'transformers.models.t5.tokenization_t5.T5Tokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+/home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/evaluation/.venv/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py:564: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:06<00:06,  6.45s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:08<00:00,  3.73s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:08<00:00,  4.14s/it]
+You're using a T5TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+Passing a tuple of `past_key_values` is deprecated and will be removed in Transformers v4.48.0. You should pass an instance of `EncoderDecoderCache` instead, e.g. `past_key_values=EncoderDecoderCache.from_legacy_cache(past_key_values)`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.35s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.58s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.69s/it]
+You're using a T5TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+run                                     chrf_corpus      metricx       laal_s first_word_s end_offset_s pauses_per_m   empty_rate  noise-only w/ words
+v9_base                                      58.729        7.927        4.474        4.897        1.528        4.064        0.000  0/40
+v9full_s1500                                 65.432        8.414        5.790        5.289        3.098        4.560        0.000  13/40
+pft_control                                  62.356        8.792        6.144        5.410        3.242        4.942        0.000  1/40
+pft_trialA                                   64.579        8.688        6.204        5.548        3.560        4.412        0.000  1/40
+pft_pft1                                     60.511        9.068        6.514        5.468        3.054        4.891        0.000  0/40
+pft_pft2                                     61.000        8.851        6.144        5.368        3.262        4.681        0.000  1/40
+pft_trialB                                   63.216        8.752        5.207        5.213        3.146        5.528        0.000  0/40
+v9full_s1500 vs v9_base: chrf +5.040 [+2.540,+7.296]; metricx +0.487 [+0.055,+0.941]; laal_s +1.316 [+0.923,+1.742]; first_word_s +0.392 [+0.089,+0.687]; pauses_per_min +0.496 [-0.109,+1.103]
+pft_control vs v9_base: chrf +1.744 [-0.604,+4.092]; metricx +0.865 [+0.411,+1.313]; laal_s +1.670 [+1.277,+2.070]; first_word_s +0.513 [+0.260,+0.762]; pauses_per_min +0.877 [+0.229,+1.526]
+pft_trialA vs v9_base: chrf +4.187 [+1.802,+6.389]; metricx +0.761 [+0.318,+1.207]; laal_s +1.730 [+1.395,+2.084]; first_word_s +0.650 [+0.390,+0.941]; pauses_per_min +0.347 [-0.288,+1.022]
+pft_pft1 vs v9_base: chrf +0.208 [-2.645,+2.808]; metricx +1.140 [+0.638,+1.644]; laal_s +2.041 [+1.686,+2.435]; first_word_s +0.571 [+0.294,+0.861]; pauses_per_min +0.826 [+0.180,+1.465]
+pft_pft2 vs v9_base: chrf +1.129 [-1.244,+3.270]; metricx +0.924 [+0.480,+1.402]; laal_s +1.671 [+1.348,+1.985]; first_word_s +0.470 [+0.229,+0.716]; pauses_per_min +0.617 [+0.008,+1.209]
+pft_trialB vs v9_base: chrf +3.478 [+1.575,+5.252]; metricx +0.825 [+0.389,+1.237]; laal_s +0.733 [+0.512,+0.960]; first_word_s +0.316 [+0.174,+0.464]; pauses_per_min +1.464 [+0.807,+2.087]
+strata: {'all': 200, 'real_long': 30, 'real_numbers': 30, 'real_other': 80, 'syn_long': 25, 'syn_other': 35}
+report: /mnt/localssd/ext_team2259_techmeet15_gmail_co/fast_suite/pft_trials_score.json

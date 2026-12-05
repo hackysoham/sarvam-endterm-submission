@@ -1,0 +1,37 @@
+[14:04:24] === full start on interiit-nodeset1-2 (log /home/ext_team2259_techmeet15_gmail_co/rl_job/logs/full_20261204_140424.log)
+provenance provenance_full.json: code 68b900652e41 (39 files), seed 20261204, torch 2.9.1+cu128, moshi 0.2.13, gpu NVIDIA H100 80GB HBM3
+PASS: repo | namang34/sarvam-s2st-rl private=True
+repo: namang34/sarvam-s2st-rl private=True
+[14:04:26] probe (200 clips x 8 + greedy), log logs/probe.log
+PASS: probe | go=True G=4 temp_text=0.8 beta_r1=2 q_thres=0.535 weights={'R1': 1.5, 'R2': 0.5, 'R3': 0.25, 'R4': 0.25, 'R5': 0.6, 'pre': 0.5} explore={'n_late': 30, 'share_earlier_1s': 1.0}
+[14:24:20] dev eval v9_best
+INFO: dev_v9_best | chrF 65.69 l3 3.529 first 5.488 end 2.328 audio_end 2.794 flips 0.105 ent 0.637 utmos 3.939 noise_words 0 len 1.001 abort None
+[14:27:32] dev eval v9_best_mini
+INFO: dev_v9_best_mini | chrF 64.33 l3 4.166 first 5.453 end 2.507 audio_end 3.028 flips 0.090 ent 0.698 utmos - noise_words 0 len 1.004 abort None
+[14:29:29] sweep lr3e-6 (25 updates), log logs/train_lr3e-6.log
+INFO: sweep_lr3e-6 | done 25 51.02283215522766
+INFO: dev_lr3e-6_u25 | chrF 65.69 l3 3.920 first 5.452 end 2.476 audio_end 2.869 flips 0.100 ent 0.692 utmos - noise_words 0 len 0.972 abort None
+[14:52:56] sweep lr1e-5 (25 updates), log logs/train_lr1e-5.log
+INFO: sweep_lr1e-5 | done 25 50.09649395942688
+INFO: dev_lr1e-5_u25 | chrF 65.45 l3 3.868 first 5.310 end 2.446 audio_end 2.962 flips 0.100 ent 0.707 utmos - noise_words 0 len 0.987 abort None
+INFO: sweep_pick | lr3e-6  no sweep run feasible, none tripped: the smaller LR continues (conservative; flagged for the user) FLAGGED
+[15:16:26] main run lr3e-6 (lr 3e-6) until 2026-12-05T02:48+05:30, log logs/train_main.log
+INFO: main | {'run': 'lr3e-6', 'status': 'stopped_abort', 'update': 400, 'trips': 2, 'lr_factor': 0.5, 'median_update_s': 39.24480199813843, 'log': '/home/ext_team2259_techmeet15_gmail_co/rl_job/logs/rl_train_lr3e-6.jsonl'}
+INFO: select_checkpoints | [20:22:52] SELECT[checkpoints] -> lr3e-6_u00250; 5/8 feasible
+INFO: next | bash scripts/04_final_weights.sh (selection variants + export)
+== SUMMARY ==
+job: full  host: interiit-nodeset1-2  time: 2026-12-04 20:22:53
+PASS: repo | namang34/sarvam-s2st-rl private=True
+PASS: probe | go=True G=4 temp_text=0.8 beta_r1=2 q_thres=0.535 weights={'R1': 1.5, 'R2': 0.5, 'R3': 0.25, 'R4': 0.25, 'R5': 0.6, 'pre': 0.5} explore={'n_late': 30, 'share_earlier_1s': 1.0}
+INFO: dev_v9_best | chrF 65.69 l3 3.529 first 5.488 end 2.328 audio_end 2.794 flips 0.105 ent 0.637 utmos 3.939 noise_words 0 len 1.001 abort None
+INFO: dev_v9_best_mini | chrF 64.33 l3 4.166 first 5.453 end 2.507 audio_end 3.028 flips 0.090 ent 0.698 utmos - noise_words 0 len 1.004 abort None
+INFO: sweep_lr3e-6 | done 25 51.02283215522766
+INFO: dev_lr3e-6_u25 | chrF 65.69 l3 3.920 first 5.452 end 2.476 audio_end 2.869 flips 0.100 ent 0.692 utmos - noise_words 0 len 0.972 abort None
+INFO: sweep_lr1e-5 | done 25 50.09649395942688
+INFO: dev_lr1e-5_u25 | chrF 65.45 l3 3.868 first 5.310 end 2.446 audio_end 2.962 flips 0.100 ent 0.707 utmos - noise_words 0 len 0.987 abort None
+INFO: sweep_pick | lr3e-6  no sweep run feasible, none tripped: the smaller LR continues (conservative; flagged for the user) FLAGGED
+INFO: main | {'run': 'lr3e-6', 'status': 'stopped_abort', 'update': 400, 'trips': 2, 'lr_factor': 0.5, 'median_update_s': 39.24480199813843, 'log': '/home/ext_team2259_techmeet15_gmail_co/rl_job/logs/rl_train_lr3e-6.jsonl'}
+INFO: select_checkpoints | [20:22:52] SELECT[checkpoints] -> lr3e-6_u00250; 5/8 feasible
+INFO: next | bash scripts/04_final_weights.sh (selection variants + export)
+OVERALL: PASS
+== END ==

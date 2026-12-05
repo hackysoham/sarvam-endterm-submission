@@ -1,0 +1,82 @@
+[
+  [
+    "PASS",
+    "secrets",
+    "/home/ext_team2259_techmeet15_gmail_co/.rl_secrets present, mode 600"
+  ],
+  [
+    "PASS",
+    "venv",
+    "/home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/evaluation/.venv (torch 2.9.1+cu128 moshi 0.2.13)"
+  ],
+  [
+    "PASS",
+    "extras",
+    "nothing missing"
+  ],
+  [
+    "INFO",
+    "wandb",
+    "missing: metrics go to logs/*.jsonl only"
+  ],
+  [
+    "INFO",
+    "spacy",
+    "en_core_web_lg OK"
+  ],
+  [
+    "PASS",
+    "tokens",
+    "user=team2-2-59 user=namang34 "
+  ],
+  [
+    "PASS",
+    "repo",
+    "namang34/sarvam-s2st-rl private=True"
+  ],
+  [
+    "PASS",
+    "v9_repo",
+    "repo namang34/sarvam-hibiki-v9-lora-dep040-ta060 @ 319c5bd168635e339e1aad799cce818a483d9452 (private=True); weights: {'path': 'merged/model.safetensors', 'size': 6263432712, 'lfs_sha256': '98ca69deb64af2e1d24ff871ab400e061ec53d47a9bf60ae331f894f2e6abdd1', 'kind': 'merged'}"
+  ],
+  [
+    "PASS",
+    "v9best_source",
+    "merged from namang34/sarvam-hibiki-v9-lora-dep040-ta060@319c5bd1:merged/model.safetensors (local copy /mnt/localssd/ext_team2259_techmeet15_gmail_co/hf_merged_dep040/model.safetensors is identical to the repo file); repo sampling merged/config.json:lm_gen_config={\"temp\": 0.6, \"temp_text\": 0.8, \"top_k\": 250, \"top_k_text\": 250}"
+  ],
+  [
+    "PASS",
+    "official_test_ids",
+    "1998 ids sha 2910825e0c45"
+  ],
+  [
+    "INFO",
+    "official_pipeline",
+    "venv=True yaml=True run_eval.py=same evaluation.py=DIFF eval_live.py=same rebuild_calibrated.py=same eval_scaled_run.sh=same eval_shards_only.sh=same config.py=same"
+  ],
+  [
+    "INFO",
+    "dep040ta060_launchers",
+    "/home/ext_team2259_techmeet15_gmail_co/demo_dep040.sh, /home/ext_team2259_techmeet15_gmail_co/demo_dep040_v2.sh, /home/ext_team2259_techmeet15_gmail_co/ev2.sh, /home/ext_team2259_techmeet15_gmail_co/ev4.sh, /home/ext_team2259_techmeet15_gmail_co/ev5.sh, /home/ext_team2259_techmeet15_gmail_co/ev6.sh, /home/ext_team2259_techmeet15_gmail_co/evst.sh, /home/ext_team2259_techmeet15_gmail_co/fin.sh, /home/ext_team2259_techmeet15_gmail_co/get_dep040.sh, /home/ext_team2259_techmeet15_gmail_co/gpu.sh, /home/ext_team2259_techmeet15_gmail_co/hz_help.sh, /home/ext_team2259_techmeet15_gmail_co/mx.sh, /home/ext_team2259_techmeet15_gmail_co/rd.sh, /home/ext_team2259_techmeet15_gmail_co/res.sh, /home/ext_team2259_techmeet15_gmail_co/rtf_probe3.sh, /home/ext_team2259_techmeet15_gmail_co/rtf_probe5.sh, /home/ext_team2259_techmeet15_gmail_co/rtf_probe6.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/combo_lane.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/combo_prep.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/eval_combo.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/eval_combo_run.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/eval_v10_run.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/judge_parts.sh, /home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/cluster/v10_compare.py, /home/ext_team2259_techmeet15_gmail_co/tc.sh, /home/ext_team2259_techmeet15_gmail_co/tchk.sh, /home/ext_team2259_techmeet15_gmail_co/tr.sh, /home/ext_team2259_techmeet15_gmail_co/up_v10.sh, /home/ext_team2259_techmeet15_gmail_co/w7.sh, /home/ext_team2259_techmeet15_gmail_co/why.sh"
+  ],
+  [
+    "INFO",
+    "dep040ta060_loaded",
+    "10825e_0of6.out:12: loaded /mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_xdep040ta060 (hibiki, bfloat16), lm_gen_config={'temp': 0.6, 'temp_text': 0.8, 'top_k': 250, 'top_"
+  ],
+  [
+    "INFO",
+    "official_eval_durations_h",
+    "{\"eval_live_x065.log\": 1.37, \"eval_x065.log\": 4.64, \"eval_xdep040ta060.log\": 5.69, \"eval_xdep040ta060_try1.log\": 0.01, \"eval_xv10s1050ta060.log\": 2.33, \"eval_xv10s1050ta060.prep.log\": 0.01}"
+  ],
+  [
+    "INFO",
+    "resources",
+    "cpus 8, mem 1842 GB, 1653 GB free, ssd free 360G, home free 574G"
+  ],
+  [
+    "PASS",
+    "unit_tests",
+    "104 passed, 5 skipped in 2.52s"
+  ]
+]

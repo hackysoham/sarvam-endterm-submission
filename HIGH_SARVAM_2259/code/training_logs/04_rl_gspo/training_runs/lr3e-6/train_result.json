@@ -1,0 +1,9 @@
+{
+  "run": "lr3e-6",
+  "status": "stopped_abort",
+  "update": 400,
+  "trips": 2,
+  "lr_factor": 0.5,
+  "median_update_s": 39.24480199813843,
+  "log": "/home/ext_team2259_techmeet15_gmail_co/rl_job/logs/rl_train_lr3e-6.jsonl"
+}

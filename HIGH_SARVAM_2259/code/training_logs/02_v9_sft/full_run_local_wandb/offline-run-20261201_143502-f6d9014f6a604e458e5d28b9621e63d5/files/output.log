@@ -1,0 +1,6 @@
+W1201 14:57:38.525000 1180111 torch/_dynamo/convert_frame.py:1358] [0/8] torch._dynamo hit config.recompile_limit (8)
+W1201 14:57:38.525000 1180111 torch/_dynamo/convert_frame.py:1358] [0/8]    function: '_rms_norm' (/home/ext_team2259_techmeet15_gmail_co/venvs/sarvam-lora/lib/python3.13/site-packages/moshi/modules/transformer.py:45)
+W1201 14:57:38.525000 1180111 torch/_dynamo/convert_frame.py:1358] [0/8]    last reason: 0/7: tensor 'x' requires_grad mismatch. expected requires_grad=0
+W1201 14:57:38.525000 1180111 torch/_dynamo/convert_frame.py:1358] [0/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1201 14:57:38.525000 1180111 torch/_dynamo/convert_frame.py:1358] [0/8] To diagnose recompilation issues, see https://pytorch.org/docs/main/torch.compiler_troubleshooting.html
+wandb: WARNING URL not available in offline run

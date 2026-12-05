@@ -1,0 +1,117 @@
+repo: namang34/sarvam-s2st-rl private=True
+repo: namang34/sarvam-s2st-rl private=True
+repo: namang34/sarvam-s2st-rl private=True
+repo: namang34/sarvam-s2st-rl private=True
+repo: namang34/sarvam-s2st-rl private=True
+repo: namang34/sarvam-s2st-rl private=True
+repo: namang34/sarvam-s2st-rl private=True
+uploaded /home/ext_team2259_techmeet15_gmail_co/rl_job/STATUS.md -> namang34/sarvam-s2st-rl/STATUS.md (attempt 1)
+repo: namang34/sarvam-s2st-rl private=True
+uploaded /home/ext_team2259_techmeet15_gmail_co/rl_job/logs -> namang34/sarvam-s2st-rl/logs/prep (attempt 1)
+/home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/evaluation/.venv/lib/python3.10/site-packages/huggingface_hub/hf_api.py:9662: UserWarning: Warnings while validating metadata in README.md:
+- empty or missing yaml metadata in repo card
+  warnings.warn(f"Warnings while validating metadata in README.md:\n{message}")
+uploaded /home/ext_team2259_techmeet15_gmail_co/rl_job/README.md -> namang34/sarvam-s2st-rl/README.md (attempt 1)
+uploaded /home/ext_team2259_techmeet15_gmail_co/rl_job/tests -> namang34/sarvam-s2st-rl/tests (attempt 1)
+uploaded /home/ext_team2259_techmeet15_gmail_co/rl_job/configs -> namang34/sarvam-s2st-rl/configs (attempt 1)
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...8k_en_text_manifest.jsonl:   7%|▋         | 2.01MB / 27.5MB            [A[A
+
+  ...8k_en_text_manifest.jsonl:   7%|▋         | 2.01MB / 27.5MB            [A[AProcessing Files (0 / 1)      :   7%|▋         | 2.01MB / 27.5MB,  187kB/s  
+New Data Upload               :   7%|▋         | 2.01MB / 27.5MB,  187kB/s  [A
+
+  ...8k_en_text_manifest.jsonl:  22%|██▏       | 6.02MB / 27.5MB            [A[AProcessing Files (0 / 1)      :  22%|██▏       | 6.02MB / 27.5MB,  542kB/s  
+New Data Upload               :  22%|██▏       | 6.02MB / 27.5MB,  542kB/s  [A
+
+  ...8k_en_text_manifest.jsonl:  44%|████▍     | 12.0MB / 27.5MB            [A[AProcessing Files (0 / 1)      :  44%|████▍     | 12.0MB / 27.5MB, 1.08MB/s  
+New Data Upload               :  44%|████▍     | 12.0MB / 27.5MB, 1.08MB/s  [A
+
+  ...8k_en_text_manifest.jsonl: 100%|█████████▉| 27.5MB / 27.5MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 27.5MB / 27.5MB, 2.45MB/s  
+New Data Upload               : 100%|█████████▉| 27.5MB / 27.5MB, 2.45MB/s  [A
+
+  ...8k_en_text_manifest.jsonl: 100%|██████████| 27.5MB / 27.5MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 27.5MB / 27.5MB, 2.14MB/s  
+New Data Upload               : 100%|██████████| 27.5MB / 27.5MB, 2.14MB/s  [AProcessing Files (1 / 1)      : 100%|██████████| 27.5MB / 27.5MB, 2.14MB/s  
+New Data Upload               : 100%|██████████| 27.5MB / 27.5MB, 2.14MB/s  
+  ...8k_en_text_manifest.jsonl: 100%|██████████| 27.5MB / 27.5MB            
+uploaded /home/ext_team2259_techmeet15_gmail_co/rl_job/inputs -> namang34/sarvam-s2st-rl/inputs (attempt 1)
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...l_job/data/rl_clips.jsonl:   9%|▉         | 2.84MB / 31.5MB            [A[A
+
+  ...l_job/data/rl_clips.jsonl:   9%|▉         | 2.84MB / 31.5MB            [A[AProcessing Files (0 / 1)      :   9%|▉         | 2.84MB / 31.5MB,  263kB/s  
+New Data Upload               :   9%|▉         | 2.84MB / 31.5MB,  263kB/s  [A
+
+  ...l_job/data/rl_clips.jsonl:  18%|█▊        | 5.68MB / 31.5MB            [A[AProcessing Files (0 / 1)      :  18%|█▊        | 5.68MB / 31.5MB,  519kB/s  
+New Data Upload               :  18%|█▊        | 5.68MB / 31.5MB,  519kB/s  [A
+
+  ...l_job/data/rl_clips.jsonl:  45%|████▌     | 14.2MB / 31.5MB            [A[AProcessing Files (0 / 1)      :  45%|████▌     | 14.2MB / 31.5MB, 1.29MB/s  
+New Data Upload               :  45%|████▌     | 14.2MB / 31.5MB, 1.29MB/s  [A
+
+  ...l_job/data/rl_clips.jsonl:  68%|██████▊   | 21.3MB / 31.5MB            [A[AProcessing Files (0 / 1)      :  68%|██████▊   | 21.3MB / 31.5MB, 1.91MB/s  
+New Data Upload               :  68%|██████▊   | 21.3MB / 31.5MB, 1.91MB/s  [A
+
+  ...l_job/data/rl_clips.jsonl: 100%|█████████▉| 31.5MB / 31.5MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 31.5MB / 31.5MB, 2.78MB/s  
+New Data Upload               : 100%|█████████▉| 31.5MB / 31.5MB, 2.78MB/s  [A
+
+  ...l_job/data/rl_clips.jsonl: 100%|██████████| 31.5MB / 31.5MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 31.5MB / 31.5MB, 2.28MB/s  
+New Data Upload               : 100%|██████████| 31.5MB / 31.5MB, 2.28MB/s  [AProcessing Files (1 / 1)      : 100%|██████████| 31.5MB / 31.5MB, 2.28MB/s  
+New Data Upload               : 100%|██████████| 31.5MB / 31.5MB, 2.28MB/s  
+  ...l_job/data/rl_clips.jsonl: 100%|██████████| 31.5MB / 31.5MB            
+uploaded /home/ext_team2259_techmeet15_gmail_co/rl_job/data -> namang34/sarvam-s2st-rl/data (attempt 1)
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...d_start/model.safetensors:   6%|▌         |  360MB / 6.26GB            [A[A
+
+  ...d_start/model.safetensors:   6%|▌         |  360MB / 6.26GB            [A[AProcessing Files (0 / 1)      :   6%|▌         |  360MB / 6.26GB, 33.2MB/s  
+
+  ...d_start/model.safetensors:  12%|█▏        |  744MB / 6.26GB            [A[AProcessing Files (0 / 1)      :  12%|█▏        |  744MB / 6.26GB, 67.6MB/s  
+
+  ...d_start/model.safetensors:  18%|█▊        | 1.14GB / 6.26GB            [A[AProcessing Files (0 / 1)      :  18%|█▊        | 1.14GB / 6.26GB,  102MB/s  
+
+  ...d_start/model.safetensors:  24%|██▍       | 1.50GB / 6.26GB            [A[AProcessing Files (0 / 1)      :  24%|██▍       | 1.50GB / 6.26GB,  132MB/s  
+
+  ...d_start/model.safetensors:  29%|██▉       | 1.82GB / 6.26GB            [A[AProcessing Files (0 / 1)      :  29%|██▉       | 1.82GB / 6.26GB,  159MB/s  
+
+  ...d_start/model.safetensors:  30%|██▉       | 1.87GB / 6.26GB            [A[AProcessing Files (0 / 1)      :  30%|██▉       | 1.87GB / 6.26GB,  159MB/s  
+
+  ...d_start/model.safetensors:  33%|███▎      | 2.09GB / 6.26GB            [A[AProcessing Files (0 / 1)      :  33%|███▎      | 2.09GB / 6.26GB,  172MB/s  
+
+  ...d_start/model.safetensors:  40%|███▉      | 2.50GB / 6.26GB            [A[AProcessing Files (0 / 1)      :  40%|███▉      | 2.50GB / 6.26GB,  204MB/s  
+
+  ...d_start/model.safetensors:  46%|████▌     | 2.86GB / 6.26GB            [A[AProcessing Files (0 / 1)      :  46%|████▌     | 2.86GB / 6.26GB,  232MB/s  
+
+  ...d_start/model.safetensors:  51%|█████     | 3.21GB / 6.26GB            [A[AProcessing Files (0 / 1)      :  51%|█████     | 3.21GB / 6.26GB,  257MB/s  
+
+  ...d_start/model.safetensors:  58%|█████▊    | 3.61GB / 6.26GB            [A[AProcessing Files (0 / 1)      :  58%|█████▊    | 3.61GB / 6.26GB,  286MB/s  
+
+  ...d_start/model.safetensors:  64%|██████▎   | 3.99GB / 6.26GB            [A[AProcessing Files (0 / 1)      :  64%|██████▎   | 3.99GB / 6.26GB,  313MB/s  
+
+  ...d_start/model.safetensors:  70%|██████▉   | 4.38GB / 6.26GB            [A[AProcessing Files (0 / 1)      :  70%|██████▉   | 4.38GB / 6.26GB,  339MB/s  
+
+  ...d_start/model.safetensors:  76%|███████▋  | 4.78GB / 6.26GB            [A[AProcessing Files (0 / 1)      :  76%|███████▋  | 4.78GB / 6.26GB,  366MB/s  
+
+  ...d_start/model.safetensors:  83%|████████▎ | 5.18GB / 6.26GB            [A[AProcessing Files (0 / 1)      :  83%|████████▎ | 5.18GB / 6.26GB,  393MB/s  
+
+  ...d_start/model.safetensors:  89%|████████▉ | 5.58GB / 6.26GB            [A[AProcessing Files (0 / 1)      :  89%|████████▉ | 5.58GB / 6.26GB,  418MB/s  
+
+  ...d_start/model.safetensors:  95%|█████████▌| 5.96GB / 6.26GB            [A[AProcessing Files (0 / 1)      :  95%|█████████▌| 5.96GB / 6.26GB,  442MB/s  
+
+  ...d_start/model.safetensors: 100%|██████████| 6.26GB / 6.26GB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 6.26GB / 6.26GB,  458MB/s  Processing Files (1 / 1)      : 100%|██████████| 6.26GB / 6.26GB,  458MB/s  
+New Data Upload               : |          |  0.00B /  0.00B,  0.00B/s  
+  ...d_start/model.safetensors: 100%|██████████| 6.26GB / 6.26GB            
+uploaded /mnt/localssd/ext_team2259_techmeet15_gmail_co/rl/upload_start -> namang34/sarvam-s2st-rl/weights/start (attempt 1)
+repo: namang34/sarvam-s2st-rl private=True
+repo: namang34/sarvam-s2st-rl private=True
+repo: namang34/sarvam-s2st-rl private=True
+uploaded /home/ext_team2259_techmeet15_gmail_co/rl_job/tests -> namang34/sarvam-s2st-rl/tests (attempt 1)
+uploaded /home/ext_team2259_techmeet15_gmail_co/rl_job/STATUS.md -> namang34/sarvam-s2st-rl/STATUS.md (attempt 1)
+uploaded /home/ext_team2259_techmeet15_gmail_co/rl_job/logs -> namang34/sarvam-s2st-rl/logs/smoke (attempt 1)
+repo: namang34/sarvam-s2st-rl private=True
+repo: namang34/sarvam-s2st-rl private=True
+repo: namang34/sarvam-s2st-rl private=True
+uploaded /home/ext_team2259_techmeet15_gmail_co/rl_job/tests -> namang34/sarvam-s2st-rl/tests (attempt 1)
+uploaded /home/ext_team2259_techmeet15_gmail_co/rl_job/STATUS.md -> namang34/sarvam-s2st-rl/STATUS.md (attempt 1)

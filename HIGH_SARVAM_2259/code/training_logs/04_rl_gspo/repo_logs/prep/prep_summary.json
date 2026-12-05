@@ -1,0 +1,62 @@
+[
+  [
+    "PASS",
+    "tokens",
+    "user=team2-2-59 user=namang34 "
+  ],
+  [
+    "PASS",
+    "repo",
+    "namang34/sarvam-s2st-rl private=True"
+  ],
+  [
+    "PASS",
+    "main_manifest",
+    "manifest.jsonl 40732 rows"
+  ],
+  [
+    "PASS",
+    "suite",
+    "240 clips, frozen copy {'real_long': 30, 'real_numbers': 30, 'real_other': 80, 'syn_long': 25, 'syn_other': 35, 'noise_only': 40}"
+  ],
+  [
+    "INFO",
+    "disk",
+    "home 568 GB free, ssd 359 GB free, weight copies in home 1/2"
+  ],
+  [
+    "PASS",
+    "v9_best",
+    "sha256 98ca69deb64af2e1d24ff871ab400e061ec53d47a9bf60ae331f894f2e6abdd1 (existing merged v9_best | scaling None  | from namang34/sarvam-hibiki-v9-lora-dep040-ta060 319c5bd1 local copy /mnt/localssd/ext_team2259_techmeet15_gmail_co/hf_merged_dep040/model.safetensors is identical to the repo file)"
+  ],
+  [
+    "PASS",
+    "part_a_audio",
+    "8200 / 8200 WAVs"
+  ],
+  [
+    "PASS",
+    "links",
+    "ALIGN MAP DONE: 8200 pairs, English tokens linked 70.5%, pairs truncated at 512 subwords 0"
+  ],
+  [
+    "PASS",
+    "rl_clips",
+    "{'rl_clips': 7998, 'suite_clips': 200, 'drops': {'longer_than_45s': 2}, 'hours': 34.36, 'with_negation': 2705, 'with_entities': 4712, 'deadlines_non_decreasing': True, 'links_coverage': 0.706}"
+  ],
+  [
+    "PASS",
+    "P1",
+    "greedy mismatches 0/20, sampled mismatches 0/50, lag-check bad 0, chrF 64.35 first 5.48s end 2.55s, vs v9_best eval within noise: None, gen {'temp': 0.6, 'temp_text': 0.8, 'top_k': 250, 'top_k_text': 250}"
+  ],
+  [
+    "INFO",
+    "uploads",
+    "queued in background: README, STATUS, configs, inputs, data, tests, logs, weights/start (see logs/upload.log)"
+  ],
+  [
+    "INFO",
+    "next",
+    "paste this block; Ship 2 (02_smoke.sh) follows"
+  ]
+]

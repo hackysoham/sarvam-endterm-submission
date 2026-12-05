@@ -1,0 +1,9 @@
+{
+  "run": "cont250",
+  "status": "deadline",
+  "update": 358,
+  "trips": 1,
+  "lr_factor": 0.5,
+  "median_update_s": 51.627872943878174,
+  "log": "/home/ext_team2259_techmeet15_gmail_co/rl_job/logs/rl_train_cont250.jsonl"
+}

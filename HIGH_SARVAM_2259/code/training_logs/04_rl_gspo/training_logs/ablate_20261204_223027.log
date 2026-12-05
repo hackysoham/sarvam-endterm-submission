@@ -1,0 +1,20 @@
+[22:30:27] === ablate start on interiit-nodeset1-2 (log /home/ext_team2259_techmeet15_gmail_co/rl_job/logs/ablate_20261204_223027.log)
+provenance provenance_ablate.json: code 5b2e3bb061c4 (48 files), seed 20261204, torch 2.9.1+cu128, moshi 0.2.13, gpu NVIDIA H100 80GB HBM3
+[22:32:45] averaged 5 adapters -> /mnt/localssd/ext_team2259_techmeet15_gmail_co/rl/abl/avg_u200-300.safetensors; rank-16 energy kept min 1.0000 mean 1.0000
+[22:32:45] eval abl_v9_t0.7 (suite v1)
+[22:38:16] eval abl_avg_t0.7 (suite v1)
+[22:43:19] eval abl_u300_t0.7 (suite v1)
+[22:48:17] eval abl_u250_t0.6 (suite v1)
+[22:53:19] eval abl_u250_t0.65 (suite v1)
+[22:58:15] eval abl_u250_t0.75 (suite v1)
+[23:03:07] eval abl_avg_t0.8 (suite v1)
+[23:08:04] eval abl_u350_t0.7 (suite v1)
+[23:12:52] eval abl_u200_t0.7 (suite v1)
+[23:17:57] confirm suite: 267 clips {"real_numbers": 38, "real_other": 637, "real_long": 19, "syn_other": 199, "syn_long": 48} (audio missing 0)
+[23:17:57] eval conf_v9_t0.8 (suite confirm)
+[23:24:37] eval conf_u250_t0.7 (suite confirm)
+[23:30:37] eval conf_u250_t0.8 (suite confirm)
+[23:36:39] eval conf_v9_t0.7 (suite confirm)
+[23:43:21] eval conf_avg_t0.7 (suite confirm)
+[23:49:40] eval conf_u300_t0.7 (suite confirm)
+[23:58:49] ABLATIONS DONE

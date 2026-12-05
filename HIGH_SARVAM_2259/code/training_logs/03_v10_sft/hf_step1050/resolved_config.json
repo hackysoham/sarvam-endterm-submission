@@ -1,0 +1,190 @@
+{
+  "_config_path": "/home/ext_team2259_techmeet15_gmail_co/sarvam_v10/code/configs/variants/v10_full.yaml",
+  "assets": {
+    "base_adapter": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/dep040/adapter.safetensors",
+    "base_adapter_repo": "namang34/sarvam-hibiki-v9-lora-dep040-ta060",
+    "base_adapter_scaling": 2.0,
+    "base_checkpoint": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/model.safetensors",
+    "base_checkpoint_repo": "namang34/sarvam-base-checkpoint",
+    "base_checkpoint_revision": "9098f96b76616e51f2836f04f049cda70e07341f",
+    "expected_hibiki_revision": "871e89d078202c7d9d18d0924bd76cf161cd6606",
+    "expected_sha256": {
+      "base_adapter": "a0f900f215aff8a0549cae03b8488723b8541cda80df4c9a2ab3544bc30e8582",
+      "base_checkpoint": "030931a2aae2e994faef43d195a2f880abec8f27870da73816d861da1945c73e",
+      "mimi_checkpoint": "09b782f0629851a271227fb9d36db65c041790365f11bbe5d3d59369cf863f50",
+      "tokenizer": "c22110fb855aa049e17346ea2e88355bdd664f06cbfd09948380ab5e85b39697",
+      "upstream_config": "a99f354a6131034b688fc9f91c889dc10e7eeff96ce65e94447be33d1be325a5"
+    },
+    "expected_support_assets_revision": "23b3e0b41782026c81dd5283a034107b01f9e513",
+    "mimi_checkpoint": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/mimi-pytorch-e351c8d8@125.safetensors",
+    "tokenizer": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/tokenizer_spm_48k_multi6_2.model",
+    "upstream_config": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/hf/sarvam-base-checkpoint/config.json"
+  },
+  "checkpoint": {
+    "keep_last": null,
+    "output_dir": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v10_full",
+    "resume": null
+  },
+  "data": {
+    "audio_roots": {
+      "source": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/datasets/v10_final",
+      "target": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/datasets/v10_final"
+    },
+    "augmentation": {
+      "enabled": true,
+      "noise_pool_manifest": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/musan_pool/noise_manifest.jsonl",
+      "seed": 20261204,
+      "variants": 3
+    },
+    "cache_dir": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/cache/mimi_tokens_v10_final",
+    "field_map": {
+      "bulbul_language_code": "synthesis.language_code",
+      "bulbul_model": "synthesis.model",
+      "bulbul_pace": "synthesis.pace",
+      "bulbul_sample_rate": "synthesis.speech_sample_rate",
+      "bulbul_temperature": "synthesis.temperature",
+      "bulbul_voice": "synthesis.voice",
+      "pair_id": "id",
+      "part_a_record_id": "part_a.record_id",
+      "source_audio": "part_a.audio",
+      "source_revision": "part_a.revision",
+      "span_end": "end",
+      "span_start": "start",
+      "span_text": "word",
+      "target_audio": "part_b.file_name",
+      "target_plan": "part_b.plan",
+      "target_text": "part_b.en_text",
+      "target_words": "part_b.words"
+    },
+    "frame_rate": 12.5,
+    "frame_samples": 1920,
+    "inspection_silence_threshold_dbfs": -60.0,
+    "part_a_manifest": "/home/ext_team2259_techmeet15_gmail_co/sarvam_v10_data/final/part_a_train.jsonl",
+    "part_a_revision": "d2d8f9ed6157fc824a93c227bed1e1160d3a2896",
+    "sample_rate": 24000,
+    "shuffle": true,
+    "text_alignment": {
+      "collision_policy": "frame_placement",
+      "epad_token_id": 0,
+      "pad_token_id": 3,
+      "shift_first_word_at_zero": true,
+      "timestamp_rounding": "floor"
+    },
+    "timeline": {
+      "expected_max_target_audio_delay": 2,
+      "text_eos_policy": "after_target_audio"
+    },
+    "training_manifest": "/home/ext_team2259_techmeet15_gmail_co/sarvam_v10_data/final/train.jsonl"
+  },
+  "evaluation": {
+    "after_training": false,
+    "cache_dir": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/eval_cache",
+    "checkpoint": "best",
+    "dataset_repo": "team2-2-59/sarvam-midterm-dataset",
+    "dataset_revision": "d2d8f9ed6157fc824a93c227bed1e1160d3a2896",
+    "eval_dir": "/home/ext_team2259_techmeet15_gmail_co/sarvam_v7/lora_finetuning/evaluation",
+    "gpu_profile": "large",
+    "n_records": 0,
+    "out_root": "/home/ext_team2259_techmeet15_gmail_co/eval_runs",
+    "test_ids": "/home/ext_team2259_techmeet15_gmail_co/sarvam_v7_data/splits/test_real.jsonl"
+  },
+  "experiment": {
+    "name": "v10_full",
+    "seed": 42
+  },
+  "hub": {
+    "adapter_directory": "lora_adapters/v10_full",
+    "repo_id": "namang34/sarvam-base-checkpoint"
+  },
+  "lora": {
+    "enabled": true,
+    "rank": 64,
+    "scaling": 2.0,
+    "scope": "all_supported_lm_linear",
+    "trainable_dtype": "float32"
+  },
+  "loss": {
+    "audio_weight": 1.0,
+    "codebook_weights": [
+      0.8695652173913043,
+      0.008695652173913044,
+      0.008695652173913044,
+      0.008695652173913044,
+      0.008695652173913044,
+      0.008695652173913044,
+      0.008695652173913044,
+      0.008695652173913044,
+      0.008695652173913044,
+      0.008695652173913044,
+      0.008695652173913044,
+      0.008695652173913044,
+      0.008695652173913044,
+      0.008695652173913044,
+      0.008695652173913044,
+      0.008695652173913044
+    ],
+    "critical_token_weighting": {
+      "beta_critical": 0.0,
+      "beta_entity": 1.0,
+      "beta_number": 1.0,
+      "enabled": true,
+      "entity_tags_file": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/entity_tags/entities_v10.json",
+      "w_max": 2.0
+    },
+    "text_padding_ids": [
+      3,
+      0
+    ],
+    "text_padding_weight": 0.5,
+    "text_weight": 1.0
+  },
+  "model": {
+    "device": "auto",
+    "dtype": "bfloat16",
+    "max_context_frames": 3000
+  },
+  "training": {
+    "adam_betas": [
+      0.9,
+      0.95
+    ],
+    "checkpoint_every_steps": 150,
+    "gradient_accumulation_steps": 4,
+    "learning_rate": 3e-05,
+    "length_bucket_size": 64,
+    "log_every": 10,
+    "lr_schedule": "onecycle",
+    "max_grad_norm": 1.0,
+    "max_steps": 1119,
+    "micro_batch_size": 4,
+    "pct_start": 0.05,
+    "precision": "bf16",
+    "weight_decay": 0.1
+  },
+  "validation": {
+    "at_start": true,
+    "enabled": true,
+    "every_steps": 150,
+    "manifest": "/home/ext_team2259_techmeet15_gmail_co/sarvam_v10_data/final/val.jsonl",
+    "part_a_manifest": "/home/ext_team2259_techmeet15_gmail_co/sarvam_v10_data/final/part_a_val.jsonl"
+  },
+  "wandb": {
+    "enabled": true,
+    "entity": null,
+    "group": "v10",
+    "mode": "online",
+    "project": "sarvam-s2st-lora",
+    "run_name": "v10_full",
+    "tags": [
+      "lora",
+      "r64",
+      "v10",
+      "en-alt-only",
+      "musan-noise",
+      "on-dep040",
+      "hindi-en",
+      "tight-start-budget",
+      "entity-number-2x"
+    ]
+  }
+}

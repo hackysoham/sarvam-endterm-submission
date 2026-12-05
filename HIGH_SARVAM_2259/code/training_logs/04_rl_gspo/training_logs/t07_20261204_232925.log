@@ -1,0 +1,4 @@
+[23:29:25] === t07 start on interiit-nodeset1-2 (log /home/ext_team2259_techmeet15_gmail_co/rl_job/logs/t07_20261204_232925.log)
+provenance provenance_t07.json: code c0d90771ef06 (50 files), seed 20261204, torch 2.9.1+cu128, moshi 0.2.13, gpu NVIDIA H100 80GB HBM3
+PASS: repo | namang34/sarvam-s2st-rl private=True
+repo: namang34/sarvam-s2st-rl private=True

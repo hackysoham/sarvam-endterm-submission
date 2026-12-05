@@ -1,0 +1,1 @@
+[14:04:31] probe: 200 clips x 8 rollouts + greedy, gen {'temp': 0.6, 'temp_text': 0.8, 'top_k': 250, 'top_k_text': 250}

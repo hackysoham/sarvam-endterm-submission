@@ -1,0 +1,7 @@
+[00:02:08] === ablate3 start on interiit-nodeset1-2 (log /home/ext_team2259_techmeet15_gmail_co/rl_job/logs/ablate3_20261205_000208.log)
+provenance provenance_ablate3.json: code 0659dc271e3c (51 files), seed 20261204, torch 2.9.1+cu128, moshi 0.2.13, gpu NVIDIA H100 80GB HBM3
+[00:20:40] eval abl_u200_t0.65 (suite v1)
+[00:23:25] eval abl_u150_t0.7 (suite v1)
+[00:26:04] eval conf_u250_t0.65 (suite confirm)
+[00:29:07] eval conf_u200_t0.7 (suite confirm)
+[00:32:59] ABLATIONS3 DONE

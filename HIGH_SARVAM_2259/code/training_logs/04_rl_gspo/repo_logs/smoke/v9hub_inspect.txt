@@ -1,0 +1,563 @@
+repo namang34/sarvam-hibiki-v9-lora-dep040-ta060 @ 319c5bd168635e339e1aad799cce818a483d9452 (private=True)
+  .gitattributes  0.0 MB  lfs_sha256=-
+  LM_GEN_OVERRIDE.json  0.0 MB  lfs_sha256=-
+  README.md  0.0 MB  lfs_sha256=-
+  SCALED_FROM.json  0.0 MB  lfs_sha256=-
+  adapter.safetensors  567.1 MB  lfs_sha256=a0f900f215af
+  benchmarks/rtf/README.md  0.0 MB  lfs_sha256=-
+  benchmarks/rtf/rtf_bench.py  0.0 MB  lfs_sha256=-
+  benchmarks/rtf/rtf_report.json  0.0 MB  lfs_sha256=-
+  benchmarks/rtf/run.log  0.0 MB  lfs_sha256=-
+  benchmarks/rtf/run_rtf.sh  0.0 MB  lfs_sha256=-
+  eval/consolidated_results.json  0.0 MB  lfs_sha256=-
+  eval/per_record_results.jsonl  3.9 MB  lfs_sha256=-
+  merged/MODEL_SOURCE.json  0.0 MB  lfs_sha256=-
+  merged/README.md  0.0 MB  lfs_sha256=-
+  merged/config.json  0.0 MB  lfs_sha256=-
+  merged/mimi-pytorch-e351c8d8@125.safetensors  366.8 MB  lfs_sha256=09b782f06298
+  merged/model.export.json  0.0 MB  lfs_sha256=-
+  merged/model.safetensors  5973.3 MB  lfs_sha256=98ca69deb64a
+  merged/tokenizer_spm_48k_multi6_2.model  0.8 MB  lfs_sha256=c22110fb855a
+weights: {'path': 'merged/model.safetensors', 'size': 6263432712, 'lfs_sha256': '98ca69deb64af2e1d24ff871ab400e061ec53d47a9bf60ae331f894f2e6abdd1', 'kind': 'merged'}
+sampling in repo: merged/config.json:lm_gen_config = {"temp": 0.6, "temp_text": 0.8, "top_k": 250, "top_k_text": 250}
+----- LM_GEN_OVERRIDE.json -----
+{"temp": 0.6}
+
+----- README.md -----
+---
+tags:
+- lora
+- speech-translation
+- hindi
+- english
+- hibiki-zero
+---
+
+# Hibiki-Zero 3B Hindi→English: LoRA v9 ×0.65, depformer ×0.4, audio temperature 0.6
+
+This is a LoRA adapter for the Hibiki-Zero 3B Hindi→English streaming speech-to-speech model.
+
+- Base model: `namang34/sarvam-base-checkpoint`, revision 9098f96.
+- Adapter shape: rank 64, scaling 2, 354 modules.
+- How it was made: from the v9 adapter (step 1500), with every `lora_B` multiplied by 0.65. The depformer `lora_B` tensors (241 of them) were multiplied by 0.4 instead.
+- How it was chosen: on a 1,053-clip validation set, before the test set was evaluated.
+
+**Generate with audio temperature 0.6** (`temp=0.6`); text temperature stays at 0.8 (`temp_text=0.8`). `LM_GEN_OVERRIDE.json` stores this setting, and our pipeline applies it automatically. If you build `LMGen` by hand, pass `temp=0.6, temp_text=0.8` yourself.
+
+Files:
+- `adapter.safetensors`: sha256 `a0f900f215aff8a0549cae03b8488723b8541cda80df4c9a2ab3544bc30e8582`
+- `SCALED_FROM.json`: the source v9 adapter (sha256 `79a7945d…`), the global scale and the part scales
+- `LM_GEN_OVERRIDE.json`: `{"temp": 0.6}`
+- `eval/consolidated_results.json`, `eval/per_record_results.jsonl`: the official evaluation, run `v9xdep040ta060_cal_2910825e`
+
+## Official test-set evaluation (1,998 clips, test ids sha 2910825e, 2026-12-04)
+
+| KPI | Metric | Better | Base | v9 | ×0.65 | **dep040** |
+|---|---|---|---|---|---|---|
+| Translation | T1 MetricX | lower | 7.660 | 8.390 | 7.765 | **7.484** [7.34, 7.64] |
+| | T2 chrF++ | higher | 62.07 | 61.95 | 64.47 | **65.10** |
+| | T3 MQM errors / 100 words | lower | 61.91 | 59.01 | 56.57 | **54.97** |
+| | T3 critical-error rate | lower | 0.693 | 0.666 | 0.647 | 0.647 |
+| Intent | I1 intent pass rate | higher | 0.317 | 0.399 | 0.428 | **0.434** |
+| | I2 NLI contradiction rate | lower | 0.360 | 0.317 | 0.327 | 0.319 |
+| | I3 negation flip rate | lower | 0.293 | 0.287 | 0.271 | **0.240** |
+| Entity | E1 entity recall | higher | 0.560 | 0.537 | 0.583 | **0.601** |
+| | E2 entity precision | higher | 0.613 | 0.628 | 0.657 | **0.664** |
+| Latency | L1 LAAL, s | lower | **3.889** | 5.440 | 4.715 | 4.541 |
+| | L2 end offset, s | lower | **2.099** | 3.582 | 2.934 | 2.756 |
+| | L3 context lag, s | lower | **2.300** | 3.817 | 3.044 | 2.851 |
+| Audio | A1 UTMOS | higher | 3.810 | 3.715 | 3.826 | **3.962** |
+| | A2 DNSMOS overall | higher | 3.372 | 3.324 | 3.402 | **3.418** |
+| | A3 long pauses / min | lower | 3.753 | 4.762 | 2.355 | **2.292** |
+
+**Evaluation settings:**
+- ASR: faster-whisper large-v3.
+- Translation: MetricX-24 hybrid XL.
+- LLM judge: deepseek-v4.1-flash, temperature 0.
+- Context lag: IndicTrans2 1B.
+- Audio: UTMOS22 strong.
+- Real-time factor: 0.31 on an H100.
+
+**Judge reliability:**
+- The LLM judge had 0 failures.
+- 11 of 1,998 intent clips were not scored because the judge service was briefly down.
+- The LLM-judge metrics (MQM, intent) vary by a few points when the same outputs are scored again.
+
+----- SCALED_FROM.json -----
+{
+  "source": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/checkpoints/step_00001500",
+  "source_sha256": "79a7945db1f1608a79fa042af55a98fd1079fff02098ce8f59e75ab17086f176",
+  "scale": 0.65,
+  "part_scales": {
+    "depformer": 0.4
+  },
+  "lora_B_tensors_by_part": {
+    "depformer": 241,
+    "rest": 113
+  },
+  "lora_B_tensors_scaled": 354
+}
+----- benchmarks/rtf/README.md -----
+# Streaming RTF benchmark: dep040 on 1× H100
+
+This benchmark times streaming inference only: no ASR, MetricX, LLM judges, UTMOS or training. It was run on 2026-12-03 at 23:28 UTC.
+
+## Setup
+
+**Model: dep040**
+- v9 step-1500 LoRA with every `lora_B` ×0.65; the depformer part (241 `lora_B` tensors) uses ×0.4.
+- Generation settings: `temp=0.6, temp_text=0.8, top_k=250`.
+
+**Weights timed:** exported merged BF16 weights, W = W_base + 2·(s·B)·A.
+- Rebuilding those weights from base + adapter matches the exported file to within 2e-3, which is BF16 rounding.
+- Effective scales read back from the weights: depformer 0.400, transformer 0.650.
+
+**Per-frame loop** (80 ms, batch size 1):
+1. PCM16 input, 1,920 samples at 24 kHz.
+2. Mimi encode.
+3. `LMGen.step`.
+4. Mimi decode.
+5. PCM16 output, copied to the CPU.
+
+**Runtime**
+- CUDA graphs on for the main step and the depformer step (`NO_CUDA_GRAPH` unset); no forward hooks.
+- Warm-up: one full 10 s clip first, so CUDA graph capture (4.2 s on the first frame) is not counted.
+- Input end: an EOS frame (`2048`), then silence until the model emits EOS, with a 30 s cap.
+- The GPU was idle: no other process was running on it.
+
+**Clips:** 10 Hindi validation clips of 10–30 s from `suite_val_full.jsonl`. They cover the strata real_other, real_numbers, real_long, syn_other and syn_long.
+
+## Results: fused weights, 10 clips
+
+The 10 clips total 164.0 s of Hindi input, 191.3 s of English output and 2,411 frames.
+
+| Measure | Value |
+|---|---|
+| ms per 80 ms frame | mean 23.83, p50 23.73, p95 24.45, max 26.59 |
+| Frames over 80 ms | 0% |
+| Frames over 1,000 ms (G1 limit) | 0 |
+| RTF_step = mean_ms / 80 (mean / p50 / p95) | 0.298 / 0.297 / 0.306 |
+| RTF_out = wall time / output audio | 0.300 |
+| RTF_in = wall time / input audio | 0.350 |
+| Longest flush after the input ends (G1 limit 30 s) | 2.61 s |
+| Clips where the model emitted EOS | 10 of 10 |
+
+The official test-set evaluation of dep040 (`v9xdep040ta060_cal_2910825e`) recorded `rtf_mean` = 0.31, which agrees with this measurement.
+
+## Fused vs unfused LoRA, same 3 clips
+
+| Weights | ms per frame (mean) | RTF_step | RTF_out |
+|---|---|---|---|
+| Fused (merged BF16) | 23.82 | 0.298 | 0.301 |
+| Unfused (354 LoRA layers computed on the fly) | 29.48 | 0.368 | 0.372 |
+
+Computing LoRA on the fly adds 5.65 ms per frame (about 24%), so deploy the merged weights.
+
+## Verdict
+
+The fused dep040 model runs at RTF about 0.30 on one H100. That is comfortably below real time (well under 0.75), and every G1 gate passes. Speculative decoding (P1 + PCG) and pruning are not needed to run in real time; they would only add headroom, for example to serve several streams on one GPU or to run on a smaller GPU.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `rtf_bench.py` | The benchmark script |
+| `run_rtf.sh` | Launcher: waits until the GPU is idle, then runs the benchmark |
+| `rtf_report.json` | Full results, including per-clip numbers |
+| `run.log` | Log of the run |
+
+----- benchmarks/rtf/rtf_report.json -----
+{
+ "fused_dir": "/mnt/localssd/$USER/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_pt_dep040",
+ "base": "/mnt/localssd/$USER/hf/sarvam-base-checkpoint/model.safetensors",
+ "v9_adapter": "/mnt/localssd/$USER/lora_runs/sarvam_v7/v9_full/checkpoints/step_00001500/adapter.safetensors",
+ "global_scale": 0.65,
+ "depformer_scale": 0.4,
+ "gen": {
+  "temp": 0.6,
+  "temp_text": 0.8,
+  "top_k": 250,
+  "top_k_text": 250
+ },
+ "clips": [
+  "/mnt/localssd/$USER/datasets/part_a/source_audio/public/shrutilipi_hindi/Regional-Patna-Hindi-1930-2021119201943_chunk_61.flac.wav",
+  "/mnt/localssd/$USER/datasets/part_a/source_audio/public/mucs_hinglish/801050_v7sjGlvGm7srTVwt_0102.wav",
+  "/mnt/localssd/$USER/datasets/part_a/cloned/audio/synthetic/000/rec-vc-007979.wav",
+  "/mnt/localssd/$USER/datasets/part_a/source_audio/public/fleurs_hindi/5879047269246716579.wav",
+  "/mnt/localssd/$USER/datasets/part_a/source_audio/public/rasa_hindi/HIN_F_WIKI_00167.wav",
+  "/mnt/localssd/$USER/datasets/part_a/source_audio/public/indicvoices_r_hindi/5348024557545120_chunk_3_enhanced.wav",
+  "/mnt/localssd/$USER/datasets/part_a/source_audio/public/indicvoices_r_hindi/5348024557671780_chunk_6_enhanced.wav",
+  "/mnt/localssd/$USER/datasets/part_a/source_audio/public/indicvoices_r_hindi/5348024557595041_chunk_5_enhanced.wav",
+  "/mnt/localssd/$USER/datasets/part_a/cloned/audio/synthetic/000/rec-vc-002535.wav",
+  "/mnt/localssd/$USER/datasets/part_a/cloned/audio/synthetic/000/rec-vc-009764.wav"
+ ],
+ "verify": {
+  "max_abs_diff": 0.001953125,
+  "worst_tensor": "text_linear.weight",
+  "effective_scale": {
+   "depformer.layers.0.gating.0.linear_in": 0.39989571347742736,
+   "transformer.layers.9.self_attn.out_projs.0": 0.6499250944727117
+  }
+ },
+ "cuda_graphs": {
+  "graphed_main": true,
+  "graphed_depth": true
+ },
+ "fused_10": {
+  "name": "fused (exported merged BF16)",
+  "clips": 10,
+  "frames": 2411,
+  "step_ms": {
+   "mean": 23.82664933796062,
+   "p50": 23.734498070552945,
+   "p95": 24.445505114272237,
+   "max": 26.58803202211857
+  },
+  "frac_frames_over_80ms": 0.0,
+  "frames_over_1000ms": 0,
+  "rtf_step": {
+   "mean": 0.29783311672450774,
+   "p50": 0.2966812258819118,
+   "p95": 0.30556881392840296
+  },
+  "rtf_out": 0.300324401682471,
+  "rtf_in": 0.3502705681342525,
+  "total_wall_s": 57.446051553823054,
+  "total_out_s": 191.28,
+  "total_in_s": 164.00479166666668,
+  "max_flush_s": 2.6086299014277756,
+  "clips_with_model_eos": 10
+ },
+ "per_clip_fused": [
+  {
+   "path": "/mnt/localssd/$USER/datasets/part_a/source_audio/public/shrutilipi_hindi/Regional-Patna-Hindi-1930-2021119201943_chunk_61.flac.wav",
+   "input_s": 10.0,
+   "n_frames": 154,
+   "out_audio_s": 12.16,
+   "wall_s": 3.6771150743588805,
+   "flush_s": 0.6946673279162496,
+   "tail_frames": 29,
+   "model_eos": true
+  },
+  {
+   "path": "/mnt/localssd/$USER/datasets/part_a/source_audio/public/mucs_hinglish/801050_v7sjGlvGm7srTVwt_0102.wav",
+   "input_s": 10.55,
+   "n_frames": 173,
+   "out_audio_s": 13.68,
+   "wall_s": 4.11419945675879
+----- eval/consolidated_results.json -----
+{
+ "run_name": "v9xdep040ta060_cal_2910825e",
+ "created": "2026-12-03T19:29:01",
+ "model_repo": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_xdep040ta060",
+ "model_revision": "main",
+ "testset_repo": "team2-2-59/sarvam-midterm-dataset",
+ "testset_revision": "d2d8f9ed6157fc824a93c227bed1e1160d3a2896",
+ "n_records": 1998,
+ "settings": {
+  "timeline_mode": "ca",
+  "s2st_dtype": "bfloat16",
+  "asr": "faster_whisper:large-v3",
+  "metricx": "google/metricx-24-hybrid-xl-v2p6",
+  "llm_judge": "deepseek-v4.1-flash @ https://opencode.ai/inference/go/openai/v1",
+  "llm_temperature": 0.0,
+  "nli": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+  "ner": "en_core_web_lg",
+  "l3_aligner": "ai4bharat/indictrans2-indic-en-1B (bfloat16)",
+  "l3_cp_offset": 1,
+  "l3_min_jump_nats": 0.35,
+  "l3_window": [
+   4,
+   14
+  ],
+  "l3_anticipation_tol_s": 0.2,
+  "utmos": "tarepan/SpeechMOS:v1.2.0:utmos22_strong",
+  "n_bootstrap": 1000
+ },
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "rtf_mean": 0.30999999999999994,
+ "judge_outages_unscored": {
+  "T3": 0,
+  "I1": 11
+ },
+ "judge_failures": {
+  "t3": 0,
+  "i1": 0
+ },
+ "metrics": {
+  "T1_metricx": {
+   "kpi": "translation",
+   "value": 7.4839,
+   "ci95": [
+    7.3383,
+    7.6387
+   ],
+   "n": 1998,
+   "better": "lower"
+  },
+  "T2_chrf++": {
+   "kpi": "translation",
+   "value": 65.1036,
+   "ci95": [
+    64.5987,
+    65.5589
+   ],
+   "n": 1998,
+   "better": "higher"
+  },
+  "T3_mqm_per100_words": {
+   "kpi": "translation",
+   "value": 54.969,
+   "ci95": [
+    52.6729,
+    57.4227
+   ],
+   "n": 1998,
+   "better": "lower"
+  },
+  "T3_critical_error_rate": {
+   "kpi": "translation",
+   "value": 0.6466,
+   "ci95": [
+    0.6256,
+    0.6672
+   ],
+   "n": 1998,
+   "better": "lower"
+  },
+  "I1_intent_pass_rate": {
+   "kpi": "intent",
+   "value": 0.4338,
+   "ci95": [
+    0.4122,
+    0.455
+   ],
+   "n": 1987,
+   "better": "higher"
+  },
+  "I2_nli_contradiction_rate": {
+   "kpi": "intent",
+   "value": 0.3193,
+   "ci95": [
+    0.2998,
+    0.3393
+   ],
+   "n": 1998,
+   "better": "lower"
+  },
+  "I3_negation_flip_rate": {
+   "kpi": "intent",
+   "value": 0.2397,
+   "ci95": [
+    0.2014,
+    0.2776
+   ],
+   "n": 1998,
+   "better": "lower"
+  },
+  "E1_entity_recall": {
+   "kpi": "entity",
+   "value": 0.6006,
+   "ci95": [
+    0.578,
+    0.62
+   ],
+   "n": 1998,
+   "better": "higher"
+  },
+  "E2_entity_precision": {
+   "kpi": "entity",
+   "value": 0.6641,
+   "ci95": [
+    0.6489,
+    0.6798
+   ],
+   "n": 1998,
+   "better": "higher"
+  },
+  "L1_laal_s": {
+   "kpi": "latency",
+   "value": 4.5405,
+   "ci95": [
+    4.4567,
+    4.6242
+   ],
+   "n": 1998,
+   "better": "lower"
+  },
+  "L1_laal_p90_s": {
+   "kpi": "latency",
+   "value": 7.0047,
+   "ci95": [
+    6.816,
+    7.2029
+   ],
+   "n": 1998,
+   "better": "lower"
+  },
+  "L2_end_offset_s": {
+   "kpi": "latency",
+   "value": 2.7564,
+   "ci95": [
+    2.6487,
+    2.8701
+   ],
+   "n": 1998,
+   "better": "lower"
+  },
+  "L2_end_offset_p90_s": {
+   "kpi": "latenc
+----- merged/MODEL_SOURCE.json -----
+{
+  "source": "merged LoRA from /mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/checkpoints/v9s1500_xdep040ta060",
+  "base_checkpoint_repo": "namang34/sarvam-base-checkpoint",
+  "base_checkpoint_revision": "9098f96b76616e51f2836f04f049cda70e07341f",
+  "created_utc": "2026-12-03T18:54:03.971465+00:00"
+}
+
+----- merged/README.md -----
+# dep040 merged BF16 weights
+
+These are full model weights with the dep040 LoRA already merged in:
+
+    W = W_base + 2 * (s * B) @ A
+
+- s = 0.65 for most layers and 0.4 for the depformer.
+- Base: `namang34/sarvam-base-checkpoint`, revision 9098f96.
+
+**Checked against base + adapter:** merging `../adapter.safetensors` into the base weights reproduces these to within 2e-3 (BF16 rounding). The effective scales read back from these weights are depformer 0.400 and transformer 0.650.
+
+**Use as is:** no LoRA is needed at load time.
+
+`config.json` already sets generation to `temp=0.6, temp_text=0.8, top_k=250`.
+
+    hibiki-zero serve --config-path config.json --model-weight model.safetensors \
+      --mimi-weight mimi-pytorch-e351c8d8@125.safetensors --tokenizer tokenizer_spm_48k_multi6_2.model --bf16
+
+**Speed:** streaming RTF 0.30 on one H100 (see `../benchmarks/rtf/`).
+
+**File check:** `model.safetensors` is 6263432712 bytes, sha256 `98ca69deb64af2e1d24ff871ab400e061ec53d47a9bf60ae331f894f2e6abdd1`.
+
+----- merged/config.json -----
+{
+  "card": 2048,
+  "n_q": 32,
+  "dep_q": 16,
+  "delays": [
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "dim": 2048,
+  "text_card": 48000,
+  "existing_text_padding_id": 3,
+  "num_heads": 16,
+  "num_layers": 28,
+  "hidden_scale": 6,
+  "causal": true,
+  "layer_scale": null,
+  "context": 3000,
+  "max_period": 20000.0,
+  "gating": "silu",
+  "norm": "rms_norm_f32",
+  "positional_embedding": "rope_concat",
+  "depformer_dim": 1024,
+  "depformer_num_heads": 16,
+  "depformer_num_layers": 6,
+  "depformer_dim_feedforward": null,
+  "depformer_multi_linear": true,
+  "depformer_norm": "layer_norm",
+  "depformer_pos_emb": "none",
+  "depformer_weights_per_step": true,
+  "demux_second_stream": false,
+  "kv_repeat": 2,
+  "depformer_kv_repeat": 1,
+  "text_card_out": null,
+  "conditioners": {},
+  "fuser": {
+    "cross_attention_pos_emb": false,
+    "cross_attention_pos_emb_scale": 1,
+    "sum": [],
+    "prepend": [],
+    "cross": []
+  },
+  "cross_attention": false,
+  "model_id": {
+    "sig": "77f82164",
+    "epoch": 110
+  },
+  "depformer_weights_per_step_schedule": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+  ],
+  "model_type": "hibiki",
+  "lm_gen_config": {
+    "temp": 0.6,
+    "temp_text": 0.8,
+    "top_k": 250,
+    "top_k_text": 250
+  },
+  "mimi_name": "mimi-pytorch-e351c8d8@125.safetensors",
+  "tokenizer_name": "tokenizer_spm_48k_multi6_2.model",
+  "moshi_name": "model.safetensors"
+}
+
+----- merged/model.export.json -----
+{
+  "output": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/eval_models/v9s1500_pt_dep040/model.safetensors",
+  "sha256": "98ca69deb64af2e1d24ff871ab400e061ec53d47a9bf60ae331f894f2e6abdd1",
+  "tensors": 504,
+  "parameters": 3131686912,
+  "source_checkpoint": "/mnt/localssd/ext_team2259_techmeet15_gmail_co/lora_runs/sarvam_v7/v9_full/checkpoints/v9s1500_pt_dep040",
+  "verified": true,
+  "verification": {
+    "max_abs_text_logit_diff": 0.0,
+    "max_abs_audio_logit_diff": 0.0,
+    "passed": true
+  }
+}
+

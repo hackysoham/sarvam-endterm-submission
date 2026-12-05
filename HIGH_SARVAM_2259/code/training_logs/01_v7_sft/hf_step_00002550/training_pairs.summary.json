@@ -1,0 +1,43 @@
+{
+  "split": "train",
+  "split_manifest": "/home/ext_team2259_techmeet15_gmail_co/sarvam_v7_data/splits/train.jsonl",
+  "split_manifest_sha256": "19ca3ee26c7b19b44c848bc8148a26c7f38ee78062733d33727f5eff7da5c231",
+  "plan": "/home/ext_team2259_techmeet15_gmail_co/sarvam_v7_data/en_causal_plan.jsonl",
+  "plan_sha256": "fde0c3bfa42b0f1a3299f15cade6afc3cea4086ca79c61d1ca1336cb05e2a69c",
+  "plan_policy": {
+    "mode": "splice",
+    "lookahead": 1,
+    "margin": 0.24
+  },
+  "counts": {
+    "split_rows": 37515,
+    "kept": 35242,
+    "drop_plan_drop_long_pause": 2100,
+    "drop_plan_drop_long_tail": 173
+  },
+  "pairs": 35242,
+  "hindi_hours": 165.202,
+  "english_hours_after_plan": 176.661,
+  "interpolated_tokens": 43,
+  "clips_where_unmatched_differs_from_plan": 0,
+  "bulbul": {
+    "model": "bulbul:v3",
+    "voice": "shubh",
+    "language_code": "en-IN",
+    "speech_sample_rate": 24000,
+    "pace": 1.0,
+    "temperature": 0.7
+  },
+  "sources": {
+    "hindi": {
+      "repo": "team2-2-59/sarvam-midterm-dataset",
+      "revision": "d2d8f9ed6157fc824a93c227bed1e1160d3a2896"
+    },
+    "english": {
+      "repo": "samplergugu/sarvam-checkpoint-ft-pairs",
+      "revision": "d51f3397f54c0a5102f25af2499249ae9a64ddf8"
+    }
+  },
+  "manifest_sha256": "bda0f9f2034f98203cc7d2a0fc04e0be2574e63ce0e8ca615989f231b4d1119d",
+  "frame_s": 0.08
+}

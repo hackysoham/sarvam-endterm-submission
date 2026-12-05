@@ -1,0 +1,8 @@
+{
+  "run_id": "86abab922a8e4cdd8eaba79b7d75afff",
+  "global_step": 1050,
+  "checkpoint": "step_00001050",
+  "total_loss": 1.6968214332853975,
+  "text_loss": 0.41908152121732667,
+  "audio_loss": 2.1203175331545365
+}
