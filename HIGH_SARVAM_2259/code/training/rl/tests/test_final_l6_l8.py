@@ -85,17 +85,20 @@ def test_l6_private_repo_allows_upload(monkeypatch, tmp_path, capsys):
 
 def test_l7_compare_final_v10_vs_v9best(tmp_path):
     from rl.compare_final import run
-    res = run(FIX / "per_record_results_v10.jsonl", ROOT / "inputs/per_record_results_65_dep40.jsonl",
-              ROOT / "inputs/per_record_results_base.jsonl", tmp_path, label="v10", n_boot=300)
+    v2_path = ROOT / "inputs/per_record_results_65_dep40.jsonl"
+    base_path = ROOT / "inputs/per_record_results_base.jsonl"
+    if not v2_path.is_file() or not base_path.is_file():
+        pytest.skip("official per-record eval inputs are not shipped with the submission")
+    res = run(FIX / "per_record_results_v10.jsonl", v2_path, base_path, tmp_path, label="v10", n_boot=300)
     v2 = res["comparisons"]["v2_best"]
-    assert v9["n_shared"] == 1000
-    m = v9["slices"]["overall"]["metrics"]
+    assert v2["n_shared"] == 1000
+    m = v2["slices"]["overall"]["metrics"]
     assert m["metricx (T1, lower=better)"]["diff"] == pytest.approx(0.70, abs=0.01)
     assert m["L3 context lag s"]["diff"] == pytest.approx(1.61, abs=0.01)
     assert m["metricx (T1, lower=better)"]["verdict"] == "A worse"
     lo, hi = m["metricx (T1, lower=better)"]["ci95"]
     assert lo < 0.70 < hi
     assert "chrF++ sentence mean (T2)" in res["contradicts_val"]
-    assert set(v9["slices"]) == {"overall", "real", "synthetic"}
+    assert set(v2["slices"]) == {"overall", "real", "synthetic"}
     assert "batched" in res["comparisons"]["base"]["note"]
     assert (tmp_path / "final_comparison.md").read_text(encoding="utf-8").startswith("# Final test comparison: v10")

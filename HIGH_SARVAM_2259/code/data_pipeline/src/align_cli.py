@@ -104,14 +104,15 @@ def _pairs_from_args(args) -> list[dict]:
 def align_pair(aligner, audio_path: Path, text: str) -> dict:
     """Align one clip. Returns a §5.2-shaped record with ``hi_words``."""
     from src.preprocessing import get_duration
+    from src.schema import Transcript
     from src.transcripts import given_transcript_inputs
 
     duration = get_duration(audio_path)
-    _, transcript = given_transcript_inputs(text)
-    if not transcript.text.split():
+    _, bare = given_transcript_inputs(text)
+    if not bare.text.split():
         raise ValueError(f"empty transcript for {audio_path}")
 
-    alignment = aligner.align(audio_path, transcript)
+    alignment = aligner.align(audio_path, Transcript(text=text.strip()))
 
     words = []
     for span in alignment.words:
@@ -128,6 +129,7 @@ def align_pair(aligner, audio_path: Path, text: str) -> dict:
         "hi_words": words,
         "n_words": len(words),
         "align_fallback": fallback,
+        "align_status": alignment.status,
     }
 
 

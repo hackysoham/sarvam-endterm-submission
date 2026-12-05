@@ -1460,6 +1460,7 @@ def train(
             "epoch": epoch,
             "dry_run": dry_run,
             "pair_ids": step_pair_ids,
+            "augmentation_variants": step_variants,
             "total_loss": total_loss,
             "text_loss": text_loss,
             "audio_loss": audio_loss,

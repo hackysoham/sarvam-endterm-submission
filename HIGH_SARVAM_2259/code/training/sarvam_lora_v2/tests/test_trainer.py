@@ -656,7 +656,7 @@ def test_length_bucket_sampler_is_deterministic_and_groups_near_lengths():
 def test_configured_training_pass_covers_2000_pairs_in_250_optimizer_steps():
     project_root = Path(__file__).resolve().parents[1]
     project_config = yaml.safe_load(
-        (project_root / "configs" / "sarvam_lora_r32.yaml").read_text(
+        (project_root / "configs" / "v1" / "sarvam_lora_r32.yaml").read_text(
             encoding="utf-8"
         )
     )

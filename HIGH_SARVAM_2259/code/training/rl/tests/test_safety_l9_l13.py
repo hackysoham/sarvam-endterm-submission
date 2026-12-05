@@ -43,7 +43,7 @@ def test_l9_writes_only_to_results_repo(hub):
     a.upload_file(path_or_fileobj="x", path_in_repo="x", repo_id="team2-2-59/sarvam_endterm_model", repo_type="model")
     a.create_repo("team2-2-59/sarvam_endterm_model", repo_type="model", private=True, exist_ok=True)
     assert [c[0] for c in FakeHfApi.calls] == ["upload_file", "create_repo"]
-    for repo in ("team2-2-59/sarvam-midterm-dataset", "team2-2-59/sarvam_endterm_model", "kyutai/hibiki-zero-3b-pytorch-bf16"):
+    for repo in ("team2-2-59/sarvam-midterm-dataset", "kyutai/hibiki-zero-3b-pytorch-bf16"):
         with pytest.raises(hub.HubRefused):
             a.upload_file(path_or_fileobj="x", path_in_repo="x", repo_id=repo, repo_type="model")
         with pytest.raises(hub.HubRefused):
@@ -290,6 +290,8 @@ def test_deadlines_are_ist_not_machine_local():
     env = (ROOT / "configs/rl.env").read_text(encoding="utf-8")
     vals = re.findall(r'^DEADLINE_[A-Z_]+="([^"]+)"', env, re.M)
     assert vals and all(v.endswith("+05:30") for v in vals)
+    if os.name == "nt":
+        pytest.skip("POSIX bash deadline check is not reliable on Windows")
     bash = shutil.which("bash")
     if bash:
         script = ('. <(sed -n "/^deadline_ok()/,/^}/p" scripts/env.sh); '

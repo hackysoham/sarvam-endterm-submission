@@ -231,7 +231,10 @@ def load_target_waveform(pair: Any, sample_rate: int = 24_000) -> Tensor:
     """
     import sys
     from pathlib import Path
-    sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "training_pair_construction"))
+    for _root in Path(__file__).resolve().parents:
+        if (_root / "training_pair_construction").is_dir():
+            sys.path.insert(0, str(_root))
+            break
     from training_pair_construction import apply_plan
 
     waveform = load_mono_float32_wav(pair.target_audio, sample_rate=sample_rate)

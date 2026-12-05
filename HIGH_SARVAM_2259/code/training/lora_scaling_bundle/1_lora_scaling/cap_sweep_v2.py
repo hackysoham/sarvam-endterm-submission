@@ -28,7 +28,13 @@ else:
         sys.path.insert(0, SARVAM_LORA_SRC)
     DATA_ROOT = Path(os.environ.get("SARVAM_V1_DATA", Path.home() / "sarvam_v1_data"))
 
-from build_plans_v2 import UNDER_TRANSLATED_RATIO, laal, load, pct  # noqa: E402
+try:
+    from build_plans_v2 import UNDER_TRANSLATED_RATIO, laal, load, pct  # noqa: E402
+except ImportError as exc:  # pragma: no cover - cluster analysis helper
+    raise SystemExit(
+        "cap_sweep_v2.py needs build_plans_v2.py from the cluster workspace; "
+        "that helper (and the sarvam_v1_data inputs it reads) is not part of this submission."
+    ) from exc
 from sarvam_lora_sft.silence_v2 import POLICIES, build_plan, unshift_tokens  # noqa: E402
 
 hi, links, split, pairs = load()

@@ -40,7 +40,10 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "training_pair_construction"))
+for _root in Path(__file__).resolve().parents:
+    if (_root / "training_pair_construction").is_dir():
+        sys.path.insert(0, str(_root))
+        break
 from training_pair_construction import (
     FRAME_S,
     token_spans,
@@ -107,6 +110,18 @@ def token_timings(en_text: str, words_out: list[Mapping[str, Any]], duration: fl
     if out[-1]["end"] > duration + 1e-6:
         return None, "token_past_audio_end"
     return out, interpolated
+
+
+def _json_safe(value: Any) -> Any:
+    """JSON-safe copy: tuple/int mapping keys are stringified (augment config)."""
+    if isinstance(value, Mapping):
+        return {
+            ("|".join(key) if isinstance(key, tuple) else str(key)): _json_safe(item)
+            for key, item in value.items()
+        }
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(item) for item in value]
+    return value
 
 
 def build_pair_manifest(
@@ -197,7 +212,7 @@ def build_pair_manifest(
                 "synthesis": dict(BULBUL_SETTINGS),
                 "augmentation": {
                     "enabled": True,
-                    "config": AUGMENT_CONFIG,
+                    "config": _json_safe(AUGMENT_CONFIG),
                     "config_sha256": AUGMENT_CONFIG_SHA256,
                     "applies_to": "hindi_source_only",
                 },

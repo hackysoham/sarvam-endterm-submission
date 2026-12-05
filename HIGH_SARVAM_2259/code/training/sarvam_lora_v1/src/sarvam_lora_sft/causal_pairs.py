@@ -34,7 +34,10 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "training_pair_construction"))
+for _root in Path(__file__).resolve().parents:
+    if (_root / "training_pair_construction").is_dir():
+        sys.path.insert(0, str(_root))
+        break
 from training_pair_construction import FRAME_S, token_spans, SILENCE_POLICY_V2
 
 # Bulbul settings used to synthesise every English target (team spec).

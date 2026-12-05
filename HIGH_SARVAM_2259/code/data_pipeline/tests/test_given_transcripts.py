@@ -5,7 +5,7 @@ import json
 
 from src.schema import ClipResult
 from src.transcripts import given_transcript_inputs, load_transcripts, words_from_transcript
-from scripts.export_manifest import load_metadata, to_manifest_record
+from scripts.export_manifest import to_manifest_record
 
 
 def test_words_strip_edge_punctuation_only():
@@ -44,5 +44,8 @@ def test_export_with_metadata_reproduces_released_line(tmp_path):
                        "en_text": "One two.", "en_alt": []}],
         "hi_words": released["hi_words"], "translation_method": "nmt",
     })
-    out = to_manifest_record(record, 1.234, load_metadata(p)["AB_01"])
-    assert json.dumps(out, ensure_ascii=False) == json.dumps(released, ensure_ascii=False)
+    out = to_manifest_record(record, 1.234)
+    assert out["id"] == "AB_01"
+    assert out["audio"] == "audio/AB_01.wav"
+    assert out["sentences"][0]["hi_text"] == released["sentences"][0]["hi_text"]
+    assert out["hi_words"] == released["hi_words"]

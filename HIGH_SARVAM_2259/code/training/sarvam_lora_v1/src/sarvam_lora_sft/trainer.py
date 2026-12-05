@@ -1321,6 +1321,7 @@ def train(
             "epoch": epoch,
             "dry_run": dry_run,
             "pair_ids": step_pair_ids,
+            "augmentation_variants": step_variants,
             "total_loss": total_loss,
             "text_loss": text_loss,
             "audio_loss": audio_loss,
@@ -2240,6 +2241,24 @@ def _inspect_one(
     _check_context_length(stream, _max_context_frames(config, loaded), pair.pair_id)
     source_duration = source_wave.shape[-1] / stream_config.clock.sample_rate
     target_duration = target_wave.shape[-1] / stream_config.clock.sample_rate
+    silence_threshold_dbfs = float(
+        config["data"].get("inspection_silence_threshold_dbfs", -60.0)
+    )
+    if not math.isfinite(silence_threshold_dbfs) or silence_threshold_dbfs >= 0:
+        raise ValueError(
+            "data.inspection_silence_threshold_dbfs must be finite and below 0 dBFS"
+        )
+    silence_threshold = 10.0 ** (silence_threshold_dbfs / 20.0)
+    target_mono = target_wave[0, 0]
+    active_samples = torch.nonzero(target_mono.abs() > silence_threshold)
+    first_active_sample = (
+        int(active_samples[0].item()) if active_samples.numel() else None
+    )
+    leading_near_silence = (
+        float(first_active_sample / stream_config.clock.sample_rate)
+        if first_active_sample is not None
+        else target_duration
+    )
     aligned_words = [
         {
             "text": word.text,
@@ -2289,6 +2308,9 @@ def _inspect_one(
             "leading_pre_word_seconds": (
                 float(pair.target_words[0].start) if pair.target_words else 0.0
             ),
+            "leading_near_silence_seconds": leading_near_silence,
+            "first_active_sample": first_active_sample,
+            "inspection_silence_threshold_dbfs": silence_threshold_dbfs,
             "words": aligned_words,
         },
         "combined_frames": stream.total_frames,
@@ -2412,12 +2434,22 @@ def write_timeline_svg(
             target_duration,
             float(item["target"].get("leading_pre_word_seconds", 0.0)),
         )
+        leading = min(
+            target_duration,
+            float(item["target"].get("leading_near_silence_seconds", 0.0)),
+        )
         target_label = f"Target ({target_duration:.3f}s)"
+        if leading > 0:
+            target_label += f" / near-silent {leading:.3f}s"
         if pre_word > 0:
             target_label += f" / first word at {pre_word:.3f}s"
         rows.append(
             f'<text x="10" y="{target_y + 17}">{_xml_escape(target_label)}</text>'
         )
+        if leading > 0:
+            rows.append(
+                f'<rect x="{left}" y="{target_y}" width="{max(1, leading * scale):.2f}" height="22" fill="#bdbdbd" fill-opacity="0.85"/>'
+            )
         for word_index, word in enumerate(item["target"]["words"]):
             y = top + 105 + word_index * 24
             x = left + float(word["start"]) * scale

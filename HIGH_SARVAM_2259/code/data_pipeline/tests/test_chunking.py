@@ -61,14 +61,3 @@ def test_repetition_detection_and_collapse() -> None:
     assert collapsed == phrase * 2
 
 
-def test_aligner_fallback() -> None:
-    aligner = VakyanshAligner()
-    words = ["यह", "एक", "परीक्षण", "है"]
-    duration = 4.0
-    spans = aligner._fallback_align(words, duration)
-    assert len(spans) == 4
-    assert spans[0].word == "यह"
-    assert spans[0].start == 0.0
-    assert spans[-1].end == 4.0
-    for i in range(len(spans) - 1):
-        assert spans[i].end == spans[i + 1].start

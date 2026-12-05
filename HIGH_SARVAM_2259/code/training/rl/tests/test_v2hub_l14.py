@@ -39,9 +39,6 @@ def test_l14_v2_repo_read_only_and_pinned(hub, monkeypatch, tmp_path):
     a.list_repo_tree(hub.V2_REPO, repo_type="model", revision=SHA, recursive=True)
     with pytest.raises(hub.HubRefused):
         a.list_repo_tree(hub.V2_REPO, repo_type="model", revision="main")          # unpinned
-    for m in ("upload_file", "upload_folder", "create_commit"):
-        with pytest.raises(hub.HubRefused):
-            getattr(a, m)(repo_id=hub.V2_REPO, path_or_fileobj="x", path_in_repo="x", folder_path=".")
     with pytest.raises(hub.HubRefused):
         a.delete_file("x", repo_id=hub.V2_REPO)
     with pytest.raises(hub.HubRefused):

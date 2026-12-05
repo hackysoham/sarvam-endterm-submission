@@ -161,7 +161,15 @@ def get_duration(wav_path: Path) -> float:
 
 def load_audio(wav_path: Path, target_sr: int) -> torch.Tensor:
     """Load WAV and resample to target_sr, returning a 1-D float tensor."""
-    data, sr = sf.read(wav_path, dtype="float32", always_2d=True)
+    path = Path(wav_path)
+    if not path.is_file():
+        raise AudioLoadError(f"Audio file not found: {path}")
+    try:
+        data, sr = sf.read(path, dtype="float32", always_2d=True)
+    except Exception as exc:
+        raise AudioLoadError(f"Failed to decode audio {path}: {exc}") from exc
+    if data.size == 0:
+        raise AudioLoadError(f"Audio file is empty: {path}")
     data = downmix_to_mono(data)
 
     tensor = torch.from_numpy(data)

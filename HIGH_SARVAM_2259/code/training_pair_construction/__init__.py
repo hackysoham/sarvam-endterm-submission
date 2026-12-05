@@ -38,27 +38,30 @@ from .causal_pairs import (
     SILENCE_POLICY_NAME,
 )
 
-from .english_audio_generation import (
-    TTSResult,
-    SarvamTTSClient,
-    generate_audio_batch,
-    upload_to_huggingface,
-    load_manifest,
-    chunk_dataset,
-    fetch_processed_ids,
-    process_record,
-    TTS_MODEL,
-    TTS_SPEAKER,
-    TTS_LANGUAGE,
-    TTS_SAMPLE_RATE,
-    TTS_PACE,
-    TTS_TEMPERATURE,
-    HF_REPO_ID,
-    REMOTE_META_PATH,
-    DEFAULT_OUTPUT_DIR,
-    DEFAULT_MAX_WORKERS,
-    DEFAULT_CHUNK_PARTS,
-)
+try:  # optional: TTS generation needs the `sarvamai` client package
+    from .english_audio_generation import (
+        TTSResult,
+        SarvamTTSClient,
+        generate_audio_batch,
+        upload_to_huggingface,
+        load_manifest,
+        chunk_dataset,
+        fetch_processed_ids,
+        process_record,
+        TTS_MODEL,
+        TTS_SPEAKER,
+        TTS_LANGUAGE,
+        TTS_SAMPLE_RATE,
+        TTS_PACE,
+        TTS_TEMPERATURE,
+        HF_REPO_ID,
+        REMOTE_META_PATH,
+        DEFAULT_OUTPUT_DIR,
+        DEFAULT_MAX_WORKERS,
+        DEFAULT_CHUNK_PARTS,
+    )
+except ImportError:  # core pair construction must stay importable without it
+    pass
 
 __all__ = [
     # Augmentation
@@ -91,24 +94,28 @@ __all__ = [
     "AUGMENT_CONFIG_SHA256",
     "SILENCE_POLICY_V2",
     "SILENCE_POLICY_NAME",
-    # English Audio Generation
-    "TTSResult",
-    "SarvamTTSClient",
-    "generate_audio_batch",
-    "upload_to_huggingface",
-    "load_manifest",
-    "chunk_dataset",
-    "fetch_processed_ids",
-    "process_record",
-    "TTS_MODEL",
-    "TTS_SPEAKER",
-    "TTS_LANGUAGE",
-    "TTS_SAMPLE_RATE",
-    "TTS_PACE",
-    "TTS_TEMPERATURE",
-    "HF_REPO_ID",
-    "REMOTE_META_PATH",
-    "DEFAULT_OUTPUT_DIR",
-    "DEFAULT_MAX_WORKERS",
-    "DEFAULT_CHUNK_PARTS",
 ]
+
+if "TTSResult" in globals():
+    __all__ += [
+        # English Audio Generation (optional sarvamai dependency)
+        "TTSResult",
+        "SarvamTTSClient",
+        "generate_audio_batch",
+        "upload_to_huggingface",
+        "load_manifest",
+        "chunk_dataset",
+        "fetch_processed_ids",
+        "process_record",
+        "TTS_MODEL",
+        "TTS_SPEAKER",
+        "TTS_LANGUAGE",
+        "TTS_SAMPLE_RATE",
+        "TTS_PACE",
+        "TTS_TEMPERATURE",
+        "HF_REPO_ID",
+        "REMOTE_META_PATH",
+        "DEFAULT_OUTPUT_DIR",
+        "DEFAULT_MAX_WORKERS",
+        "DEFAULT_CHUNK_PARTS",
+    ]

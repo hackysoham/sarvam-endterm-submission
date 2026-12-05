@@ -177,6 +177,19 @@ def _validate_stable_invariants(config: dict[str, Any]) -> None:
     ):
         raise ConfigError("training.min_lr_ratio must be between 0 and 1")
 
+    augmentation = data.get("augmentation") or {}
+    if not isinstance(augmentation, dict):
+        raise ConfigError("data.augmentation must be a mapping")
+    unsupported = sorted(set(augmentation) - {"enabled", "variants", "seed"})
+    if unsupported:
+        raise ConfigError("Unsupported data.augmentation option(s): " + ", ".join(unsupported))
+    if augmentation.get("enabled"):
+        variants = augmentation.get("variants")
+        if isinstance(variants, bool) or not isinstance(variants, int) or variants <= 0:
+            raise ConfigError(
+                "data.augmentation.variants must be a positive integer when augmentation is enabled"
+            )
+
     validation = config.get("validation") or {}
     if not isinstance(validation, dict):
         raise ConfigError("validation must be a mapping")

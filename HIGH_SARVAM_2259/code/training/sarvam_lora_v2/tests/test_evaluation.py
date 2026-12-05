@@ -45,7 +45,7 @@ def _setup(tmp_path):
     eval_dir.mkdir()
     (eval_dir / "run_eval.py").write_text(FAKE_RUN_EVAL, encoding="utf-8")
     # the real helper, shared by run_eval.py and the wrapper
-    shutil.copy(Path(__file__).resolve().parents[1] / "evaluation" / "test_ids.py", eval_dir)
+    shutil.copy(Path(__file__).resolve().parents[2] / "evaluation" / "test_ids.py", eval_dir)
     data = tmp_path / "data"
     data.mkdir()
     (data / "test_real.jsonl").write_text(
@@ -100,7 +100,9 @@ def test_secrets_come_from_env_or_hidden_prompt():
         return SECRET_HF if "Hugging" in text else SECRET_LLM
 
     got = collect_secrets(environ={}, prompt=prompt, isatty=lambda: True)
-    assert got == env and len(asked) == 2
+    assert got["HF_TOKEN"] == SECRET_HF and got["LLM_API_KEY"] == SECRET_LLM
+    assert got["HF_TOKEN_IT"] == SECRET_HF
+    assert len(asked) == 3
     with pytest.raises(EvaluationError, match="no terminal"):
         collect_secrets(environ={}, isatty=lambda: False)
     with pytest.raises(EvaluationError, match="hf_"):
@@ -238,7 +240,7 @@ def test_before_after_scores_base_and_best_on_same_ids(tmp_path):
 
 
 def test_run_eval_test_id_helper(tmp_path):
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evaluation"))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "evaluation"))
     try:
         import test_ids as helper
     finally:

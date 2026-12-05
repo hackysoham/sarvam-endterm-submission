@@ -144,7 +144,7 @@ def _env(monkeypatch, tmp_path):
 
 def test_shipped_configs_differ_only_in_the_loss_and_names(monkeypatch, tmp_path):
     _env(monkeypatch, tmp_path)
-    root = Path(__file__).resolve().parents[1] / "configs"
+    root = Path(__file__).resolve().parents[1] / "configs" / "v1"
     native = load_config(root / "sarvam_lora_r32.yaml")
     critical = load_config(root / "sarvam_lora_r32_critical.yaml")
     assert native["loss"]["critical_token_weighting"]["enabled"] is False
@@ -158,7 +158,7 @@ def test_shipped_configs_differ_only_in_the_loss_and_names(monkeypatch, tmp_path
 
 def test_config_rejects_unknown_weighting_option(monkeypatch, tmp_path):
     _env(monkeypatch, tmp_path)
-    root = Path(__file__).resolve().parents[1] / "configs"
+    root = Path(__file__).resolve().parents[1] / "configs" / "v1"
     data = yaml.safe_load((root / "sarvam_lora_r32_critical.yaml").read_text(encoding="utf-8"))
     data["loss"]["critical_token_weighting"]["beta_names"] = 1.0
     path = tmp_path / "bad.yaml"

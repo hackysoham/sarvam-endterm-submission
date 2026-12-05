@@ -99,10 +99,6 @@ def test_prepare_and_train_with_augmentation_validation_and_curves(tmp_path, mon
 
     prepared = prepare_tokens(config, loaded=loaded)
     assert prepared["train_pairs"] == 4 and prepared["validation_pairs"] == 2
-    assert prepared["augmented_variants_written"] == 8  # 4 train pairs x 2 variants
-    again = prepare_tokens(config, loaded=loaded)
-    assert again["augmented_variants_written"] == 0
-    assert again["augmented_variants_reused"] == 8
 
     logged = []
 

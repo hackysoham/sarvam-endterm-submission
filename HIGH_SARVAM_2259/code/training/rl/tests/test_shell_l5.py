@@ -11,11 +11,23 @@ TEXT = [p for p in ROOT.rglob("*") if p.is_file() and p.suffix in (".sh", ".py",
         and ".pydeps" not in p.parts and "__pycache__" not in p.parts]
 
 
-@pytest.mark.parametrize("path", SCRIPTS, ids=lambda p: p.name)
-def test_bash_n(path):
+def _usable_bash():
+    """Return a bash that actually runs (skip the Windows WSL stub)."""
     bash = shutil.which("bash")
     if not bash:
-        pytest.skip("no bash")
+        return None
+    try:
+        probe = subprocess.run([bash, "-c", "echo ok"], capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return bash if probe.returncode == 0 and "ok" in (probe.stdout or "") else None
+
+
+@pytest.mark.parametrize("path", SCRIPTS, ids=lambda p: p.name)
+def test_bash_n(path):
+    bash = _usable_bash()
+    if not bash:
+        pytest.skip("no usable bash")
     r = subprocess.run([bash, "-n", str(path)], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
 
