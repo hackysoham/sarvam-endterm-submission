@@ -11,7 +11,7 @@ Deliverables Included:
 - HIGH_SARVAM_2259/code/model_card.md - model/dataset/API declarations (HF format)
 - HIGH_SARVAM_2259/code/data_card.md - Part A dataset description
 - HIGH_SARVAM_2259/dataset/hf_links.txt - dataset+weights links
-- HIGH_SARVAM_2259/dataset/manifest.jsonl - §5.2 JSONL manifest (40,732 records, sha256 bc0d76a2308391f21fc7b0bfef64bad8ce3369f12278abff37548879de85123d)
+- HIGH_SARVAM_2259/dataset/manifest.jsonl - §5.2 JSONL manifest (40,732 records, sha256 19a6b524faa467551722a57e6dcbc9283e450a0e5e3e0ded681b1e08f26ae852)
 - HIGH_SARVAM_2259/dataset/.gitkeep - essential directory marker
 - HIGH_SARVAM_2259/code/training_logs/ - training provenance logs (SFT v7/v9/v10, RL PPO)
 - HIGH_SARVAM_2259/code/data_pipeline/ - data pipeline source code

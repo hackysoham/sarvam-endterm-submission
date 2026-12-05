@@ -4,7 +4,7 @@ Sarvam End-Term Submission HF Links (Team 2-2-59)
 Dataset Repository
 ----------------
 - repo: team2-2-59/sarvam-midterm-dataset
-- revision: 724f67ebab2c6aa752782d237ea84401afa0866a
+- revision: 485ed9e95b5ed505bbe2025e92a0b49e6c2a390d
 - description: Private HF dataset containing Sarvam midterm Part A data
 
 Weights Repository
