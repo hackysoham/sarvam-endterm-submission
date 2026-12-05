@@ -32,7 +32,7 @@ TTS_SAMPLE_RATE = 24_000
 TTS_PACE = 1.0
 TTS_TEMPERATURE = 0.7
 
-HF_REPO_ID = "hackysoham/Audio_files"
+HF_REPO_ID = "team2-2-59/sarvam-midterm-dataset"
 REMOTE_META_PATH = "english_target_audio/metadata.jsonl"
 
 DEFAULT_OUTPUT_DIR = "generated_audio"

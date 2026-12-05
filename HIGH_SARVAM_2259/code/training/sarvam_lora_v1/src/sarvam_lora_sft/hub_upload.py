@@ -11,7 +11,7 @@ import tempfile
 from typing import Any, Mapping
 
 
-TARGET_REPO = "saurabhiitbhu/basecheckpoint"
+TARGET_REPO = "team2-2-59/sarvam_endterm_model"
 ADAPTER_DIRECTORY = "lora_adapters/sarvam_global_lora_r32"
 ADAPTER_UPLOAD_FILES = (
     "adapter.safetensors",

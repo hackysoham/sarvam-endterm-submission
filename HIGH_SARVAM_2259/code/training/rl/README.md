@@ -29,4 +29,4 @@ GRPO-style RL with a rank-16 LoRA on the temporal transformer. The method, seeds
 - `tests/`: CPU tests. Run them with `python -m pytest tests`.
 - `configs/rl.env`: all settings. It holds no secrets: tokens go in `~/.rl_secrets` on the cluster.
 
-The data inputs (8k prompt manifest, val/test splits, entity file, per-record eval results) are not included. They come from the team's HF dataset and the results repo `namang34/sarvam-s2st-rl`.
+The data inputs (8k prompt manifest, val/test splits, entity file, per-record eval results) are not included. They come from the team's HF dataset and the results repo `team2-2-59/sarvam_endterm_model`.

@@ -29,7 +29,7 @@
 ## 1. Background (before this chat)
 
 **Task.** Inter IIT Sarvam challenge: Hindi→English simultaneous speech-to-speech translation.
-- Base model: Sarvam's Hibiki-Zero 3B (`namang34/sarvam-base-checkpoint`, rev 9098f96).
+- Base model: Sarvam's Hibiki-Zero 3B (`team2-2-59/sarvam_endterm_model`, rev 9098f96).
 - KPI weights: Translation 12, Intent 18, Entity 18, Latency 16, Audio 6.
 
 **Model anatomy (Moshi/Hibiki multistream).**

@@ -281,7 +281,7 @@ def resolve_inputs(disc: dict) -> dict:
         tokenizer=os.environ.get("TEXT_TOKENIZER") or env.get("SARVAM_TOKENIZER"),
     )
     if not pick["merged"] and not pick["adapter"]:
-        # the user named the v2_best repo (namang34/sarvam-hibiki-v9-lora-dep040-ta060) as the source of truth
+        # the user named the v2_best repo (team2-2-59/sarvam_endterm_model) as the source of truth
         from .v9hub import resolve
         plan = resolve(disc)
         pick["hub_plan"] = plan

@@ -40,18 +40,18 @@ def hub(monkeypatch):
 
 def test_l9_writes_only_to_results_repo(hub):
     a = hub.api("HF_TOKEN_RESULTS")
-    a.upload_file(path_or_fileobj="x", path_in_repo="x", repo_id="namang34/sarvam-s2st-rl", repo_type="model")
-    a.create_repo("namang34/sarvam-s2st-rl", repo_type="model", private=True, exist_ok=True)
+    a.upload_file(path_or_fileobj="x", path_in_repo="x", repo_id="team2-2-59/sarvam_endterm_model", repo_type="model")
+    a.create_repo("team2-2-59/sarvam_endterm_model", repo_type="model", private=True, exist_ok=True)
     assert [c[0] for c in FakeHfApi.calls] == ["upload_file", "create_repo"]
-    for repo in ("team2-2-59/sarvam-midterm-dataset", "namang34/other", "kyutai/hibiki-zero-3b-pytorch-bf16"):
+    for repo in ("team2-2-59/sarvam-midterm-dataset", "team2-2-59/sarvam_endterm_model", "kyutai/hibiki-zero-3b-pytorch-bf16"):
         with pytest.raises(hub.HubRefused):
             a.upload_file(path_or_fileobj="x", path_in_repo="x", repo_id=repo, repo_type="model")
         with pytest.raises(hub.HubRefused):
             a.upload_folder(folder_path=".", repo_id=repo)
     with pytest.raises(hub.HubRefused):
-        a.create_repo("namang34/sarvam-s2st-rl", repo_type="model", exist_ok=True)       # not private
+        a.create_repo("team2-2-59/sarvam_endterm_model", repo_type="model", exist_ok=True)       # not private
     with pytest.raises(hub.HubRefused):
-        a.upload_file(path_or_fileobj="x", path_in_repo="x", repo_id="namang34/sarvam-s2st-rl", repo_type="dataset")
+        a.upload_file(path_or_fileobj="x", path_in_repo="x", repo_id="team2-2-59/sarvam_endterm_model", repo_type="dataset")
     assert len(FakeHfApi.calls) == 2
 
 
@@ -61,7 +61,7 @@ def test_l9_writes_only_to_results_repo(hub):
 @pytest.mark.parametrize("tok", ["HF_TOKEN_RESULTS", "HF_TOKEN_MAIN"])
 def test_l9_deletes_and_unlisted_methods_refused(hub, method, tok):
     with pytest.raises(hub.HubRefused):
-        getattr(hub.api(tok), method)("namang34/sarvam-s2st-rl")
+        getattr(hub.api(tok), method)("team2-2-59/sarvam_endterm_model")
     assert FakeHfApi.calls == []
 
 
@@ -70,7 +70,7 @@ def test_l9_main_dataset_read_only_and_pinned(hub, monkeypatch):
     with pytest.raises(hub.HubRefused):
         m.upload_file(path_or_fileobj="x", path_in_repo="x", repo_id="team2-2-59/sarvam-midterm-dataset")
     with pytest.raises(hub.HubRefused):
-        m.create_repo("namang34/sarvam-s2st-rl", private=True)
+        m.create_repo("team2-2-59/sarvam_endterm_model", private=True)
     with pytest.raises(hub.HubRefused):
         m.list_repo_files("team2-2-59/sarvam-midterm-dataset", repo_type="dataset")             # no revision
     with pytest.raises(hub.HubRefused):
@@ -273,7 +273,7 @@ def test_l13_provenance(monkeypatch, tmp_path):
     assert "not bit-reproducible on GPU" in d["reproducibility"]
     text = json.dumps(d)
     assert "hf_" + "s" * 34 not in text and not re.search(r"TOKEN|SECRET", " ".join(d["rl_env"]))
-    assert d["rl_env"]["RESULTS_REPO"] == "namang34/sarvam-s2st-rl"
+    assert d["rl_env"]["RESULTS_REPO"] == "team2-2-59/sarvam_endterm_model"
     assert provenance.code_sha()[0] == d["code_sha256"]                 # stable
     readme = (ROOT / "rl/report.py").read_text(encoding="utf-8")
     assert "NOT_BIT_REPRODUCIBLE" in readme

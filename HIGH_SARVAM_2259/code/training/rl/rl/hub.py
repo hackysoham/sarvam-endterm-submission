@@ -1,7 +1,7 @@
 """Two-account Hugging Face access (SPEC section 14).
 
 HF_TOKEN_MAIN    team2-2-59: read team2-2-59/sarvam-midterm-dataset
-HF_TOKEN_RESULTS namang34:   create + write the PRIVATE results repo namang34/sarvam-s2st-rl
+HF_TOKEN_RESULTS team2-2-59/sarvam_endterm_model:   create + write the PRIVATE results repo team2-2-59/sarvam_endterm_model
 
 Tokens come only from the environment (scripts/env.sh sources ~/.rl_secrets), are passed with
 token= on every call, and are never printed. Uploads run in a detached process, serialised by a
@@ -24,8 +24,8 @@ from pathlib import Path
 
 MAIN_REPO = os.environ.get("MAIN_REPO", "team2-2-59/sarvam-midterm-dataset")
 MAIN_REVISION = os.environ.get("MAIN_REVISION", "d2d8f9ed6157fc824a93c227bed1e1160d3a2896")
-RESULTS_REPO = os.environ.get("RESULTS_REPO", "namang34/sarvam-s2st-rl")
-EXPECTED_USERS = {"HF_TOKEN_MAIN": "team2-2-59", "HF_TOKEN_RESULTS": "namang34"}
+RESULTS_REPO = os.environ.get("RESULTS_REPO", "team2-2-59/sarvam_endterm_model")
+EXPECTED_USERS = {"HF_TOKEN_MAIN": "team2-2-59", "HF_TOKEN_RESULTS": "team2-2-59/sarvam_endterm_model"}
 TOKEN_RE = re.compile(rb"hf_[A-Za-z0-9]{30,}")
 TEXT_SUFFIXES = {".json", ".jsonl", ".md", ".txt", ".log", ".csv", ".yaml", ".yml", ".env", ".sh", ".py", ".tsv"}
 BINARY_SCAN_MAX = 16 << 30
@@ -40,9 +40,9 @@ def token(name: str) -> str:
 
 
 # ------------------------------------------------------------------ guarded Hub access (SPEC safety item 1)
-WRITE_REPO = "namang34/sarvam-s2st-rl"              # the ONLY repo this code may write to (hard-coded)
+WRITE_REPO = "team2-2-59/sarvam_endterm_model"              # the ONLY repo this code may write to (hard-coded)
 READ_REPO = "team2-2-59/sarvam-midterm-dataset"     # read-only: downloads at the pinned revision only
-V2_REPO = "namang34/sarvam-hibiki-v2-lora-dep040-ta060"   # v2_best: read-only with HF_TOKEN_RESULTS, pinned commit
+V2_REPO = "team2-2-59/sarvam_endterm_model"   # v2_best: read-only with HF_TOKEN_RESULTS, pinned commit
 READ_REPOS = frozenset({READ_REPO, V2_REPO, WRITE_REPO})
 READ_METHODS = frozenset({"whoami", "repo_info", "model_info", "dataset_info", "list_repo_files", "list_repo_tree",
                           "file_exists", "get_paths_info", "auth_check"})

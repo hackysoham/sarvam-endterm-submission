@@ -453,7 +453,7 @@ def test_hub_upload_runs_only_after_final_checkpoint_exists(tmp_path, monkeypatc
         assert (checkpoint_dir / "adapter.safetensors").is_file()
         assert (checkpoint_dir / "resolved_config.json").is_file()
         assert (checkpoint_dir / "metadata.json").is_file()
-        assert repo_id == "saurabhiitbhu/basecheckpoint"
+        assert repo_id == "team2-2-59/sarvam_endterm_model"
         assert adapter_directory == "lora_adapters/sarvam_global_lora_r32"
         assert set(training_artifacts) == set(TRAINING_ARTIFACT_FILES)
         assert all(path.is_file() for path in training_artifacts.values())

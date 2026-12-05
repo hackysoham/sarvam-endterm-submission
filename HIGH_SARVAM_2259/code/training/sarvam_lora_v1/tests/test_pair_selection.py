@@ -88,7 +88,7 @@ def make_inputs(tmp_path: Path, *, valid_count=3):
         alignment_manifest_path,
         {
             "status": "complete",
-            "dataset": {"repo_id": "hackysoham/Audio_files_silence"},
+            "dataset": {"repo_id": "team2-2-59/sarvam-midterm-dataset"},
         },
     )
     write_json(
@@ -201,7 +201,7 @@ def test_pair_selection_requires_complete_alignment_manifest(tmp_path):
     inputs = make_inputs(tmp_path)
     write_json(
         inputs["english_alignment_manifest"],
-        {"status": "running", "dataset": {"repo_id": "hackysoham/Audio_files_silence"}},
+        {"status": "running", "dataset": {"repo_id": "team2-2-59/sarvam-midterm-dataset"}},
     )
 
     with pytest.raises(PairSelectionError, match="not marked complete"):

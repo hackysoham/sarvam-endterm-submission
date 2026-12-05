@@ -12,7 +12,7 @@ assets:
   mimi_checkpoint: "${MIMI_CHECKPOINT}"
   tokenizer: "${SARVAM_TOKENIZER}"
   # Same model.safetensors bytes (SHA-256 below) as the original Sarvam release.
-  base_checkpoint_repo: "namang34/sarvam-base-checkpoint"
+  base_checkpoint_repo: "team2-2-59/sarvam_endterm_model"
   # Revision with all four files (weights + Kyutai config, Mimi, tokenizer).
   base_checkpoint_revision: "9098f96b76616e51f2836f04f049cda70e07341f"
   expected_hibiki_revision: "871e89d078202c7d9d18d0924bd76cf161cd6606"
@@ -184,7 +184,7 @@ evaluation:
   gpu_profile: large                    # keep fixed so before/after scores are comparable
 
 hub:
-  repo_id: "namang34/sarvam-base-checkpoint"
+  repo_id: "team2-2-59/sarvam_endterm_model"
   adapter_directory: "lora_adapters/sarvam_lora_v1"
 
 checkpoint:

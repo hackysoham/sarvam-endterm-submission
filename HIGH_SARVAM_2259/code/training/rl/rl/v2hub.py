@@ -1,5 +1,5 @@
-"""v2_best from its Hub repo (user, 2026-12-04): namang34/sarvam-hibiki-v2-lora-dep040-ta060, read-only, with
-HF_TOKEN_RESULTS (same namang34 account; no third token).
+"""v2_best from its Hub repo (user, 2026-12-04): team2-2-59/sarvam_endterm_model, read-only, with
+HF_TOKEN_RESULTS (same team2-2-59/sarvam_endterm_model account; no third token).
 
     python -m rl.v2hub inspect     -> configs/v2_hub.json: pinned commit, file list (size, LFS sha256), small
                                       metadata files (README / *.json / *.yaml) downloaded and shown, weight kind

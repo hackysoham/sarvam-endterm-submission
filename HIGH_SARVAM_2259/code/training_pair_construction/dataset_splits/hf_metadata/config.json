@@ -1,29 +1,29 @@
 {
-  "schema": "1.1 (matches namang34/sarvam-hi-en-s2st-splits; adds english.variant/alt_index)",
+  "schema": "1.1 (matches team2-2-59/sarvam_endterm_model; adds english.variant/alt_index)",
   "sources": {
     "hindi_audio": {
       "repo": "team2-2-59/sarvam-midterm-dataset",
       "revision": "d2d8f9ed6157fc824a93c227bed1e1160d3a2896"
     },
     "hindi_alignment": {
-      "repo": "cshravan678/HindiAlignNew",
+      "repo": "team2-2-59/sarvam_endterm_model",
       "file": "manifest_realigned.jsonl"
     },
     "english_audio_en_text": {
-      "repo": "hackysoham/Audio_files",
+      "repo": "team2-2-59/sarvam-midterm-dataset",
       "dir": "english_target_audio"
     },
     "english_audio_en_alt": {
-      "repo": "hackysoham/Audio_files",
+      "repo": "team2-2-59/sarvam-midterm-dataset",
       "dir": "english_alt_audio"
     },
     "english_alignment_en_text": {
-      "repo": "hackysoham/Audio_files",
+      "repo": "team2-2-59/sarvam-midterm-dataset",
       "dir": "mfa_alignments_target",
       "aligner": "MFA 3.4.5 english_us_arpa + g2p"
     },
     "english_alignment_en_alt": {
-      "repo": "hackysoham/Audio_files",
+      "repo": "team2-2-59/sarvam-midterm-dataset",
       "dir": "mfa_alignments_alt",
       "aligner": "MFA 3.4.5 english_us_arpa + g2p"
     },

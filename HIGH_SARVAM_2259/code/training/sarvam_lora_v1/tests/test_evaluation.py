@@ -71,7 +71,7 @@ def _setup(tmp_path):
             "upstream_config": str(assets / "config.json"),
             "mimi_checkpoint": str(assets / "mimi-pytorch-e351c8d8@125.safetensors"),
             "tokenizer": str(assets / "tokenizer_spm_48k_multi6_2.model"),
-            "base_checkpoint_repo": "namang34/sarvam-base-checkpoint",
+            "base_checkpoint_repo": "team2-2-59/sarvam_endterm_model",
             "base_checkpoint_revision": "rev",
         },
         "checkpoint": {"output_dir": str(tmp_path / "run")},

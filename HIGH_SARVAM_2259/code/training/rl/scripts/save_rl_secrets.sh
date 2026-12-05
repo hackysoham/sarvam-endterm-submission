@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run ONCE on the cluster LOGIN node, by you (hidden input): writes ~/.rl_secrets (mode 600).
 #   HF_TOKEN_MAIN    = team2-2-59 token (READ team2-2-59/sarvam-midterm-dataset)
-#   HF_TOKEN_RESULTS = namang34 token   (CREATE + WRITE the private repo namang34/sarvam-s2st-rl)
+#   HF_TOKEN_RESULTS = team2-2-59/sarvam_endterm_model token   (CREATE + WRITE the private repo team2-2-59/sarvam_endterm_model)
 # Tokens are never echoed, logged or uploaded. Re-run to replace them.
 set -euo pipefail
 umask 077
@@ -22,7 +22,7 @@ ask() {
 }
 
 ask HF_TOKEN_MAIN "team2-2-59 token (read the dataset)"
-ask HF_TOKEN_RESULTS "namang34 token (write the results repo)"
+ask HF_TOKEN_RESULTS "team2-2-59/sarvam_endterm_model token (write the results repo)"
 
 tmp="$(mktemp "$HOME/.rl_secrets.XXXXXX")"
 {

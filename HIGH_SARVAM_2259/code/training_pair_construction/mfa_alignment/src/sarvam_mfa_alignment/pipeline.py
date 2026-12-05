@@ -33,7 +33,7 @@ def _default_work_dir() -> Path:
 class Config:
     audio_repo: str = "samplergugu/sarvam-checkpoint-ft-pairs"
     audio_root: str = "english_head_trimmed"
-    text_repo: str = "hackysoham/Audio_files_silence"
+    text_repo: str = "team2-2-59/sarvam-midterm-dataset"
     text_revision: str = "790f4d34b0b22a5c30996c85b141548e42b55512"
     text_dir: str = "english_target_audio_silence_corrected/_meta_alignments"
     out_prefix: str = "mfa_alignments"

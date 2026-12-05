@@ -25,7 +25,7 @@ fix allows.
 
 Inputs (pinned)
 ---------------
-  hackysoham/Audio_files_silence @ SRC_REV : deps_silence_corrected.jsonl  (Hindi arrival
+  team2-2-59/sarvam-midterm-dataset @ SRC_REV : deps_silence_corrected.jsonl  (Hindi arrival
                                              indices only; no English timings are read)
   team2-2-59/sarvam-midterm-dataset @ PART_A_REV : manifest.jsonl  (hi_words)
   samplergugu/sarvam-checkpoint-ft-pairs   : mfa_alignments/part_*.jsonl (MFA on trimmed audio),
@@ -63,7 +63,7 @@ import sys
 import unicodedata
 
 FRAME_S = 0.08
-SRC_REPO, SRC_REV = "hackysoham/Audio_files_silence", "790f4d34b0b22a5c30996c85b141548e42b55512"
+SRC_REPO, SRC_REV = "team2-2-59/sarvam-midterm-dataset", "790f4d34b0b22a5c30996c85b141548e42b55512"
 DEPS_FILE = "deps_silence_corrected.jsonl"
 PART_A_REPO, PART_A_REV = "team2-2-59/sarvam-midterm-dataset", "d2d8f9ed6157fc824a93c227bed1e1160d3a2896"
 PART_A_MANIFEST = "manifest.jsonl"

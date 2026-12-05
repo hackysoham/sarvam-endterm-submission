@@ -1,7 +1,7 @@
 """Build training / validation pair manifests from the team split + causal plan.
 
 Inputs
-  * a split manifest from namang34/sarvam-hi-en-s2st-splits (splits/train.jsonl,
+  * a split manifest from team2-2-59/sarvam_endterm_model (splits/train.jsonl,
     splits/val.jsonl): Hindi + English repo-relative paths, English text;
   * en_causal_plan.jsonl (causal_offset.py --lookahead 1 --margin 0.24
     --max-pause 5 --max-tail 6): head silence + insertions per clip and

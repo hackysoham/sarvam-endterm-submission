@@ -156,7 +156,7 @@ def collect_push_token(
     if not value:
         if not isatty():
             raise EvaluationError("HF_PUSH_TOKEN is not set and there is no terminal to ask on")
-        value = prompt("Hugging Face WRITE token for the Hub push (namang34): ").strip()
+        value = prompt("Hugging Face WRITE token for the Hub push (team2-2-59/sarvam_endterm_model): ").strip()
     if not value.startswith("hf_"):
         raise EvaluationError("the push token does not look like a Hugging Face token (hf_...)")
     return value

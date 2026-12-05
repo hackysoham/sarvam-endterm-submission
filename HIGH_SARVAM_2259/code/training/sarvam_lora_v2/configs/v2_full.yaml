@@ -9,7 +9,7 @@
 #   trailing Hindi silence capped at 1 s) -> entity tags -> validate -> token cache. It also sets max_steps.
 assets:
   base_checkpoint: ${SARVAM_CHECKPOINT}
-  base_checkpoint_repo: namang34/sarvam-base-checkpoint
+  base_checkpoint_repo: team2-2-59/sarvam_endterm_model
   base_checkpoint_revision: 9098f96b76616e51f2836f04f049cda70e07341f
   expected_hibiki_revision: 871e89d078202c7d9d18d0924bd76cf161cd6606
   expected_sha256:
@@ -85,7 +85,7 @@ experiment:
   seed: 42
 hub:
   adapter_directory: lora_adapters/v2_full
-  repo_id: namang34/sarvam-base-checkpoint
+  repo_id: team2-2-59/sarvam_endterm_model
 lora:
   enabled: true
   rank: 64

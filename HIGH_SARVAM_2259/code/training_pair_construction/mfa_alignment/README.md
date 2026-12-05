@@ -1,7 +1,7 @@
 # Sarvam MFA alignment package
 
 Standalone replacement for `mfa_align_kaggle_sarvam.ipynb`. It joins the English
-transcripts in `hackysoham/Audio_files_silence` to the head-trimmed WAVs in
+transcripts in `team2-2-59/sarvam-midterm-dataset` to the head-trimmed WAVs in
 `samplergugu/sarvam-checkpoint-ft-pairs`, runs Montreal Forced Aligner with the
 English ARPAbet acoustic/G2P models, and uploads one JSONL per part plus the
 dictionary and a final manifest.
@@ -31,7 +31,7 @@ The `.env` file is intentionally **not** included in the package.
 
 The package requires two different tokens:
 
-- `HF_TOKEN1` — read access to `hackysoham/Audio_files_silence`.
+- `HF_TOKEN1` — read access to `team2-2-59/sarvam-midterm-dataset`.
 - `HF_TOKEN2` — write access to `samplergugu/sarvam-checkpoint-ft-pairs`.
 
 The code checks the account role for `HF_TOKEN2` before starting. It never
@@ -45,7 +45,7 @@ The package was checked against the actual private repositories:
 - Audio repo: `samplergugu/sarvam-checkpoint-ft-pairs`
 - Pinned audio revision for the checked run:
   `e2ff7a9e31d178943b2d7203454b5891a106cacc`
-- Text repo: `hackysoham/Audio_files_silence`
+- Text repo: `team2-2-59/sarvam-midterm-dataset`
 - Pinned text revision:
   `790f4d34b0b22a5c30996c85b141548e42b55512`
 - Join: 40,732 clips, 9 parts (`part_0` through `part_8`)
@@ -114,15 +114,15 @@ For the shared H100 node, continue below.
 ### 1. Upload from Windows
 
 ```powershell
-ssh interiit "mkdir -p ~/saurabh"
-scp -r "C:\Users\saura\Desktop\sarvam-midterm-submission\2259_Sarvam\mfa_alignment" interiit:~/saurabh/
-scp "C:\Users\saura\Desktop\sarvam-midterm-submission\.env" interiit:~/saurabh/mfa_alignment/.env
+ssh interiit "mkdir -p ~/mfa_work"
+scp -r "%USERPROFILE%\Desktop\sarvam-midterm-submission\2259_Sarvam\mfa_alignment" interiit:~/mfa_work/
+scp "%USERPROFILE%\Desktop\sarvam-midterm-submission\.env" interiit:~/mfa_work/mfa_alignment/.env
 ```
 
 The `.env` must contain:
 
 ```dotenv
-HF_TOKEN1=...   # hackysoham read token
+HF_TOKEN1=...   # team2-2-59/sarvam-midterm-dataset read token
 HF_TOKEN2=...   # samplergugu write token
 ```
 
@@ -132,7 +132,7 @@ Do not print or commit those values.
 
 ```bash
 ssh interiit
-cd ~/saurabh/mfa_alignment
+cd ~/mfa_work/mfa_alignment
 chmod 600 .env
 bash ./setup.sh install
 ```
@@ -145,7 +145,7 @@ micromamba environment at `$HOME/venvs/mfa`. MFA model files are stored under
 
 ```bash
 ssh interiit-gpu
-cd ~/saurabh/mfa_alignment
+cd ~/mfa_work/mfa_alignment
 source ./setup.sh activate
 tmux new -s mfa-align
 ```

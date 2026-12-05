@@ -95,7 +95,7 @@ if [ -f "$HOME/.rl_secrets" ]; then
     mark PASS v9_repo "$(head -n 1 "$RL_ROOT/logs/v9hub_inspect.txt" | cut -c1-120); $(grep -m1 '^weights:' "$RL_ROOT/logs/v9hub_inspect.txt" | cut -c1-200)"
   else
     sed 's/hf_[A-Za-z0-9]*/hf_***/g' "$RL_ROOT/logs/v9hub_inspect.txt" | tail -n 30
-    mark FAIL v9_repo "cannot use namang34/sarvam-hibiki-v9-lora-dep040-ta060 as expected: see logs/v9hub_inspect.txt (ask the user)"
+    mark FAIL v9_repo "cannot use team2-2-59/sarvam_endterm_model as expected: see logs/v9hub_inspect.txt (ask the user)"
   fi
 fi
 # 5b. pick: explicit V9_BEST_* paths > the repo (a local copy only if sha256-identical); scaling + sampling checks

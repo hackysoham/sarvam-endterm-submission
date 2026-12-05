@@ -58,14 +58,14 @@ def test_upload_uses_private_repo_and_only_allowlisted_files(tmp_path, monkeypat
 
     assert api.repo_info_calls == [
         {
-            "repo_id": "saurabhiitbhu/basecheckpoint",
+            "repo_id": "team2-2-59/sarvam_endterm_model",
             "repo_type": "model",
             "token": "test-token",
         }
     ]
     assert len(api.upload_calls) == 1
     upload = api.upload_calls[0]
-    assert upload["repo_id"] == "saurabhiitbhu/basecheckpoint"
+    assert upload["repo_id"] == "team2-2-59/sarvam_endterm_model"
     assert upload["path_in_repo"] == (
         "lora_adapters/sarvam_global_lora_r32/step_00000012"
     )

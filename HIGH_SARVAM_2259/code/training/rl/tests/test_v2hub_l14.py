@@ -1,4 +1,4 @@
-"""L14: v2_best from namang34/sarvam-hibiki-v2-lora-dep040-ta060 (read-only, pinned commit, HF_TOKEN_RESULTS),
+"""L14: v2_best from team2-2-59/sarvam_endterm_model (read-only, pinned commit, HF_TOKEN_RESULTS),
 local copies only if sha256-identical, no guessed LoRA scaling, stop-and-ask on anything unexpected."""
 import hashlib
 import json
@@ -63,7 +63,7 @@ def _hub_json(tmp_path, monkeypatch, weights, problems=()):
     monkeypatch.setattr(v2hub, "ROOT", tmp_path)
     monkeypatch.setattr(common, "ROOT", tmp_path)
     (tmp_path / "configs").mkdir(exist_ok=True)
-    d = {"repo": "namang34/sarvam-hibiki-v2-lora-dep040-ta060", "revision": SHA, "files": [], "metadata": {},
+    d = {"repo": "team2-2-59/sarvam_endterm_model", "revision": SHA, "files": [], "metadata": {},
          "problems": list(problems), "weights": weights, "meta_dir": str(tmp_path / "meta"), "sampling_in_repo": {}}
     (tmp_path / "configs/v2_hub.json").write_text(json.dumps(d))
     return d

@@ -28,7 +28,7 @@
 > of the Hindi; text EOS right after the padded English; 2-frame tail.
 >
 > ```sh
-> # split manifests: namang34/sarvam-hi-en-s2st-splits@1ad85592 (splits/train.jsonl, splits/val.jsonl)
+> # split manifests: team2-2-59/sarvam_endterm_model@1ad85592 (splits/train.jsonl, splits/val.jsonl)
 > uv run sarvam-lora-build-pairs --split-manifest splits/train.jsonl --plan en_causal_plan.jsonl \
 >   --split-name train --output "$HOME/sarvam_v1_data/train_pairs.jsonl"
 > uv run sarvam-lora-build-pairs --split-manifest splits/val.jsonl --plan en_causal_plan.jsonl \
@@ -99,7 +99,7 @@
 > checkpoint choice use the validation split.
 >
 > **Hub push (`--push-to-hub`, private repo only).** `hub.repo_id`
-> (`namang34/sarvam-base-checkpoint`) pushes the best-validation checkpoint (the one
+> (`team2-2-59/sarvam_endterm_model`) pushes the best-validation checkpoint (the one
 > the after-training eval scores; final step if no validation or if validation never
 > beat step 0, recorded in `adapter_config.json` `checkpoint_selection`) under
 > `lora_adapters/sarvam_lora_v1/step_XXXXXXXX/`: `adapter.safetensors`,
@@ -236,7 +236,7 @@ uv run --env-file .env python -c \
 # All four files now live in one private repo (the Kyutai files were copied
 # unchanged from kyutai/hibiki-zero-3b-pytorch-bf16@23b3e0b4; SHA-256 match).
 uv run --env-file .env hf download \
-  namang34/sarvam-base-checkpoint \
+  team2-2-59/sarvam_endterm_model \
   model.safetensors config.json mimi-pytorch-e351c8d8@125.safetensors \
   tokenizer_spm_48k_multi6_2.model \
   --revision 9098f96b76616e51f2836f04f049cda70e07341f \
@@ -253,7 +253,7 @@ The inspected data revisions and join contract are:
 
 - Hindi source: `team2-2-59/sarvam-midterm-dataset` at
   `40c48b93d7fc6c4387d1b92b0e101ad8647b4459`.
-- Corrected English target: `hackysoham/Audio_files_silence` at
+- Corrected English target: `team2-2-59/sarvam-midterm-dataset` at
   `14d40e000520bc1aec1569d766969740a2363118`.
 - Join key: the shared `id` in the Hindi manifest and English `_meta` /
   `_meta_alignments` shards. All 40,732 IDs join; `_meta` and
@@ -432,7 +432,7 @@ and refuses overwrite. It uploads the adapter plus an explicit allowlist of
 the selected pair JSONL, Part-A reference index, selection summary, per-step
 training log, run metadata, and pair-coverage summary under
 `training_artifacts/` inside the step directory in the private repo (default
-`namang34/sarvam-base-checkpoint`). It does **not** upload WAVs, base-model
+`team2-2-59/sarvam_endterm_model`). It does **not** upload WAVs, base-model
 weights, optimizer state, token cache, `.env`, or the resolved local config.
 The JSONL contains selected bilingual training text and audio paths; upload it
 only if the dataset permissions allow that storage, even in this private repo.

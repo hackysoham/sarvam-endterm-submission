@@ -12,7 +12,7 @@ assets:
   mimi_checkpoint: "${MIMI_CHECKPOINT}"
   tokenizer: "${SARVAM_TOKENIZER}"
   # Same model.safetensors bytes (SHA-256 below) as the original Sarvam release.
-  base_checkpoint_repo: "namang34/sarvam-base-checkpoint"
+  base_checkpoint_repo: "team2-2-59/sarvam_endterm_model"
   base_checkpoint_revision: "03c37ef24af21d2c0feb4e19b94ff740f5cfae17"
   expected_hibiki_revision: "871e89d078202c7d9d18d0924bd76cf161cd6606"
   expected_support_assets_revision: "23b3e0b41782026c81dd5283a034107b01f9e513"
@@ -148,7 +148,7 @@ loss:
     beta_entity: 0.0
 
 hub:
-  repo_id: "namang34/sarvam-base-checkpoint"
+  repo_id: "team2-2-59/sarvam_endterm_model"
   adapter_directory: "lora_adapters/sarvam_lora_r32_critical"
 
 checkpoint:

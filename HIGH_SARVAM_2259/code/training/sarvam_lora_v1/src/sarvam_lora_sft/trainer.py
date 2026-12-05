@@ -1471,7 +1471,7 @@ def train(
         hub_config = config.get("hub", {})
         hub_upload = upload_adapter_checkpoint(
             checkpoint_dir,
-            repo_id=hub_config.get("repo_id", "saurabhiitbhu/basecheckpoint"),
+            repo_id=hub_config.get("repo_id", "team2-2-59/sarvam_endterm_model"),
             adapter_directory=hub_config.get(
                 "adapter_directory", "lora_adapters/sarvam_global_lora_r32"
             ),

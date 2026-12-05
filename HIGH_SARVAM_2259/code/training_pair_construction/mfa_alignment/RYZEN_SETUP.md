@@ -33,8 +33,8 @@ free -h
 From Windows PowerShell:
 
 ```powershell
-scp "C:\Users\saura\Desktop\sarvam-midterm-submission\2259_Sarvam\sarvam_mfa_alignment.zip" ryzen:~/saurabh/
-scp "C:\Users\saura\Desktop\sarvam-midterm-submission\.env" ryzen:~/saurabh/mfa_alignment.env
+scp "%USERPROFILE%\Desktop\sarvam-midterm-submission\2259_Sarvam\sarvam_mfa_alignment.zip" ryzen:~/mfa_work/
+scp "%USERPROFILE%\Desktop\sarvam-midterm-submission\.env" ryzen:~/mfa_work/mfa_alignment.env
 ```
 
 If `ryzen` is not an SSH alias, copy the files into WSL using `/mnt/c/...`
@@ -43,18 +43,18 @@ paths directly. Do not add tokens to the package or print them.
 In WSL:
 
 ```bash
-mkdir -p ~/saurabh
-cd ~/saurabh
+mkdir -p ~/mfa_work
+cd ~/mfa_work
 unzip -q sarvam_mfa_alignment.zip
 cd mfa_alignment
-mv ~/saurabh/mfa_alignment.env .env
+mv ~/mfa_work/mfa_alignment.env .env
 chmod 600 .env
 ```
 
 ## 3. Install
 
 ```bash
-cd ~/saurabh/mfa_alignment
+cd ~/mfa_work/mfa_alignment
 bash ./setup.sh install
 source ./setup.sh activate
 mfa version

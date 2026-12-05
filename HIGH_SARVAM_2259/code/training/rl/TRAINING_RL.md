@@ -2,7 +2,7 @@
 
 **Start:** v2_best: base + 0.65·Δv9, with depth ×0.4 and audio temperature 0.6.
 - Eval tag `v2xdep040ta060`.
-- Weights: `namang34/sarvam-hibiki-v9-lora-dep040-ta060@319c5bd1:merged/model.safetensors`, sha256 `98ca69de…`.
+- Weights: `team2-2-59/sarvam_endterm_model@319c5bd1:merged/model.safetensors`, sha256 `98ca69de…`.
 
 **Goal:** lower latency without losing quality.
 
@@ -24,7 +24,7 @@ Because of this, re-running the same seeds and configs gives statistically equiv
   - Probe: `rng([SEED, 77])`.
   - Dev suite: seed `1234 + batch offset`, as in fast_suite.
 - **Configs:** `configs/rl.env`, `configs/probe_decisions.json` (decisions + evidence), each run's `$RL_SCRATCH/runs/<run>/config.json`, `configs/sweep_pick.json`, `configs/selection*.json` and `configs/final_weights.json` (sha256 + exact `lm_gen_config`).
-- **Commit:** the `namang34/sarvam-s2st-rl` commit holding this file. All of the above are uploaded there.
+- **Commit:** the `team2-2-59/sarvam_endterm_model` commit holding this file. All of the above are uploaded there.
 - **Order of scripts:** `scripts/setup_env.sh` → `01_prep.sh` → `02_smoke.sh` → `03_full.sh` → `04_final_weights.sh` → `05_final_eval.sh`.
 
 ## Method
