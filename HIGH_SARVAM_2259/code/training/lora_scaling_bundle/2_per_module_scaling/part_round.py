@@ -8,8 +8,16 @@ Scoring: MetricX vs ref, QE, chrF, LAAL, pauses, noise-only (fast_suite score/qe
 intent judge on ALL validation speech clips (incl. sweep_x065 extended); audio (UTMOS, DNSMOS, MetricX of the
 Whisper transcript) for pt_dep040 / pt_dep100 vs pt_seed2.
 LLM keys: copied in memory from a running x065 scorer (never printed or written).
-  setsid nohup srun --jobid=6976 --overlap bash cluster/part_round.sh > /dev/null 2>&1 &
-Log: /mnt/localssd/$USER/part_round.log ; results: $SSD/fast_suite/part_round_*.txt"""
+
+External dependencies (set via env vars):
+  SARVAM_V7_ROOT: path to sarvam_v7 directory (contains lora_finetuning/)
+  PART_ROUND_SSD: path to local SSD for logs/results (default: /mnt/localssd/$USER)
+  Or individually:
+  SARVAM_LORA_FINETUNING: path to sarvam_v7/lora_finetuning
+  GATE0_PYTHON: path to gate0 venv python
+  EVAL_PYTHON: path to eval venv python
+  JUDGE_PYTHON: path to judge venv python (with openai)
+"""
 import os
 import subprocess
 import sys
@@ -17,21 +25,29 @@ import threading
 import time
 from pathlib import Path
 
-HOME = Path.home()
-SSD = Path(f"/mnt/localssd/{os.environ['USER']}")
-S = SSD / "fast_suite"
-PAR_LOG = SSD / "eval_par_x065.log"
-REPO = HOME / "sarvam_v7/lora_finetuning"
-GATE0 = str(HOME / "venvs/gate0/bin/python")
-EVALPY = str(SSD / "eval_venv/bin/python")
-JUDGEPY = str(HOME / "venvs/sarvam-lora/bin/python")     # has openai (gate0 does not)
+USER = os.environ.get("USER", "unknown")
+PART_ROUND_SSD = Path(os.environ.get("PART_ROUND_SSD", f"/mnt/localssd/{USER}"))
+
+SARVAM_V7_ROOT = os.environ.get("SARVAM_V7_ROOT")
+if SARVAM_V7_ROOT:
+    SARVAM_V7_ROOT = Path(SARVAM_V7_ROOT)
+    REPO = SARVAM_V7_ROOT / "lora_finetuning"
+else:
+    REPO = Path(os.environ.get("SARVAM_LORA_FINETUNING", Path.home() / "sarvam_v7" / "lora_finetuning"))
+
+GATE0 = os.environ.get("GATE0_PYTHON", str(Path.home() / "venvs" / "gate0" / "bin" / "python"))
+EVALPY = os.environ.get("EVAL_PYTHON", str(PART_ROUND_SSD / "eval_venv" / "bin" / "python"))
+JUDGEPY = os.environ.get("JUDGE_PYTHON", str(Path.home() / "venvs" / "sarvam-lora" / "bin" / "python"))
+
+S = PART_ROUND_SSD / "fast_suite"
+PAR_LOG = PART_ROUND_SSD / "eval_par_x065.log"
 LANES = {
     "A": ["pt_text040:text_head=0.40", "pt_text100:text_head=1.00"],
     "B": ["pt_dep040:depformer=0.40", "pt_dep100:depformer=1.00"],
     "C": ["pt_top040:temporal_top=0.40", "pt_seed2:seed=100000"],
 }
 RUNS = [i.split(":")[0] for items in LANES.values() for i in items]
-LOG = open(SSD / "part_round.log", "a", buffering=1)
+LOG = open(PART_ROUND_SSD / "part_round.log", "a", buffering=1)
 
 
 def say(m):

@@ -26,7 +26,7 @@ import torch
 import torch.nn.functional as F
 from torch import Tensor
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[5] / "training_pair_construction"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "training_pair_construction"))
 from training_pair_construction import (
     DEFAULT_AUGMENT_CONFIG,
     DynamicAugmenter,

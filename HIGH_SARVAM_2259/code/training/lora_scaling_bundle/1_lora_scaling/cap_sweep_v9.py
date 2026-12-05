@@ -1,11 +1,33 @@
 """Read-only sweep: start-silence cap (max_head_s) 5/6/8/10 s for each v9 version.
-Reports pairs kept (real/synthetic, >=30 s), first-word mean/p90, LAAL mean, long pauses/min."""
+Reports pairs kept (real/synthetic, >=30 s), first-word mean/p90, LAAL mean, long pauses/min.
+
+External dependencies (set via env vars):
+  SARVAM_V7_ROOT: path to sarvam_v7 directory (contains lora_finetuning/ and sarvam_v7_data/)
+  Or individually:
+  SARVAM_LORA_FINETUNING_SRC: path to sarvam_v7/lora_finetuning/src (for build_plans_v9)
+  SARVAM_V7_DATA: path to sarvam_v7_data (for train/val splits)
+"""
 import dataclasses
+import os
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
-sys.path.insert(0, str(Path.home() / "sarvam_v7/lora_finetuning/src"))
+# Local sarvam_lora_sft package (v1 or v2)
+REPO_ROOT = Path(__file__).resolve().parents[4]  # HIGH_SARVAM_2259
+sys.path.insert(0, str(REPO_ROOT / "code" / "training" / "sarvam_lora_v1" / "src"))
+
+# External dependencies (configure via env vars)
+SARVAM_V7_ROOT = os.environ.get("SARVAM_V7_ROOT")
+if SARVAM_V7_ROOT:
+    SARVAM_V7_ROOT = Path(SARVAM_V7_ROOT)
+    sys.path.insert(0, str(SARVAM_V7_ROOT / "lora_finetuning" / "src"))
+    DATA_ROOT = SARVAM_V7_ROOT / "sarvam_v7_data"
+else:
+    SARVAM_LORA_SRC = os.environ.get("SARVAM_LORA_FINETUNING_SRC")
+    if SARVAM_LORA_SRC:
+        sys.path.insert(0, SARVAM_LORA_SRC)
+    DATA_ROOT = Path(os.environ.get("SARVAM_V7_DATA", Path.home() / "sarvam_v7_data"))
+
 from build_plans_v9 import UNDER_TRANSLATED_RATIO, laal, load, pct  # noqa: E402
 from sarvam_lora_sft.silence_v9 import POLICIES, build_plan, unshift_tokens  # noqa: E402
 
@@ -13,7 +35,7 @@ hi, links, split, pairs = load()
 dur = {}
 for name in ("train", "val"):
     import json
-    for line in open(Path.home() / f"sarvam_v7_data/splits/{name}.jsonl", encoding="utf-8"):
+    for line in open(DATA_ROOT / f"splits/{name}.jsonl", encoding="utf-8"):
         x = json.loads(line)
         dur[x["id"]] = x["duration"]
 prep = []

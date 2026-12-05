@@ -7,8 +7,16 @@ test file (sha 2910825e) only computes the summary. Same rebuild (0.0248 s, exac
 
 Secrets: copied in memory from the running run_eval child of eval_live.py (never printed or written).
 eval_live.py is then stopped; its running pass (LIVE dir) is left to finish and merged like any chunk.
-  setsid nohup srun --jobid=6976 --overlap bash cluster/eval_par.sh > /dev/null 2>&1 &
-Log: /mnt/localssd/$USER/eval_par_x<TAG>.log"""
+
+External dependencies (set via env vars):
+  SARVAM_V7_ROOT: path to sarvam_v7 directory (contains lora_finetuning/ and sarvam_v7_data/)
+  EVAL_SSD: path to local SSD for eval runs/cache (default: /mnt/localssd/$USER)
+  Or individually:
+  SARVAM_LORA_FINETUNING: path to sarvam_v7/lora_finetuning
+  SARVAM_V7_DATA: path to sarvam_v7_data
+  EVAL_RUNS_DIR: path for eval run outputs (default: $EVAL_SSD/eval_runs)
+  CHECKPOINT_DIR: path to v9 checkpoints (default: $EVAL_SSD/lora_runs/...)
+"""
 import copy
 import json
 import os
@@ -21,19 +29,29 @@ from pathlib import Path
 
 TAG = os.environ.get("SCALE_TAG", "065")
 SHA = "2910825e"
-HOME = Path.home()
-SSD = Path(f"/mnt/localssd/{os.environ['USER']}")
-OUT = SSD / "eval_runs"
+
+# Configurable paths via environment variables
+USER = os.environ.get("USER", "unknown")
+EVAL_SSD = Path(os.environ.get("EVAL_SSD", f"/mnt/localssd/{USER}"))
+
+SARVAM_V7_ROOT = os.environ.get("SARVAM_V7_ROOT")
+if SARVAM_V7_ROOT:
+    SARVAM_V7_ROOT = Path(SARVAM_V7_ROOT)
+    SARVAM_V7_DATA = SARVAM_V7_ROOT / "sarvam_v7_data"
+else:
+    SARVAM_V7_DATA = Path(os.environ.get("SARVAM_V7_DATA", Path.home() / "sarvam_v7_data"))
+
+OUT = Path(os.environ.get("EVAL_RUNS_DIR", EVAL_SSD / "eval_runs"))
 RUN = f"v9x{TAG}_{SHA}"
 LIVE = f"v9x{TAG}_live_{SHA}"
 FINAL = f"v9x{TAG}_cal_{SHA}"
-CKPT = SSD / f"lora_runs/sarvam_v7/v9_full/checkpoints/v9s1500_x{TAG}"
-TEST_FILE = HOME / "sarvam_v7_data/splits/test.jsonl"
+CKPT = Path(os.environ.get("CHECKPOINT_DIR", EVAL_SSD / f"lora_runs/sarvam_v7/v9_full/checkpoints/v9s1500_x{TAG}"))
+TEST_FILE = SARVAM_V7_DATA / "splits/test.jsonl"
 N_SHARDS, N_TOTAL = 6, 1998
 CHUNK_DURING, MIN_FREE_DURING, P_DURING, P_AFTER = 250, 30, 1, 4
 SECRET_KEYS = ("HF_TOKEN", "HF_TOKEN_IT", "LLM_API_KEY", "LLM_API_KEYS", "LLM_PER_KEY_CAP", "LLM_CONCURRENCY",
                "LLM_MAX_TOKENS")
-LOG = open(SSD / f"eval_par_x{TAG}.log", "a", buffering=1)
+LOG = open(EVAL_SSD / f"eval_par_x{TAG}.log", "a", buffering=1)
 
 
 def say(m):

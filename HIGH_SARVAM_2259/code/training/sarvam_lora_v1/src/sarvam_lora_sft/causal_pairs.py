@@ -34,7 +34,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[5] / "training_pair_construction"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "training_pair_construction"))
 from training_pair_construction import FRAME_S, token_spans
 
 # Bulbul settings used to synthesise every English target (team spec).

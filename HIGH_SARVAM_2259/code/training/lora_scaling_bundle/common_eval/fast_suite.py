@@ -11,7 +11,14 @@ the model's own text stream (no ASR) and decoded output energy (pauses).
 
   gen:   python fast_suite.py gen MODEL_DIR OUT.jsonl [--temp-text 0.6] [--batch 16]
   score: python fast_suite.py score A.jsonl B.jsonl ... [--metricx]   (A = reference)
-Run with evaluation/.venv (moshi, sacrebleu, transformers). Files live on the SSD.
+
+External dependencies (set via env vars):
+  SARVAM_V7_ROOT: path to sarvam_v7 directory (contains lora_finetuning/ and sarvam_v7_data/)
+  FAST_SUITE_SSD: path to local SSD for cache/suite files (default: /mnt/localssd/$USER)
+  FAST_SUITE_FILE: alternative clip list (default: $FAST_SUITE_SSD/fast_suite/suite_v1.jsonl)
+  Or individually:
+  SARVAM_LORA_FINETUNING: path to sarvam_v7/lora_finetuning (for .env.run)
+  SARVAM_V7_DATA: path to sarvam_v7_data (for val.jsonl, val_pairs.staged.jsonl)
 """
 import argparse
 import hashlib
@@ -30,16 +37,28 @@ MAX_TAIL_S, TAIL_STOP_SILENCE_S, SPEECH_RMS = 30.0, 3.0, 1e-3
 VAD_RMS, LONG_PAUSE_S = 0.01, 1.0
 N_NOISE_ONLY, NOISE_ONLY_S = 40, 10.0
 QUOTAS = [("real_long", 30), ("real_numbers", 30), ("real_other", 80), ("syn_long", 25), ("syn_other", 35)]
-USER = os.environ["USER"]
-SSD = Path(f"/mnt/localssd/{USER}")
+USER = os.environ.get("USER", "unknown")
+
+# Configurable paths via environment variables
+SARVAM_V7_ROOT = os.environ.get("SARVAM_V7_ROOT")
+FAST_SUITE_SSD = Path(os.environ.get("FAST_SUITE_SSD", f"/mnt/localssd/{USER}"))
+
+if SARVAM_V7_ROOT:
+    SARVAM_V7_ROOT = Path(SARVAM_V7_ROOT)
+    SARVAM_LORA_FINETUNING = SARVAM_V7_ROOT / "lora_finetuning"
+    DATA_ROOT = SARVAM_V7_ROOT / "sarvam_v7_data"
+else:
+    SARVAM_LORA_FINETUNING = Path(os.environ.get("SARVAM_LORA_FINETUNING", Path.home() / "sarvam_v7" / "lora_finetuning"))
+    DATA_ROOT = Path(os.environ.get("SARVAM_V7_DATA", Path.home() / "sarvam_v7_data"))
+
 # FAST_SUITE_FILE: an alternative clip list (e.g. held-out real noise for the noise patch); default unchanged
-SUITE = Path(os.environ.get("FAST_SUITE_FILE") or SSD / "fast_suite" / "suite_v1.jsonl")
-DATA = Path.home() / "sarvam_v7_data"
+SUITE = Path(os.environ.get("FAST_SUITE_FILE") or FAST_SUITE_SSD / "fast_suite" / "suite_v1.jsonl")
 
 
 def _env_run():
     env = {}
-    for line in open(Path.home() / "sarvam_v7/lora_finetuning/.env.run"):
+    env_path = SARVAM_LORA_FINETUNING / ".env.run"
+    for line in open(env_path):
         if "=" in line and not line.lstrip().startswith("#"):
             k, v = line.strip().split("=", 1)
             env[k] = v
@@ -57,8 +76,8 @@ def build_suite():
     if SUITE.exists():
         return [json.loads(l) for l in open(SUITE, encoding="utf-8")]
     root = Path(_env_run()["PART_A_AUDIO_ROOT"])
-    split = {json.loads(l)["id"]: json.loads(l) for l in open(DATA / "splits/val.jsonl", encoding="utf-8")}
-    pairs = [json.loads(l) for l in open(DATA / "val_pairs.staged.jsonl", encoding="utf-8")]
+    split = {json.loads(l)["id"]: json.loads(l) for l in open(DATA_ROOT / "splits/val.jsonl", encoding="utf-8")}
+    pairs = [json.loads(l) for l in open(DATA_ROOT / "val_pairs.staged.jsonl", encoding="utf-8")]
     by = {}
     for p in sorted(pairs, key=lambda p: p["id"]):
         r = split.get(p["id"])
@@ -280,7 +299,7 @@ def clip_metrics(row, clip):
 def metricx_scores(items):
     import torch
     from transformers import AutoTokenizer, MT5ForConditionalGeneration
-    os.environ.setdefault("HF_HOME", str(SSD / "eval_cache"))
+    os.environ.setdefault("HF_HOME", str(FAST_SUITE_SSD / "eval_cache"))
     tok = AutoTokenizer.from_pretrained("google/mt5-xl")
     mx = MT5ForConditionalGeneration.from_pretrained("google/metricx-24-hybrid-xl-v2p6", torch_dtype=torch.bfloat16).cuda().eval()
     enc = [tok(f"source: {s} candidate: {h} reference: {r}", max_length=1536, truncation=True)["input_ids"][:-1] for s, h, r in items]
@@ -320,7 +339,7 @@ def cmd_score(a):
     speech = [cid for cid in clips if clips[cid]["kind"] == "speech"]
     if a.metricx:
         for name, per in runs:
-            cache = SSD / "fast_suite" / f"{name}.metricx.json"
+            cache = FAST_SUITE_SSD / "fast_suite" / f"{name}.metricx.json"
             if cache.exists():
                 mxs = json.loads(cache.read_text())
             else:
@@ -356,7 +375,7 @@ def cmd_score(a):
             if ids:
                 cmp[k] = dict(zip(("mean_diff", "ci_lo", "ci_hi"), paired_ci([ref_per[c][k] for c in ids], [per[c][k] for c in ids])))
         report[name]["vs_" + ref_name] = cmp
-    out = Path(a.out or (SSD / "fast_suite" / ("score_" + "__".join(n for n, _ in runs) + ".json")))
+    out = Path(a.out or (FAST_SUITE_SSD / "fast_suite" / ("score_" + "__".join(n for n, _ in runs) + ".json")))
     out.write_text(json.dumps(report, indent=2))
     cols = ("chrf_corpus", "metricx", "laal_s", "first_word_s", "end_offset_s", "pauses_per_min", "empty_rate")
     print(f"{'run':38s} " + " ".join(f"{c[:12]:>12s}" for c in cols) + "  noise-only w/ words")
@@ -421,7 +440,7 @@ def cmd_utmos(a):
         ids = [k for k in scores[d] if k in scores[ref]]
         m, lo, hi = paired_ci([scores[ref][k] for k in ids], [scores[d][k] for k in ids])
         print(f"{Path(d).name} vs {Path(ref).name}: {m:+.3f} [{lo:+.3f},{hi:+.3f}]")
-    (SSD / "fast_suite" / "utmos_report.json").write_text(json.dumps(scores))
+    (FAST_SUITE_SSD / "fast_suite" / "utmos_report.json").write_text(json.dumps(scores))
 
 
 def cmd_qe(a):
@@ -461,7 +480,7 @@ def cmd_qe(a):
         if name != "dataset_reference":
             m, lo, hi = paired_ci(base, v)
             print(f"{name} vs dataset_reference: {m:+.3f} [{lo:+.3f},{hi:+.3f}]")
-    (SSD / "fast_suite" / "qe_report.json").write_text(json.dumps(res))
+    (FAST_SUITE_SSD / "fast_suite" / "qe_report.json").write_text(json.dumps(res))
 
 
 def main():

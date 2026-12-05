@@ -3,7 +3,13 @@ validation, applied to each run's TEXT STREAM on a fixed sample of validation cl
 order, for every run). Transport outages are retried later and never scored as failures.
 Keys come from the environment (hidden prompts in judge_intent_sweep.sh): LLM_API_KEYS="k1,k2,...".
   python cluster/judge_intent_sweep.py N_CLIPS RUN1 RUN2 ...   (RUN = fast_suite jsonl name without .jsonl)
-Results: $SSD/fast_suite/judge_<RUN>.jsonl (cached per clip) and a summary table."""
+Results: $JUDGE_SSD/fast_suite/judge_<RUN>.jsonl (cached per clip) and a summary table.
+
+External dependencies (set via env vars):
+  JUDGE_SSD: path to local SSD for cache/results (default: /mnt/localssd/$USER)
+  Or individually:
+  FAST_SUITE_DIR: path to fast_suite directory containing suite_val_full.jsonl
+"""
 import json
 import os
 import random
@@ -18,7 +24,11 @@ from pathlib import Path
 import openai
 from openai import OpenAI
 
-S = Path(os.path.expandvars("/mnt/localssd/$USER/fast_suite"))
+USER = os.environ.get("USER", "unknown")
+JUDGE_SSD = Path(os.environ.get("JUDGE_SSD", f"/mnt/localssd/{USER}"))
+FAST_SUITE_DIR = Path(os.environ.get("FAST_SUITE_DIR", JUDGE_SSD / "fast_suite"))
+
+S = FAST_SUITE_DIR
 SUITE = S / "suite_val_full.jsonl"
 N = int(sys.argv[1])
 RUNS = sys.argv[2:]
