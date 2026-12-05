@@ -8,20 +8,20 @@
 ## Training Pipeline
 
 ### Stage 1: Supervised Fine-Tuning (SFT)
-- **Versions**: v7 → v9 → v10
+- **Final Version**: v2
 - **LoRA Configuration**: r=8, alpha=32, dropout=0.05
 - **Training Data**: Part A dataset (40,732 records)
 - **Hyperparameters**:
-  - Learning rate: 1e-4 (v7), 5e-5 (v9), 3e-5 (v10)
+  - Learning rate: 5e-5 (v2)
   - Batch size: 4
-  - Max steps: 4000 (v7), 3000 (v9), 2500 (v10)
+  - Max steps:  3000 (v2)
   - Warmup steps: 100
   - Gradient accumulation: 8
 
 ### Stage 2: Reinforcement Learning (RL)
-- **Algorithm**: PPO (Proximal Policy Optimization)
+- **Algorithm**: GRPO with Dr.GRPO loss normalization, PPO style clipping, DAPO like dyanmic sampling.
 - **Seed**: 20261204
-- **Audio Temperature**: 0.6
+- **Audio Temperature**: 0.7
 - **Top-k Sampling**: 250
 - **Reward Model**: Bulbul TTS evaluator
 
