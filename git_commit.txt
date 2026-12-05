@@ -1,0 +1,17 @@
+Sarvam End-Term Submission (Team 2259)
+=======================================
+
+Repository: https://github.com/hackysoham/sarvam-endterm-submission
+Frozen Commit Hash: a914b247671ad36890add8bbaa80006f35638261
+Author: Soham
+Date: 2026-12-05
+
+Deliverables Included:
+- HIGH_SARVAM_2259/code/TRAINING.md - training reproducibility guide
+- HIGH_SARVAM_2259/code/model_card.md - model/dataset/API declarations
+- HIGH_SARVAM_2259/code/data_card.md - Part A dataset description
+- HIGH_SARVAM_2259/dataset/hf_links.txt - dataset+weights links
+- HIGH_SARVAM_2259/dataset/.gitkeep - essential directory marker
+- code/analysis/ - original training analysis (restored from midterm)
+- code/training_artifacts/ - SFT/RL training outputs (restored from midterm)
+- code/training/ - training pipeline code and evaluation scripts

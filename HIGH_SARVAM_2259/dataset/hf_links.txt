@@ -1,0 +1,25 @@
+Sarvam End-Term Submission HF Links (Team 2-2-59)
+=================================================
+
+Dataset Repository
+----------------
+- repo: team2-2-59/sarvam-midterm-dataset
+- revision: 724f67ebab2c6aa752782d237ea84401afa0866a
+- description: Private HF dataset containing Sarvam midterm Part A data
+
+Weights Repository
+-----------------
+- repo: team2-2-59/sarvam-s2st-rl
+- revision: 5dd646dc9768e1c1fc0690c04f25a88f05f88368 (TODO: create/replace with actual)
+- description: Fine-tuned S2ST RL weights (pending HF mirror creation)
+
+Base Checkpoint
+--------------
+- repo: dhruvsarvam/sarvam-base-checkpoint
+- revision: d11f5f7adddd4e9d96666d8ca810815b232e44fd
+- description: Base TTS checkpoint used for all training stages
+
+Part A Record ID Pin
+-------------------
+- revision: d2d8f9ed6157fc824a93c227bed1e1160d3a2896
+- description: Audio-verified Part A manifest revision used for training
