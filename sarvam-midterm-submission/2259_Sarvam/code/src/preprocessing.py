@@ -12,6 +12,13 @@ import torchaudio.functional as AF
 
 log = logging.getLogger(__name__)
 
+class AudioLoadError(RuntimeError):
+    """Raised when an audio file cannot be read or is empty/corrupted.
+
+    The aligner catches this and returns an explicit ``failed`` Alignment
+    instead of silently inventing a timeline.
+    """
+
 TARGET_SR = 24_000
 TARGET_CHANNELS = 1
 TARGET_SUBTYPE = "PCM_16"
