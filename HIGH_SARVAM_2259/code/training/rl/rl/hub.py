@@ -97,9 +97,9 @@ class GuardedApi:
                     raise HubRefused(f"REFUSED: {name} on {repo!r}: not one of {sorted(READ_REPOS)}")
                 if repo == READ_REPO and name != "auth_check" and kwargs.get("revision") != MAIN_REVISION:
                     raise HubRefused(f"REFUSED: {name} on {READ_REPO} without the pinned revision")
-                if repo == V9_REPO and name not in ("repo_info", "model_info", "auth_check") \
+                if repo == V2_REPO and name not in ("repo_info", "model_info", "auth_check") \
                         and not SHA_RE.fullmatch(str(kwargs.get("revision"))):
-                    raise HubRefused(f"REFUSED: {name} on {V9_REPO} without a pinned 40-hex commit")
+                    raise HubRefused(f"REFUSED: {name} on {V2_REPO} without a pinned 40-hex commit")
                 return fn(*args, **kwargs)
             return read
         raise HubRefused(f"REFUSED: HfApi.{name} is not on the allow-list")
@@ -124,14 +124,14 @@ def download(path_in_repo: str, *, local_dir: str | None = None, cache_dir: str 
                            token=token("HF_TOKEN_MAIN"), local_dir=local_dir, cache_dir=cache_dir)
 
 
-def download_v9(path_in_repo: str, *, revision: str, local_dir: str) -> str:
-    """Read-only download of one file of the v2_best repo (V9_REPO) at a pinned commit, with HF_TOKEN_RESULTS."""
+def download_v2(path_in_repo: str, *, revision: str, local_dir: str) -> str:
+    """Read-only download of one file of the v2_best repo (V2_REPO) at a pinned commit, with HF_TOKEN_RESULTS."""
     from huggingface_hub import hf_hub_download
     if not SHA_RE.fullmatch(str(revision)):
-        raise HubRefused(f"REFUSED: {V9_REPO} downloads need a pinned 40-hex commit (got {revision!r})")
+        raise HubRefused(f"REFUSED: {V2_REPO} downloads need a pinned 40-hex commit (got {revision!r})")
     from .safety import check_write
     check_write(local_dir)
-    return hf_hub_download(V9_REPO, path_in_repo, repo_type="model", revision=revision,
+    return hf_hub_download(V2_REPO, path_in_repo, repo_type="model", revision=revision,
                            token=token("HF_TOKEN_RESULTS"), local_dir=local_dir)
 
 
