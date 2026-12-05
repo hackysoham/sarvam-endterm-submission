@@ -229,11 +229,15 @@ def load_target_waveform(pair: Any, sample_rate: int = 24_000) -> Tensor:
     causal plan (apply_plan) when present. Silence is inserted in the waveform,
     never in the Mimi token domain.
     """
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[5] / "training_pair_construction"))
+    from training_pair_construction import apply_plan
+
     waveform = load_mono_float32_wav(pair.target_audio, sample_rate=sample_rate)
     plan = getattr(pair, "target_plan", None)
     if not plan:
         return waveform
-    from .causal_offset import apply_plan
 
     padded = apply_plan(waveform.reshape(-1).numpy(), sample_rate, plan)
     return torch.from_numpy(np.ascontiguousarray(padded, dtype=np.float32)).reshape(1, 1, -1)

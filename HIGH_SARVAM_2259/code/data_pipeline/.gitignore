@@ -1,0 +1,59 @@
+# Environment variables & secrets
+.env
+.env.local
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Logs
+*.log
+studio_server.log
+
+# Project data
+data/
+outputs/
+
+# Large model weights (exceeds GitHub 100MB limit)
+models/**/*.bin
+models/**/*.safetensors
+models/**/*.pt
+models/**/*.model
+models/**/*.nemo
+models/**/.cache/
+models/**/language_model/
+models/whisper-large-v3-vaani-hindi/
+
+# Model caches
+*.pt
+*.bin
+*.onnx
+*.nemo
+hub/
+
+# Local launchers
+start_studio.bat
+start_studio_silent.vbs
+stop_studio.bat
+
+# Test artifacts
+test_audio/
+test_output/
+
+# Rebuild test artifacts
+rebuilt_outputs/
+
+# Exported Part A dataset (manifest + audio); built by scripts/export_manifest.py, hosted on Hugging Face
+dataset/
+
+# Local editor/agent tooling config
+.mcp.json

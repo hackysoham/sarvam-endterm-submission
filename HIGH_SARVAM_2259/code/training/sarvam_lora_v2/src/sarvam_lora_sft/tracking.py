@@ -114,7 +114,6 @@ def step_metrics(record: Mapping[str, Any]) -> dict[str, Any]:
         "train/learning_rate": record.get("learning_rate"),
         "train/grad_norm": record.get("grad_norm"),
         "train/epoch": record.get("epoch"),
-        "train/augmented_fraction": record.get("augmented_fraction"),
     }
     for index, value in enumerate(record.get("codebook_losses") or []):
         metrics[f"train_codebook/cb{index:02d}"] = value

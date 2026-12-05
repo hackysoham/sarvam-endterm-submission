@@ -33,12 +33,7 @@ from .critical_tokens import (
     pad_to,
     weighting_from_config,
 )
-from .augment_cache import (
-    augmentation_settings,
-    choose_variant,
-    ensure_variants,
-    load_variant,
-)
+
 from .tracking import Tracker, plot_loss_curves, step_metrics, validation_metrics
 from .data import (
     iter_training_pairs,
@@ -912,7 +907,6 @@ def train(
     if not pairs:
         raise ValueError("Every training pair was skipped during prepare-tokens")
     validation = _validation_section(config)
-    augmentation = augmentation_settings(config)
     weighting = weighting_from_config(config.get("loss", {}))
 
     loaded = loaded or _load_model(config, device)
@@ -982,25 +976,6 @@ def train(
         cache_hits += 1
         cached_lengths.append(int(entry.source_codes.shape[1]))
         cached_source_shapes[pair.pair_id] = tuple(entry.source_codes.shape)
-    if augmentation.enabled and not missing_pairs:
-        missing_variants = [
-            f"{pair.pair_id}#v{variant}"
-            for pair in pairs
-            for variant in range(1, augmentation.variants + 1)
-            if load_variant(
-                cache_dir,
-                cache_metadata_by_id[pair.pair_id].cache_key,
-                variant,
-                augmentation,
-                cached_source_shapes[pair.pair_id],
-            )
-            is None
-        ]
-        if missing_variants:
-            raise ValueError(
-                f"Augmented Hindi token cache is missing {len(missing_variants)} variant(s) "
-                f"{missing_variants[:10]}; run prepare-tokens with the same config first"
-            )
     if missing_pairs:
         raise ValueError(
             f"Token cache has {cache_misses} miss(es) and {cache_hits} hit(s); "
@@ -1051,14 +1026,6 @@ def train(
         "source": "manifest" if validation.get("manifest") else "holdout",
         "pair_ids": [pair.pair_id for pair in validation_pairs],
         "every_steps": int(validation.get("every_steps", 0) or 0),
-    }
-    run_metadata["augmentation"] = {
-        "enabled": augmentation.enabled,
-        "variants": augmentation.variants,
-        "seed": augmentation.seed,
-        "augment_config_sha256": augmentation.config_sha256,
-        "applies_to": "hindi_source_only",
-        "selection": "sha256(seed, epoch, pair_id) % (variants + 1); 0 = clean",
     }
     run_metadata["loss_objective"] = {
         "name": "native+critical_token_weighting" if weighting.enabled else "native",
@@ -1263,22 +1230,7 @@ def train(
                         f"Token cache entry for pair {pair.pair_id!r} became unreadable; "
                     "rerun `python -m sarvam_lora_sft.cli prepare-tokens --config ...`."
                     )
-                variant = choose_variant(augmentation, epoch, pair.pair_id)
-                if variant:
-                    augmented_codes = load_variant(
-                        cache_dir,
-                        cache_metadata_by_id[pair.pair_id].cache_key,
-                        variant,
-                        augmentation,
-                        tuple(entry.source_codes.shape),
-                    )
-                    if augmented_codes is None:
-                        raise ValueError(
-                            f"Augmented variant {variant} for pair {pair.pair_id!r} became "
-                            "unreadable; rerun prepare-tokens"
-                        )
-                    entry = dataclasses.replace(entry, source_codes=augmented_codes)
-                step_variants.append(variant)
+                step_variants.append(0)
                 stream = _stream_from_cache(
                     pair,
                     entry,
@@ -1381,12 +1333,6 @@ def train(
             "codebook_counts": codebook_counts,
             "learning_rate": optimizer.param_groups[0]["lr"],
             "grad_norm": grad_norm,
-            "augmentation_variants": step_variants,
-            "augmented_fraction": (
-                sum(1 for variant in step_variants if variant) / len(step_variants)
-                if step_variants
-                else 0.0
-            ),
             "timings_seconds": {
                 "cache_and_stream_build": data_seconds,
                 "forward_backward": model_timer.elapsed_seconds,
@@ -1482,7 +1428,6 @@ def train(
             "validation_pair_ids": [pair.pair_id for pair in validation_pairs],
             "last_validation": last_validation,
             "best_validation": best_validation,
-            "augmentation": run_metadata["augmentation"],
         }
         _write_run_metadata(training_summary_path, training_summary)
         _write_training_run_log(
@@ -2111,7 +2056,6 @@ def prepare_tokens(
     validation_ids = {pair.pair_id for pair in validation_pairs}
     known_ids = {pair.pair_id for pair in pairs}
     pairs = [*pairs, *(pair for pair in validation_pairs if pair.pair_id not in known_ids)]
-    augmentation = augmentation_settings(config)
     device = resolve_device(str(config["model"].get("device", "auto")))
     loaded = loaded or _load_model(config, device)
     loaded.mimi.eval()
@@ -2122,8 +2066,6 @@ def prepare_tokens(
 
     written = hits = misses = 0
     skipped = _read_skipped(cache_dir)
-    augmented_written = augmented_reused = 0
-    augmentation_counts: Counter[str] = Counter()
     for pair in pairs:
         metadata = _cache_metadata(
             pair,
@@ -2155,28 +2097,6 @@ def prepare_tokens(
                 continue
             written += 1
             entry = None
-        if augmentation.enabled and pair.pair_id not in validation_ids:
-            if entry is None:
-                entry = token_cache.load_token_cache(cache_dir, metadata)
-            if entry is None:
-                raise ValueError(f"Token cache for {pair.pair_id!r} could not be re-read")
-            new, reused, applied = ensure_variants(
-                pair=pair,
-                clean_source_codes=entry.source_codes,
-                cache_key=metadata.cache_key,
-                cache_dir=cache_dir,
-                settings=augmentation,
-                mimi=loaded.mimi,
-                encode=encode_mimi_offline,
-                load_wav=load_mono_float32_wav,
-                frame_samples=stream_config.clock.frame_samples,
-                sample_rate=stream_config.clock.sample_rate,
-                device=device,
-            )
-            augmented_written += new
-            augmented_reused += reused
-            for chain in applied:
-                augmentation_counts.update(chain)
     _write_skipped(cache_dir, skipped)
     return {
         "skipped_pairs": len(skipped),
@@ -2188,9 +2108,6 @@ def prepare_tokens(
         "pairs": len(pairs),
         "train_pairs": len(train_pairs),
         "validation_pairs": len(validation_pairs),
-        "augmented_variants_written": augmented_written,
-        "augmented_variants_reused": augmented_reused,
-        "augmentations_applied_this_call": dict(sorted(augmentation_counts.items())),
         "cache_dir": str(cache_dir),
     }
 
@@ -2323,24 +2240,6 @@ def _inspect_one(
     _check_context_length(stream, _max_context_frames(config, loaded), pair.pair_id)
     source_duration = source_wave.shape[-1] / stream_config.clock.sample_rate
     target_duration = target_wave.shape[-1] / stream_config.clock.sample_rate
-    silence_threshold_dbfs = float(
-        config["data"].get("inspection_silence_threshold_dbfs", -60.0)
-    )
-    if not math.isfinite(silence_threshold_dbfs) or silence_threshold_dbfs >= 0:
-        raise ValueError(
-            "data.inspection_silence_threshold_dbfs must be finite and below 0 dBFS"
-        )
-    silence_threshold = 10.0 ** (silence_threshold_dbfs / 20.0)
-    target_mono = target_wave[0, 0]
-    active_samples = torch.nonzero(target_mono.abs() > silence_threshold)
-    first_active_sample = (
-        int(active_samples[0].item()) if active_samples.numel() else None
-    )
-    leading_near_silence = (
-        float(first_active_sample / stream_config.clock.sample_rate)
-        if first_active_sample is not None
-        else target_duration
-    )
     aligned_words = [
         {
             "text": word.text,
@@ -2390,9 +2289,6 @@ def _inspect_one(
             "leading_pre_word_seconds": (
                 float(pair.target_words[0].start) if pair.target_words else 0.0
             ),
-            "leading_near_silence_seconds": leading_near_silence,
-            "first_active_sample": first_active_sample,
-            "inspection_silence_threshold_dbfs": silence_threshold_dbfs,
             "words": aligned_words,
         },
         "combined_frames": stream.total_frames,
@@ -2512,26 +2408,16 @@ def write_timeline_svg(
         rows.append(
             f'<rect class="bar" x="{left}" y="{target_y}" width="{max(1, target_duration * scale):.2f}" height="22" fill="#ffab70"/>'
         )
-        leading = min(
-            target_duration,
-            float(item["target"].get("leading_near_silence_seconds", 0.0)),
-        )
         pre_word = min(
             target_duration,
             float(item["target"].get("leading_pre_word_seconds", 0.0)),
         )
         target_label = f"Target ({target_duration:.3f}s)"
-        if leading > 0:
-            target_label += f" / near-silent {leading:.3f}s"
         if pre_word > 0:
             target_label += f" / first word at {pre_word:.3f}s"
         rows.append(
             f'<text x="10" y="{target_y + 17}">{_xml_escape(target_label)}</text>'
         )
-        if leading > 0:
-            rows.append(
-                f'<rect x="{left}" y="{target_y}" width="{max(1, leading * scale):.2f}" height="22" fill="#bdbdbd" fill-opacity="0.85"/>'
-            )
         for word_index, word in enumerate(item["target"]["words"]):
             y = top + 105 + word_index * 24
             x = left + float(word["start"]) * scale

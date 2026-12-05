@@ -17,6 +17,7 @@ import json
 import os
 import tempfile
 from dataclasses import dataclass
+import sys
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -25,7 +26,8 @@ import torch
 import torch.nn.functional as F
 from torch import Tensor
 
-from .augment import (
+sys.path.insert(0, str(Path(__file__).resolve().parents[5] / "training_pair_construction"))
+from training_pair_construction import (
     DEFAULT_AUGMENT_CONFIG,
     DynamicAugmenter,
     augment_config_sha256,

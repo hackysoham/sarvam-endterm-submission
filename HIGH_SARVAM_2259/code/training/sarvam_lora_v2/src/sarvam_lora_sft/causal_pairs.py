@@ -23,28 +23,38 @@ Each output row records what the competition's training-pair manifest needs:
 Part A record ID, en_text, Bulbul settings, the plan's head_s / insertions /
 policy, and the English word timings (``words``: per en_text token, and
 ``words_out`` as published by the plan).
+
+Augmentation & Silence Configuration (v2):
+  * Hindi source augmentation: seeded DynamicAugmenter (noise, gain, rir, bandpass,
+    time_mask, polarity) at 24 kHz; timing augmentations disabled by default.
+  * English target silence: v9 policy (tight_budget4_sent3_comma3_src1) with
+    head_frames, insertions, tail_frames, fade_ms=5ms, source_tail_cap_s=1s.
 """
 
 from __future__ import annotations
 
+import sys
 import hashlib
 import json
 from collections import Counter
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
-from .causal_offset import FRAME_S, token_spans
+sys.path.insert(0, str(Path(__file__).resolve().parents[5] / "training_pair_construction"))
+from training_pair_construction import (
+    FRAME_S,
+    token_spans,
+    DEFAULT_AUGMENT_CONFIG,
+    augment_config_sha256,
+    SILENCE_POLICIES,
+    BULBUL_SETTINGS,
+    PLAN_POLICY,
+    AUGMENT_CONFIG,
+    AUGMENT_CONFIG_SHA256,
+    SILENCE_POLICY_V9,
+    SILENCE_POLICY_NAME,
+)
 
-# Bulbul settings used to synthesise every English target (team spec).
-BULBUL_SETTINGS = {
-    "model": "bulbul:v3",
-    "voice": "shubh",
-    "language_code": "en-IN",
-    "speech_sample_rate": 24_000,
-    "pace": 1.0,
-    "temperature": 0.7,
-}
-PLAN_POLICY = {"mode": "splice", "lookahead": 1, "margin": 0.24}
 MIN_INTERPOLATED_WIDTH_S = 0.01
 
 
@@ -185,6 +195,30 @@ def build_pair_manifest(
                     },
                 },
                 "synthesis": dict(BULBUL_SETTINGS),
+                "augmentation": {
+                    "enabled": True,
+                    "config": AUGMENT_CONFIG,
+                    "config_sha256": AUGMENT_CONFIG_SHA256,
+                    "applies_to": "hindi_source_only",
+                },
+                "silence": {
+                    "policy": SILENCE_POLICY_NAME,
+                    "config": {
+                        "lookahead": SILENCE_POLICY_V9.lookahead,
+                        "margin_s": SILENCE_POLICY_V9.margin_s,
+                        "cap_mid_s": SILENCE_POLICY_V9.cap_mid_s,
+                        "cap_punct_s": SILENCE_POLICY_V9.cap_punct_s,
+                        "cap_sent_s": SILENCE_POLICY_V9.cap_sent_s,
+                        "sent_hold_s": SILENCE_POLICY_V9.sent_hold_s,
+                        "punct_hold_s": SILENCE_POLICY_V9.punct_hold_s,
+                        "head_budget_s": SILENCE_POLICY_V9.head_budget_s,
+                        "tail_s": SILENCE_POLICY_V9.tail_s,
+                        "fade_ms": SILENCE_POLICY_V9.fade_ms,
+                        "gap_min_s": SILENCE_POLICY_V9.gap_min_s,
+                        "max_head_s": SILENCE_POLICY_V9.max_head_s,
+                        "source_tail_cap_s": SILENCE_POLICY_V9.source_tail_cap_s,
+                    },
+                },
                 "hashes": {
                     # sha256 of the plan row this pair was built from, and of
                     # the timed text targets; WAV sha256s are recorded per pair

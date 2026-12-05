@@ -27,13 +27,15 @@ policy, and the English word timings (``words``: per en_text token, and
 
 from __future__ import annotations
 
+import sys
 import hashlib
 import json
 from collections import Counter
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
-from .causal_offset import FRAME_S, token_spans
+sys.path.insert(0, str(Path(__file__).resolve().parents[5] / "training_pair_construction"))
+from training_pair_construction import FRAME_S, token_spans
 
 # Bulbul settings used to synthesise every English target (team spec).
 BULBUL_SETTINGS = {
