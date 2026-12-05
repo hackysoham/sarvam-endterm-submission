@@ -1,0 +1,98 @@
+# Brands and Organizations Gazetteer
+# One entity per line. Comments start with #
+# Sources: Wikidata, company websites, government portals
+
+# Indian Banks & Finance
+SBI
+HDFC
+ICICI
+Axis Bank
+Kotak
+PNB
+Bank of Baroda
+RBI
+SEBI
+LIC
+IRDA
+UPI
+NEFT
+RTGS
+GST
+EMI
+FD
+PPF
+NPS
+
+# E-commerce / Tech
+Flipkart
+Amazon
+Meesho
+Myntra
+Nykaa
+Snapdeal
+PhonePe
+Paytm
+Google Pay
+CRED
+Zomato
+Swiggy
+Ola
+Uber
+Rapido
+Dunzo
+
+# Government / Civic
+IRCTC
+Aadhaar
+DigiLocker
+PM Kisan
+Ayushman Bharat
+Jan Dhan
+MNREGA
+EPFO
+ESIC
+GST Council
+Income Tax Department
+ED
+CBI
+NHRC
+
+# Healthcare
+AIIMS
+ICMR
+WHO
+OPD
+ICU
+ECG
+MRI
+CT Scan
+MBBS
+AYUSH
+Ayurveda
+Homeopathy
+
+# Sports
+BCCI
+IPL
+ICC
+ISL
+PKL
+AIFF
+SAI
+Khelo India
+Olympics
+Commonwealth Games
+Asian Games
+
+# Education
+CBSE
+ICSE
+UGC
+AICTE
+IIT
+IIM
+NEET
+JEE
+UPSC
+SSC
+IBPS

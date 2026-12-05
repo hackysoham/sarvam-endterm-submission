@@ -1,0 +1,74 @@
+# ─────────────────────────────────────────────
+# TTS Corpus Builder – Configuration
+# ─────────────────────────────────────────────
+
+# Language settings
+language: "hi"              # 'hi' for Hindi, 'en' for English, 'hi-en' for Hinglish
+words_per_sec: 2.2          # Calibrate after testing 20 clips with your voice model
+                            # Hindi: ~2.0–2.4 | English: ~2.4–2.8
+
+# Clip word limits (10–60 second targets)
+clip_min_words: 22          # ~10 seconds floor
+clip_max_words: 120         # ~55 seconds ceiling (safety margin)
+
+# Sentence filter limits
+sentence_min_words: 4
+sentence_max_words: 50
+
+# Intro & Outro trimming
+# Automatically strips video intros, greetings, and trailing outros/sign-offs
+trim_intro_sec: 15          # Drop first N seconds of video transcript (timestamps)
+trim_outro_sec: 20          # Drop last N seconds of video transcript (timestamps)
+strip_intro_phrases: true   # Remove leading greeting sentences ("नमस्कार दोस्तों, स्वागत है आपका...")
+strip_outro_phrases: true   # Remove trailing sign-off sentences ("मिलते हैं अगली वीडियो में, धन्यवाद...")
+
+# Target clip duration distribution
+# (min_words, max_words, probability)
+clip_bins:
+  - [22, 44, 0.25]          # 10–20 seconds  → 25% of clips
+  - [44, 88, 0.45]          # 20–40 seconds  → 45% of clips
+  - [88, 120, 0.30]         # 40–60 seconds  → 30% of clips
+
+# Domain list – must match filenames in playlists/ and gazetteers/
+domains:
+  - finance
+  - ecommerce
+  - travel
+  - transport
+  - healthcare
+  - education
+  - legal
+  - culture
+  - religion
+  - sports
+  - news
+  - tech
+  - government
+  - food
+  - storytelling
+  - general
+
+# Punctuation restoration
+# Options: "none" | "regex" | "api"
+#   none  → assume captions already have punctuation (।, ., ?, !)
+#   regex → heuristic rules (fast, free, imperfect)
+#   api   → LLM API call (best quality; set api_key below)
+punctuation_mode: "regex"
+
+# LLM API settings (only used if punctuation_mode = "api")
+llm_provider: "gemini"      # "gemini" | "openai"
+llm_model: "gemini-1.5-flash"
+llm_api_key: ""             # Set via environment variable TTS_API_KEY (preferred)
+llm_batch_size: 20          # Number of sentences per API call
+
+# Named entity audit thresholds
+entity_min_occurrences: 3   # An entity must appear at least this many times
+low_freq_threshold: 3       # Entities below this count are flagged in the report
+
+# Output settings
+output_dir: "output"
+export_jsonl: true
+export_csv: true            # LJSpeech-style metadata.csv
+
+# Reproducibility
+random_seed: 42

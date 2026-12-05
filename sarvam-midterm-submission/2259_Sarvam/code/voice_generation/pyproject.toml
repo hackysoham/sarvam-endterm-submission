@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meeseks"
+version = "0.1.0"
+description = "Mr. Meeseks: Modular Hindi voice-cloning data pipeline for Speech-to-Speech Translation"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "datasets>=5.1.0",
+    "imageio-ffmpeg>=0.8.0",
+    "jiwer>=4.0.0",
+    "numpy>=2.5.4",
+    "omnivoice>=0.2.1",
+    "openai>=1.0",
+    "pyyaml>=6.0.3",
+    "rapidfuzz>=3.14.6",
+    "scipy>=1.18.1",
+    "sentencepiece>=0.2.3",
+    "soundfile>=0.14.0",
+    "torch>=2.11.0",
+    "transformers>=5.22.1",
+]
+
+[project.scripts]
+meeseks = "meeseks.cli:main"
+meeseks-text = "meeseks.text_generation.cli:main"
+
+[tool.setuptools]
+packages = [
+    "meeseks",
+    "meeseks.asr",
+    "meeseks.audio",
+    "meeseks.quality",
+    "meeseks.text",
+    "meeseks.text.sources",
+    "meeseks.text_generation",
+    "meeseks.text_generation.numbers",
+    "meeseks.text_generation.gazetteers",
+    "meeseks.text_generation.codebook",
+    "meeseks.text_generation.specs",
+    "meeseks.text_generation.audit",
+    "meeseks.text_generation.engine",
+    "meeseks.tts",
+    "meeseks.voices",
+]
+
+[tool.setuptools.package-dir]
+"meeseks" = "src"
+"meeseks.asr" = "src/asr"
+"meeseks.audio" = "src/audio"
+"meeseks.quality" = "src/quality"
+"meeseks.text" = "src/text"
+"meeseks.text.sources" = "src/text/sources"
+"meeseks.text_generation" = "src/text_generation"
+"meeseks.text_generation.numbers" = "src/text_generation/numbers"
+"meeseks.text_generation.gazetteers" = "src/text_generation/gazetteers"
+"meeseks.text_generation.codebook" = "src/text_generation/codebook"
+"meeseks.text_generation.specs" = "src/text_generation/specs"
+"meeseks.text_generation.audit" = "src/text_generation/audit"
+"meeseks.text_generation.engine" = "src/text_generation/engine"
+"meeseks.tts" = "src/tts"
+"meeseks.voices" = "src/voices"
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchaudio = { index = "pytorch-cu128" }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

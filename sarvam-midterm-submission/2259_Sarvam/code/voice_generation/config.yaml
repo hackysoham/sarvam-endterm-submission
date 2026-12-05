@@ -1,0 +1,42 @@
+# Mr. Meeseks - Hindi Voice-Cloning Data Pipeline Configuration
+# Problem Statement: Inter IIT Tech Meet 15.0 Sarvam Speech-to-Speech Translation
+
+# Text Source
+text_source:
+  name: "file"
+  path: "data/sentences.jsonl"
+
+# Voice Bank
+bank: "data/bank/bank.csv"
+
+# Models
+tts:
+  name: "omnivoice"
+  model: "k2-fsa/OmniVoice"
+  device: null                  # auto-select CUDA, fallback to CPU
+
+asr:
+  name: "whisper"
+  model: "openai/whisper-large-v3"
+  language: "hindi"
+  device: null                  # auto-select CUDA, fallback to CPU
+
+# Synthesis and Quality Thresholds
+max_attempts: 4
+seed_base: 0
+cer_limit: 0.20
+cer_limit_no_keys: 0.25
+fuzzy: 75
+trim_speech_db: -22.0
+trim_margin_ms: 80
+rate_ratio_bounds: [0.5, 1.8]
+min_speaker_similarity: null   # null = off (optional WavLM check)
+digit_chunk: 0                 # 0 = off (optional comma insertion every N digits for TTS)
+
+# Audio Composition & Limits
+gap_ms: 350                    # ms of digital silence between sentences
+session_sec: [10.0, 30.0]      # min and max session duration when composed (strictly 10-30s)
+max_hours: 200.0               # PS hard limit is 200 hours
+sample_rate: 24000
+save_rejected: false
+corpus_name: "synthetic-llm"

@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎙️ TTS Corpus Builder - Voice Cloning Data Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: #131b2e;
+      --card-border: #1e2942;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --accent: #06b6d4;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --terminal-bg: #060913;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: rgba(19, 27, 46, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #a5b4fc, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      background: #0f172a;
+      padding: 0.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Container */
+    main {
+      flex: 1;
+      max-width: 1300px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Card styling */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-subtitle {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      text-decoration: none;
+    }
+
+    .btn:hover { background: var(--primary-hover); }
+    .btn:active { transform: scale(0.98); }
+    .btn-secondary { background: #1e2942; color: var(--text); }
+    .btn-secondary:hover { background: #2d3b5b; }
+    .btn-success { background: var(--success); }
+    .btn-success:hover { background: #059669; }
+    .btn-danger { background: var(--danger); }
+    .btn-danger:hover { background: #dc2626; }
+
+    /* Domains Grid */
+    .domains-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .domain-card {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .domain-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .domain-name {
+      font-weight: 600;
+      text-transform: capitalize;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .url-badge {
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+      padding: 0.2rem 0.5rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    textarea.url-input {
+      width: 100%;
+      height: 90px;
+      background: #060913;
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      color: var(--text);
+      padding: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      resize: vertical;
+    }
+
+    textarea.url-input:focus {
+      outline: 1px solid var(--primary);
+    }
+
+    /* Terminal logs */
+    .terminal {
+      background: var(--terminal-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.825rem;
+      color: #38bdf8;
+      height: 320px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-box {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Data table */
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+
+    th {
+      background: #0f172a;
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      border-bottom: 1px solid var(--card-border);
+      color: var(--text-muted);
+    }
+
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid rgba(30, 41, 66, 0.5);
+      vertical-align: top;
+    }
+
+    tr:hover { background: rgba(30, 41, 66, 0.3); }
+
+    .tag {
+      display: inline-block;
+      background: rgba(6, 182, 212, 0.15);
+      color: #38bdf8;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      margin-right: 0.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .video-link {
+      color: #a5b4fc;
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .video-link:hover { text-decoration: underline; }
+
+    /* Alert / Banner */
+    .banner {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(6, 182, 212, 0.15));
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Download Cards */
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .download-card {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .download-card.highlight {
+      border-color: var(--primary);
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <span>🎙️</span>
+      <span>TTS Corpus Builder</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('playlists')">1. Playlists</button>
+      <button class="tab-btn" onclick="switchTab('pipeline')">2. Run Pipeline</button>
+      <button class="tab-btn" onclick="switchTab('preview')">3. Preview & Stats</button>
+      <button class="tab-btn" onclick="switchTab('downloads')">4. Download Files</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: PLAYLISTS -->
+    <div id="tab-playlists" class="tab-pane active">
+      <div class="card">
+        <div class="card-title">📁 Input Playlists per Domain</div>
+        <div class="card-subtitle">
+          Paste YouTube playlist URLs (or video URLs) for each domain below. Each line should be one URL.
+        </div>
+        <div style="display: flex; gap: 0.75rem; margin-bottom: 1rem;">
+          <input type="text" id="new-domain-name" placeholder="Add custom domain name..." style="background:#0f172a; border:1px solid var(--card-border); color:#fff; padding:0.5rem 0.75rem; border-radius:6px; flex:1; max-width: 300px;">
+          <button class="btn btn-secondary" onclick="addCustomDomain()">+ Add Domain</button>
+          <button class="btn btn-success" onclick="saveAllDomains()" style="margin-left: auto;">💾 Save All Playlists</button>
+        </div>
+        <div id="domains-container" class="domains-grid">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: PIPELINE -->
+    <div id="tab-pipeline" class="tab-pane">
+      <div class="card">
+        <div class="card-title">⚡ Run Corpus Compilation Pipeline</div>
+        <div class="card-subtitle">
+          Select pipeline steps to execute. Transcripts are downloaded, cleaned, packed into 10–60s clips, and exported for Mr-Meeseks.
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1.5rem; background: #0f172a; padding: 1rem; border-radius: 8px;">
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" id="step-1" checked> 1. Download Transcripts
+          </label>
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" id="step-2" checked> 2. Clean & Punctuate
+          </label>
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" id="step-3" checked> 3. Pack 10–60s Clips
+          </label>
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" id="step-4" checked> 4. Entity Audit
+          </label>
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" id="step-5" checked> 5. Export Corpus
+          </label>
+        </div>
+
+        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem;">
+          <select id="domain-filter-run" style="background:#0f172a; border:1px solid var(--card-border); color:#fff; padding:0.6rem 1rem; border-radius:6px;">
+            <option value="">All Domains</option>
+          </select>
+          <button id="btn-run" class="btn" onclick="startPipeline()">▶ Run Pipeline</button>
+          <span id="pipeline-status-badge" style="font-size: 0.85rem; color: var(--text-muted);">Idle</span>
+        </div>
+
+        <div class="card-title" style="font-size: 0.95rem;">Console Output</div>
+        <div id="terminal-logs" class="terminal">Pipeline ready. Click 'Run Pipeline' to begin.</div>
+      </div>
+    </div>
+
+    <!-- TAB 3: PREVIEW -->
+    <div id="tab-preview" class="tab-pane">
+      <div id="stats-container" class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-number" id="stat-clips">0</div>
+          <div class="stat-label">Total Clips</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" id="stat-hours">0.0h</div>
+          <div class="stat-label">Est. Duration</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" id="stat-words">0</div>
+          <div class="stat-label">Total Words</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" id="stat-avg">0.0s</div>
+          <div class="stat-label">Avg Clip Length</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <div class="card-title" style="margin-bottom:0;">🔍 Generated Sentences Preview</div>
+          <div style="display: flex; gap: 0.5rem;">
+            <input type="text" id="preview-search" placeholder="Search Hindi text, title, channel..." style="background:#0f172a; border:1px solid var(--card-border); color:#fff; padding:0.4rem 0.75rem; border-radius:6px; width: 280px;" oninput="debounceLoadPreview()">
+            <select id="preview-domain-filter" style="background:#0f172a; border:1px solid var(--card-border); color:#fff; padding:0.4rem 0.75rem; border-radius:6px;" onchange="loadPreview()">
+              <option value="">All Domains</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 130px;">ID & Domain</th>
+                <th style="width: 200px;">Video / Channel</th>
+                <th style="width: 100px;">Duration</th>
+                <th>Hindi Spoken Text</th>
+                <th style="width: 180px;">Tagged Keys (Entities)</th>
+              </tr>
+            </thead>
+            <tbody id="preview-table-body">
+              <tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:2rem;">No data loaded yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: DOWNLOADS -->
+    <div id="tab-downloads" class="tab-pane">
+      <div class="banner">
+        <div>
+          <strong style="color: #fff; font-size: 1.05rem;">Ready for Voice Cloning</strong>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.25rem;">
+            Download <code>sentences.jsonl</code> directly into your Mr-Meeseks repo at <code>data/sentences.jsonl</code>.
+          </p>
+        </div>
+        <a href="/api/download/all_corpus.zip" class="btn btn-success">📦 Download All (.zip)</a>
+      </div>
+
+      <div class="download-grid">
+        <!-- Mr-Meeseks sentences -->
+        <div class="download-card highlight">
+          <div>
+            <div style="font-weight: 700; font-size: 1.1rem; color: #a5b4fc; margin-bottom: 0.5rem;">
+              ⭐ sentences.jsonl
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">
+              <strong>Direct input for Mr-Meeseks</strong>. Contains <code>id</code>, <code>text</code>, <code>keys</code>, <code>category</code>, <code>corpus</code>, Channel Name, Video Title, and URL.
+            </div>
+          </div>
+          <a href="/api/download/sentences.jsonl" class="btn" style="width: 100%; justify-content: center;">⬇ Download sentences.jsonl</a>
+        </div>
+
+        <!-- Sample 10 for Colab testing -->
+        <div class="download-card highlight" style="border-color: #6366f1;">
+          <div>
+            <div style="font-weight: 700; font-size: 1.1rem; color: #c7d2fe; margin-bottom: 0.5rem;">
+              🧪 sample_10_sentences.jsonl
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">
+              <strong>Quick Colab Test Batch</strong>. First 10 fully normalized Devanagari sentences to test voice cloning in 1–2 minutes.
+            </div>
+          </div>
+          <a href="/api/download/sample_10_sentences.jsonl" class="btn btn-secondary" style="width: 100%; justify-content: center; background: #4f46e5;">⬇ Download 10 Samples (.jsonl)</a>
+        </div>
+
+        <!-- manifest.jsonl -->
+        <div class="download-card">
+          <div>
+            <div style="font-weight: 700; font-size: 1.1rem; color: #38bdf8; margin-bottom: 0.5rem;">
+              📄 manifest.jsonl
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">
+              Conforms strictly to <code>Mr-Meeseks/src/schema.py</code> (ManifestRecord). Pre-populated with <code>source</code>, <code>pipeline</code>, and sentences.
+            </div>
+          </div>
+          <a href="/api/download/manifest.jsonl" class="btn btn-secondary" style="width: 100%; justify-content: center;">⬇ Download manifest.jsonl</a>
+        </div>
+
+        <!-- final_corpus.jsonl -->
+        <div class="download-card">
+          <div>
+            <div style="font-weight: 700; font-size: 1.1rem; color: #f59e0b; margin-bottom: 0.5rem;">
+              📋 final_corpus.jsonl
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">
+              Standard JSONL with word counts, duration estimates, channel, and title metadata for general TTS pipelines.
+            </div>
+          </div>
+          <a href="/api/download/final_corpus.jsonl" class="btn btn-secondary" style="width: 100%; justify-content: center;">⬇ Download final_corpus.jsonl</a>
+        </div>
+
+        <!-- metadata.csv -->
+        <div class="download-card">
+          <div>
+            <div style="font-weight: 700; font-size: 1.1rem; color: #10b981; margin-bottom: 0.5rem;">
+              📑 metadata.csv (LJSpeech)
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">
+              Pipe-delimited <code>id|text|text</code> with UTF-8 BOM for VITS, StyleTTS2, or Piper fine-tuning.
+            </div>
+          </div>
+          <a href="/api/download/metadata.csv" class="btn btn-secondary" style="width: 100%; justify-content: center;">⬇ Download metadata.csv</a>
+        </div>
+
+        <!-- corpus_spreadsheet.csv -->
+        <div class="download-card">
+          <div>
+            <div style="font-weight: 700; font-size: 1.1rem; color: #34d399; margin-bottom: 0.5rem;">
+              📊 corpus_spreadsheet.csv (Excel)
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">
+              Formatted spreadsheet with separate columns (ID, Domain, Words, Duration, Devanagari Text, Channel, Title, URL).
+            </div>
+          </div>
+          <a href="/api/download/corpus_spreadsheet.csv" class="btn btn-secondary" style="width: 100%; justify-content: center;">⬇ Download Excel CSV</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let pollInterval = null;
+    let domainsList = [];
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById('tab-' + tabId).classList.add('active');
+
+      if (tabId === 'preview') loadPreview();
+    }
+
+    // ── Load Domains ──
+    async function loadDomains() {
+      const res = await fetch('/api/domains');
+      const data = await res.json();
+      domainsList = data.domains || [];
+
+      const container = document.getElementById('domains-container');
+      const filterRun = document.getElementById('domain-filter-run');
+      const filterPreview = document.getElementById('preview-domain-filter');
+
+      container.innerHTML = '';
+      filterRun.innerHTML = '<option value="">All Domains</option>';
+      filterPreview.innerHTML = '<option value="">All Domains</option>';
+
+      domainsList.forEach(d => {
+        // Dropdown options
+        filterRun.innerHTML += `<option value="${d.domain}">${d.domain}</option>`;
+        filterPreview.innerHTML += `<option value="${d.domain}">${d.domain}</option>`;
+
+        // Domain Card
+        const card = document.createElement('div');
+        card.className = 'domain-card';
+        card.innerHTML = `
+          <div class="domain-header">
+            <span class="domain-name">📂 ${d.domain}</span>
+            <span class="url-badge">${d.url_count} URLs</span>
+          </div>
+          <textarea class="url-input" id="urls-${d.domain}" placeholder="Paste YouTube playlist URLs here (one per line)...">${d.urls.join('\n')}</textarea>
+          <div style="display:flex; justify-content:space-between; gap:0.5rem;">
+            <button class="btn btn-secondary" style="font-size:0.75rem; padding:0.4rem 0.6rem;" onclick="saveDomain('${d.domain}')">Save</button>
+            <button class="btn btn-danger" style="font-size:0.75rem; padding:0.4rem 0.6rem;" onclick="deleteDomain('${d.domain}')">Delete</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    async function saveDomain(domain) {
+      const textarea = document.getElementById(`urls-${domain}`);
+      const urls = textarea.value;
+      const res = await fetch('/api/domains', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ domain: domain, urls: urls })
+      });
+      if (res.ok) alert(`Saved playlists for ${domain}!`);
+    }
+
+    async function saveAllDomains() {
+      for (const d of domainsList) {
+        const textarea = document.getElementById(`urls-${d.domain}`);
+        if (textarea) {
+          await fetch('/api/domains', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ domain: d.domain, urls: textarea.value })
+          });
+        }
+      }
+      alert('All domains saved successfully!');
+      loadDomains();
+    }
+
+    async function addCustomDomain() {
+      const nameInput = document.getElementById('new-domain-name');
+      const name = nameInput.value.trim().toLowerCase();
+      if (!name) return alert('Enter a domain name');
+
+      await fetch('/api/domains', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ domain: name, urls: '' })
+      });
+      nameInput.value = '';
+      loadDomains();
+    }
+
+    async function deleteDomain(domain) {
+      if (!confirm(`Are you sure you want to remove the domain '${domain}'?`)) return;
+      await fetch(`/api/domains/${domain}`, { method: 'DELETE' });
+      loadDomains();
+    }
+
+    // ── Pipeline Runner & Logs ──
+    async function startPipeline() {
+      const steps = [];
+      for (let i = 1; i <= 5; i++) {
+        if (document.getElementById(`step-${i}`).checked) steps.push(i);
+      }
+      const domain = document.getElementById('domain-filter-run').value;
+
+      document.getElementById('btn-run').disabled = true;
+      document.getElementById('pipeline-status-badge').innerText = 'Running...';
+      document.getElementById('pipeline-status-badge').style.color = 'var(--warning)';
+
+      await fetch('/api/run', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ steps: steps, domain: domain || null })
+      });
+
+      if (!pollInterval) {
+        pollInterval = setInterval(checkStatus, 1500);
+      }
+    }
+
+    async function checkStatus() {
+      const res = await fetch('/api/status');
+      const state = await res.json();
+
+      const term = document.getElementById('terminal-logs');
+      term.innerText = state.logs.join('\n');
+      term.scrollTop = term.scrollHeight;
+
+      const badge = document.getElementById('pipeline-status-badge');
+      if (state.running) {
+        badge.innerText = `Running Step ${state.current_step}: ${state.step_name}...`;
+        badge.style.color = 'var(--warning)';
+      } else {
+        document.getElementById('btn-run').disabled = false;
+        if (state.error) {
+          badge.innerText = 'Failed: ' + state.error;
+          badge.style.color = 'var(--danger)';
+        } else if (state.logs.length > 1) {
+          badge.innerText = 'Completed!';
+          badge.style.color = 'var(--success)';
+        } else {
+          badge.innerText = 'Idle';
+          badge.style.color = 'var(--text-muted)';
+        }
+      }
+    }
+
+    // ── Preview Data ──
+    let searchDebounce = null;
+    function debounceLoadPreview() {
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(loadPreview, 300);
+    }
+
+    async function loadPreview() {
+      const q = document.getElementById('preview-search').value;
+      const dom = document.getElementById('preview-domain-filter').value;
+
+      const url = `/api/results?q=${encodeURIComponent(q)}&domain=${encodeURIComponent(dom)}&limit=50`;
+      const res = await fetch(url);
+      const data = await res.json();
+
+      if (!data.exists) {
+        document.getElementById('preview-table-body').innerHTML = `<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--text-muted);">${data.message}</td></tr>`;
+        return;
+      }
+
+      // Update stats
+      document.getElementById('stat-clips').innerText = Number(data.stats.total_clips).toLocaleString();
+      document.getElementById('stat-hours').innerText = data.stats.total_hours + 'h';
+      document.getElementById('stat-words').innerText = Number(data.stats.total_words).toLocaleString();
+      document.getElementById('stat-avg').innerText = data.stats.avg_duration_sec + 's';
+
+      // Render table
+      const tbody = document.getElementById('preview-table-body');
+      tbody.innerHTML = '';
+
+      if (data.items.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--text-muted);">No clips match the filter.</td></tr>';
+        return;
+      }
+
+      data.items.forEach(item => {
+        const keysHtml = (item.keys || []).map(k => `<span class="tag">${k}</span>`).join('') || '<span style="color:var(--text-muted);">-</span>';
+        const vidUrl = item.url || `https://www.youtube.com/watch?v=${item.video_id}`;
+        const title = item.title || item.video_id;
+        const channel = item.channel ? `<div style="color:var(--text-muted); font-size:0.75rem;">${item.channel}</div>` : '';
+
+        tbody.innerHTML += `
+          <tr>
+            <td>
+              <strong style="color:#a5b4fc;">${item.id}</strong>
+              <div style="font-size:0.75rem; color:var(--text-muted); text-transform:capitalize;">${item.category || item.domain}</div>
+            </td>
+            <td>
+              <a href="${vidUrl}" target="_blank" class="video-link" title="${title}">${title.length > 40 ? title.substring(0, 40) + '...' : title}</a>
+              ${channel}
+            </td>
+            <td>
+              <strong>${item.est_duration_sec || 0}s</strong>
+              <div style="font-size:0.75rem; color:var(--text-muted);">${item.word_count || 0} words</div>
+            </td>
+            <td style="line-height:1.45; font-size:0.9rem;">${item.text}</td>
+            <td>${keysHtml}</td>
+          </tr>
+        `;
+      });
+    }
+
+    // Init
+    loadDomains();
+    setInterval(checkStatus, 3000);
+  </script>
+</body>
+</html>

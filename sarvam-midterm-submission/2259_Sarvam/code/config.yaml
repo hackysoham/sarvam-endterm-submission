@@ -1,0 +1,25 @@
+asr:
+  name: indic_transcribe
+  params:
+    model_id: "models/indic-transcribe-core"
+    lang: "hi"
+
+aligner:
+  name: vakyansh
+  params:
+    model_id: "models/vakyansh-wav2vec2-hindi-him-4200"
+
+punctuation:
+  name: cadence
+  params:
+    model: "Cadence"
+    model_path: null
+    d_type: "bfloat16"
+
+t2t:
+  enabled: true
+  name: indictrans2
+  params:
+    model_name: "ai4bharat/indictrans2-indic-en-1B"
+    # Sentences per IndicTrans2 call (staged mode). 16 peaks ~4.4 GB; 32 exceeds the 5.1 GB ceiling.
+    mt_batch_size: 16

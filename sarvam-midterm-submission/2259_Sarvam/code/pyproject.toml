@@ -1,0 +1,56 @@
+[project]
+name = "bill-cipher"
+version = "0.1.0"
+description = "Audio pipeline: preprocessing → ASR (Hindi) → forced alignment → JSON"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "torch",
+    "torchaudio",
+    "transformers>=4.51.3",
+    "cadence-punctuation",
+    "sentencepiece",
+    "soundfile",
+    "huggingface-hub",
+    "pydantic>=2",
+    "pyyaml",
+    "indic-nlp-library>=0.92",
+    "sacremoses>=0.2.0",
+    "simalign>=0.4",
+    "scipy>=1.15.3",
+    "openai>=3.42.1",
+    "python-dotenv>=1.2.4",
+    "hf-xet>=1.8.0",
+    "hf-transfer>=0.1.9",
+    "accelerate>=1.15.0",
+    "pyzipper>=0.4.0",
+    "pyarrow>=14.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "datasets",
+    "pytest",
+]
+
+[project.scripts]
+bill-cipher = "src.cli:main"
+sarvam-align = "src.align_cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.uv]
+index-strategy = "unsafe-best-match"
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchaudio = { index = "pytorch-cu130" }
