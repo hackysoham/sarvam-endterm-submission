@@ -9,9 +9,9 @@ Dataset Repository
 
 Weights Repository
 -----------------
-- repo: team2-2-59/sarvam-s2st-rl
-- revision: 5dd646dc9768e1c1fc0690c04f25a88f05f88368 (TODO: create/replace with actual)
-- description: Fine-tuned S2ST RL weights (pending HF mirror creation)
+- repo: team2-2-59/sarvam_hf
+- revision: 72098cff11cf934606eaf362770f1575c424c17c
+- description: Fine-tuned S2ST weights (RL u300 t0.65, merged)
 
 Base Checkpoint
 --------------
