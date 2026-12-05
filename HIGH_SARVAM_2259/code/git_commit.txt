@@ -6,6 +6,10 @@ Frozen Commit Hash: 194c560
 Author: Soham
 Date: 2026-12-05
 
+Fine-Tuned Weights (Model):
+- Model HF repo: team2-2-59/sarvam_hf
+- Revision: 72098cff11cf934606eaf362770f1575c424c17c
+
 Deliverables Included:
 - HIGH_SARVAM_2259/code/TRAINING.md - training reproducibility guide
 - HIGH_SARVAM_2259/code/model_card.md - model/dataset/API declarations (HF format)
