@@ -120,23 +120,11 @@ This model follows the **Hibiki-Zero** architecture from Kyutai's Moshi project:
 
 ### Stage 1: Supervised Fine-Tuning (SFT)
 
-Three progressive SFT runs on the **final Part A dataset** (40,732 pairs, 199.41 h, pinned revision `d2d8f9ed6157fc824a93c227bed1e1160d3a2896`):
+  SFT runs using the **final Part A dataset** :
 
-#### V7 (Research-Backed Baseline)
-- **Config**: `sarvam_lora_v7.yaml` / `sarvam_lora_v7_critical.yaml`
-- **Loss**: Kyutai/Moshi standard (text + audio codebooks)
-  - Text: CE with PAD/EPAD weight 0.5
-  - Audio: Semantic codebook ×100, others ×1 (normalized 100/115, 1/115...)
-- **Critical token weighting** (custom variant): Numbers & entities ×2 in text CE
-- **Learning rate**: 1.0e-5 (from LR sweep)
-- **Schedule**: OneCycle (peak at 5%, cosine decay)
-- **Optimizer**: AdamW (β=[0.9, 0.95], weight_decay=0.1)
-- **Batch**: micro_batch=4, grad_accum=4 → 16 pairs/step
-- **Max steps**: 2,550 (1 epoch)
-- **Augmentation**: 2 variants/pair (noise, reverb, gain, telephone band-pass, dropouts)
-- **Validation**: Every 100 steps on held-out split (no overlap with train/test)
 
-#### V9 (Tight + Start Budget)
+
+#### V2 (Tight + Start Budget)
 - **Config**: `v9_full.yaml`
 - **Improvements over V7**:
   - Entity/number token weighting 2× (critical_token_weighting: w_max=2.0)
@@ -145,10 +133,7 @@ Three progressive SFT runs on the **final Part A dataset** (40,732 pairs, 199.41
   - Max steps: 2,100
   - Checkpoint every 150 steps (keep all for selection)
 
-#### V10 (Final SFT)
-- Built on V9 best checkpoint
-- Same hyperparameters as V9; full epoch on final dataset
-- New LoRA stacked on dep040 scaled adapter
+
 
 ### Stage 2: Reinforcement Learning (PPO)
 
