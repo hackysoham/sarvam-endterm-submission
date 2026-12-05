@@ -1,4 +1,4 @@
-"""Training Pair Construction - v2 Augmentation & Silence."""
+"""Training Pair Construction - v2 Augmentation, Silence & English Audio Generation."""
 
 from .augment import (
     DEFAULT_AUGMENT_CONFIG,
@@ -38,6 +38,28 @@ from .causal_pairs import (
     SILENCE_POLICY_NAME,
 )
 
+from .english_audio_generation import (
+    TTSResult,
+    SarvamTTSClient,
+    generate_audio_batch,
+    upload_to_huggingface,
+    load_manifest,
+    chunk_dataset,
+    fetch_processed_ids,
+    process_record,
+    TTS_MODEL,
+    TTS_SPEAKER,
+    TTS_LANGUAGE,
+    TTS_SAMPLE_RATE,
+    TTS_PACE,
+    TTS_TEMPERATURE,
+    HF_REPO_ID,
+    REMOTE_META_PATH,
+    DEFAULT_OUTPUT_DIR,
+    DEFAULT_MAX_WORKERS,
+    DEFAULT_CHUNK_PARTS,
+)
+
 __all__ = [
     # Augmentation
     "DEFAULT_AUGMENT_CONFIG",
@@ -69,4 +91,24 @@ __all__ = [
     "AUGMENT_CONFIG_SHA256",
     "SILENCE_POLICY_V9",
     "SILENCE_POLICY_NAME",
+    # English Audio Generation
+    "TTSResult",
+    "SarvamTTSClient",
+    "generate_audio_batch",
+    "upload_to_huggingface",
+    "load_manifest",
+    "chunk_dataset",
+    "fetch_processed_ids",
+    "process_record",
+    "TTS_MODEL",
+    "TTS_SPEAKER",
+    "TTS_LANGUAGE",
+    "TTS_SAMPLE_RATE",
+    "TTS_PACE",
+    "TTS_TEMPERATURE",
+    "HF_REPO_ID",
+    "REMOTE_META_PATH",
+    "DEFAULT_OUTPUT_DIR",
+    "DEFAULT_MAX_WORKERS",
+    "DEFAULT_CHUNK_PARTS",
 ]
