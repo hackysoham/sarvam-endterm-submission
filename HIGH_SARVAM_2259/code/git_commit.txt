@@ -2,7 +2,7 @@ Sarvam End-Term Submission (Team 2259)
 =======================================
 
 Repository: sarvam-endterm-submission (Team 2259)
-Frozen Commit Hash: 194c560
+Frozen Commit Hash: 048eebcbd96ae281d50f3b951ef83ba1c41890b6
 Author: Team 2259
 Date: 2026-12-05
 
@@ -12,8 +12,10 @@ Deliverables Included:
 - HIGH_SARVAM_2259/code/data_card.md - Part A dataset description
 - HIGH_SARVAM_2259/dataset/hf_links.txt - dataset+weights links
 - HIGH_SARVAM_2259/dataset/manifest.jsonl - §5.2 JSONL manifest (40,732 records, sha256 19a6b524faa467551722a57e6dcbc9283e450a0e5e3e0ded681b1e08f26ae852)
-- HIGH_SARVAM_2259/dataset/.gitkeep - essential directory marker
-- HIGH_SARVAM_2259/code/training_logs/ - training provenance logs (SFT v7/v9/v10, RL PPO)
+- HIGH_SARVAM_2259/report/2259_report.pdf - final technical report
+- HIGH_SARVAM_2259/dataset/train.jsonl - train split with Bulbul settings
+- HIGH_SARVAM_2259/code/LICENSE, THIRD_PARTY_LICENSES.md, consent/CONSENT_ATTESTATION.md - licence and consent declarations
+- HIGH_SARVAM_2259/code/training_logs/ - training provenance logs (SFT v1/v2, RL GRPO)
 - HIGH_SARVAM_2259/code/data_pipeline/ - data pipeline source code
 - HIGH_SARVAM_2259/code/training/ - training pipeline code (SFT, RL, evaluation)
 
