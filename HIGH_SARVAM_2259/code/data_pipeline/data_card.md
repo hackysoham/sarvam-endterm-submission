@@ -12,10 +12,10 @@ Every figure below was computed from the shipped `manifest.jsonl` and matches
 | Item | Value |
 | --- | --- |
 | Repository | `team2-2-59/sarvam-midterm-dataset` (private, shared with Sarvam) |
-| Revision | `40c48b93d7fc6c4387d1b92b0e101ad8647b4459` |
+| Revision | `485ed9e95b5ed505bbe2025e92a0b49e6c2a390d` |
 | Manifest | `manifest.jsonl`, one JSON object per line, §5.2 format |
 | Audio | `source_audio/`, `cloned/`, `manual/` — 40,732 WAV files, repo-relative paths |
-| Recorded in | `dataset/hf_link.txt` (URL + revision) |
+| Recorded in | `HIGH_SARVAM_2259/dataset/hf_links.txt` (URL + revision) |
 
 Audio is mono, 16-bit PCM at 24 kHz. `audio` is a path relative to the
 repository root, and every `audio` path resolves within the repository.
@@ -166,4 +166,4 @@ duration mismatch or a record that does not round-trip is a failure. PS §3
 accepts equivalent output where byte-identical output is not possible, for
 example with LLM non-determinism, so the rebuild replays the archived text
 rather than re-calling any model. The dataset revision is pinned in
-`dataset/hf_link.txt`.
+`HIGH_SARVAM_2259/dataset/hf_links.txt`.

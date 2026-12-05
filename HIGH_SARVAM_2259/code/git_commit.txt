@@ -1,9 +1,9 @@
 Sarvam End-Term Submission (Team 2259)
 =======================================
 
-Repository: https://github.com/hackysoham/sarvam-endterm-submission
+Repository: sarvam-endterm-submission (Team 2259)
 Frozen Commit Hash: 194c560
-Author: Soham
+Author: Team 2259
 Date: 2026-12-05
 
 Deliverables Included:
@@ -16,7 +16,6 @@ Deliverables Included:
 - HIGH_SARVAM_2259/code/training_logs/ - training provenance logs (SFT v7/v9/v10, RL PPO)
 - HIGH_SARVAM_2259/code/data_pipeline/ - data pipeline source code
 - HIGH_SARVAM_2259/code/training/ - training pipeline code (SFT, RL, evaluation)
-- HIGH_SARVAM_2259/code/src/__init__.py - essential package marker
 
 Excluded from Portal Submission (strict extra-files rule):
 - sarvam-midterm-submission/ - midterm submission, not end-term
