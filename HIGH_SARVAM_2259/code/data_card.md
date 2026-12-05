@@ -70,7 +70,35 @@ Split ratios are approximately 92 / 3 / 5 (train / val / test). Records are grou
 6. Group-aware splitting into train / val / test
 7. Synthetic English targets generated with Bulbul TTS (`bulbul:v3`, voice `shubh`, `en-IN`, 24 kHz)
 
-## License
-- Audio recordings: CC-BY 4.0
-- Translations: MIT license
-- Dataset metadata: CC-0
+## Licence and consent
+
+### Derived annotations
+- Hindi verbatim transcripts, Hindi word alignments, English translations, `en_alt`, and the §5.2 manifest: **CC-BY-4.0**.
+- Dataset metadata: **CC-0**.
+
+### Upstream audio
+Each source corpus is redistributed under its own licence:
+- `indicvoices_r_hindi`, `indicvoices_hindi`, `shrutilipi_hindi`, `rasa_hindi`, `kathbath_hindi`, `fleurs_hindi`, `mucs_hinglish`: **CC-BY-4.0**.
+- `lahaja_hindi`: **MIT**.
+- `manual_volunteer_collection_v1`: recorded by Team 2259 from consenting volunteers; see the consent attestation below.
+
+Attribution text is in `LICENSE` and `THIRD_PARTY_LICENSES.md`.
+
+### Synthetic audio and text
+- `llm-written`, `friend:youtube-transcripts`, and `fallback:curated-rules` are synthetic Hindi text sources; their provenance is listed in `THIRD_PARTY_LICENSES.md`.
+- Synthetic Hindi audio in the `cloned/` group was generated with `k2-fsa/OmniVoice`, whose pre-trained weights are **CC-BY-NC** (non-commercial). The weights are not redistributed; the audio is used only to build this competition dataset and is not presented as recordings of the reference speakers.
+- The reference voice set used for cloning is external to this repository (`HF_VOICES_REPO`); its consent is documented at the source and is available to Sarvam on request.
+
+### Consent for volunteer recordings
+- The 312 `manual_volunteer_collection_v1` recordings were made by Team 2259 from consenting volunteers outside the eight-member team.
+- Informed consent was collected using a **written consent form** on **2026-11-07**. The consent register is `volunteer_conset_for_manual_collection.csv`; all 312 rows record `Yes`.
+- The signed forms and the consent attestation are held by the team and are available to Sarvam on request. See `consent/CONSENT_ATTESTATION.md`. They are not included in the submission archive in order to protect participant privacy.
+- The dataset is shared privately with Sarvam for this competition only; it is not for public redistribution. Sarvam API outputs, if any, must not be published (PS §10.3).
+
+## Known limitations
+
+- 11,281 records have no `en_alt` alternative translation (29,451 do).
+- 5,798 records use non-identifying placeholder speaker IDs (`Male`, `Female`, `fleurs_hindi:unknown`); those corpora are grouped by source recording.
+- 2 of the 312 manual-volunteer records contain non-Devanagari characters and should be checked before the final round.
+- The reference-voice consent for synthetic audio is external and must be evidenced from the source.
+- The 200 h cap applies to the train split (183.46 h); the full dataset is 199.41 h.

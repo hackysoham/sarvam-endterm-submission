@@ -2,7 +2,7 @@
 language:
 - hi
 - en
-license: cc-by-4.0
+license: other
 tags:
 - speech-to-speech
 - translation
@@ -72,7 +72,7 @@ model-index:
 | **Streaming** | WebSocket server on port 8000, path `/ws` |
 | **Latency Target** | ≤ 1 s per output frame; real-time 80 ms input frames |
 | **Fine-tuning Method** | LoRA (SFT) → GRPO (RL) |
-| **License** | CC-BY-4.0 (derived annotations); base model per Sarvam terms |
+| **License** | Mixed: annotations CC-BY-4.0; synthetic audio OmniVoice CC-BY-NC; base model CC-BY-NC-SA 4.0 / Sarvam competition terms; see `LICENSE` and `THIRD_PARTY_LICENSES.md` |
 
 ---
 
@@ -265,9 +265,9 @@ All supervised training pairs use **Bulbul TTS** for English target audio:
 ## Ethical Considerations
 
 - **Synthetic Audio**: Generated with `k2-fsa/OmniVoice` (weights CC-BY-NC); not presented as real speaker recordings
-- **Consent**: Manual volunteer recordings with informed consent; reference voice set for cloning external to repo
+- **Consent**: Manual volunteer recordings with written informed consent collected on 2026-11-07; see `consent/CONSENT_ATTESTATION.md`. The reference voice set for cloning is external; its consent is documented at the source.
 - **No Cascading**: No external ASR/MT/TTS in the fine-tuned model — end-to-end streaming S2ST only
-- **Data Licences**: CC-BY-4.0 for derived annotations; upstream audio under respective corpus licences
+- **Data Licences**: Derived annotations CC-BY-4.0; upstream audio under its corpus licences (Lahaja MIT); synthetic audio OmniVoice CC-BY-NC; see `LICENSE` and `THIRD_PARTY_LICENSES.md`
 
 ---
 

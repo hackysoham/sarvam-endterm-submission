@@ -1,0 +1,51 @@
+# Dataset licence — Sarvam Part A, Team 2259
+
+This file covers the `HIGH_SARVAM_2259/dataset/` Part A dataset and the
+transcripts, alignments, translations and manifest derived from it.
+
+## Derived annotations
+
+- Hindi verbatim transcripts, Hindi word-level alignments, English sentence
+  translations, `en_alt`, and the §5.2 JSONL manifest:
+  **Creative Commons Attribution 4.0 International (CC-BY-4.0)**.
+- Dataset metadata: **CC-0**.
+
+## Upstream audio
+
+Each source corpus is redistributed under its own licence:
+
+| Corpus | Licence |
+|---|---|
+| `indicvoices_r_hindi`, `indicvoices_hindi` | CC-BY-4.0 |
+| `shrutilipi_hindi` | CC-BY-4.0 |
+| `rasa_hindi` | CC-BY-4.0 |
+| `kathbath_hindi` | CC-BY-4.0 |
+| `fleurs_hindi` | CC-BY-4.0 |
+| `mucs_hinglish` | CC-BY-4.0 |
+| `lahaja_hindi` | MIT |
+| `manual_volunteer_collection_v1` | Recorded by Team 2259 with written informed consent; see `consent/CONSENT_ATTESTATION.md` |
+
+Attribution text for each corpus is included in `THIRD_PARTY_LICENSES.md`.
+
+## Synthetic audio and text
+
+- Synthetic Hindi audio in the `cloned/` group was generated with
+  `k2-fsa/OmniVoice`. Its pre-trained weights are **CC-BY-NC**
+  (non-commercial). The weights are not redistributed; the generated audio is
+  used only to build this competition dataset and is not presented as
+  recordings of the reference speakers.
+- Synthetic Hindi text sources (`llm-written`, `friend:youtube-transcripts`,
+  `fallback:curated-rules`) and their provenance are listed in
+  `THIRD_PARTY_LICENSES.md`.
+
+## Competition terms
+
+- The dataset is shared privately with Sarvam for this competition only.
+- Do not redistribute the Sarvam base checkpoint or any model derived from it.
+- Sarvam API outputs used to build the data must not be published or
+  redistributed (PS §10.3).
+- The reference voice set used for cloning is external to this repository;
+  its consent and licence are documented at the source and available to Sarvam
+  on request.
+
+Full model, dataset and API attributions: `THIRD_PARTY_LICENSES.md`.

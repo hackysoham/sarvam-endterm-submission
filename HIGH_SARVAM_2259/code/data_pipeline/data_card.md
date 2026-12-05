@@ -145,16 +145,19 @@ statistics above.
   are released under CC-BY-4.0.
 - Upstream audio is redistributed under each corpus's own licence: CC-BY-4.0
   for IndicVoices-R, IndicVoices, Shrutilipi, Rasa, Kathbath, FLEURS and
-  MUCS-Hinglish; MIT for Lahaja. Attribution text is in `LICENSE` in the
-  dataset repository.
+  MUCS-Hinglish; MIT for Lahaja. Attribution text is in `LICENSE` and
+  `THIRD_PARTY_LICENSES.md`.
 - Synthetic audio was generated with `k2-fsa/OmniVoice`, whose pre-trained
   weights are **CC-BY-NC** (non-commercial), used only to build this dataset;
   no model weights are redistributed. It must not be presented as recordings
   of the reference speakers.
-- Open item: the reference voice set used for cloning is external to this
-  repository (configured as `HF_VOICES_REPO`), so consent for the cloned
-  voices has to be evidenced from that source before any redistribution beyond
-  Sarvam.
+- Manual volunteer recordings: written informed consent was collected on
+  2026-11-07. The register is `volunteer_conset_for_manual_collection.csv`
+  (all 312 rows `Yes`); the signed attestation is
+  `consent/CONSENT_ATTESTATION.md` and is available to Sarvam on request.
+- Reference voices: the voice set used for cloning is external to this
+  repository (configured as `HF_VOICES_REPO`); its consent is documented at
+  the source and is available to Sarvam on request.
 
 ## Reproducibility
 
